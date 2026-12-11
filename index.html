@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>躲數球V4.82</title><style>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>躲數球V4.88</title><style>
 :root{font-family:'Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif;color:#243a4d;background:#eaf0f3}*{box-sizing:border-box}body{margin:0;overflow:hidden}button,select{font:inherit}button{border:1px solid #48667d;border-radius:9px;background:#25485f;color:white;padding:9px 6px;cursor:pointer;min-height:36px}button:disabled{opacity:.38;cursor:default}button.active{background:#f5d16e;color:#243b4c;border-color:#e8bb4c}button.primary{background:#2c926e;border-color:#8cceaf}button.red{background:#9b5155;border-color:#ce8887}button.secondary{background:#f2f5f7;color:#284459;border:1px solid #b8cad5}.shell{display:grid;grid-template-columns:158px minmax(0,1fr);height:100dvh;min-height:330px}.tools{background:#172e42;color:white;padding:9px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;scrollbar-width:thin}.brand{font-size:14px;font-weight:900;line-height:1.4;text-align:center;margin:3px 0}.tiny{font-size:11px;color:#bcd0db;line-height:1.35;text-align:center}.heading{font-size:11px;font-weight:800;color:#b5d4e7;padding-top:7px;border-top:1px solid #466174}.toolrow{display:grid;grid-template-columns:1fr 1fr;gap:5px}.tools button{font-size:12px;font-weight:750}.tools .role{display:grid;grid-template-columns:1fr 1fr;gap:5px}.role button{font-size:11px;padding:8px 3px}.main{min-width:0;display:flex;flex-direction:column;padding:8px;gap:7px}.scoreboard{display:flex;align-items:center;justify-content:center;gap:clamp(9px,3vw,45px);background:white;border:1px solid #d5e1e8;border-radius:13px;padding:4px 14px;flex:0 0 auto}.scorecol{min-width:70px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px}.scorecol b{font-size:clamp(21px,3vw,35px);font-variant-numeric:tabular-nums}.blue{color:#286f9f}.orange{color:#cf843b}.clock{font-size:clamp(22px,3.1vw,34px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.centered{text-align:center}.meta{font-size:11px;color:#667d8a;font-weight:750}.boardbox{background:#fff;border:1px solid #dbe5eb;border-radius:12px;padding:5px;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}svg text{pointer-events:none;font-weight:700}.hint{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #d5e1e8;border-radius:10px;min-height:35px;padding:5px 12px;gap:12px;font-size:13px;font-weight:700;flex:0 0 auto}.hint small{color:#68818e;font-size:11px;font-weight:500}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{font-size:10px;border:1px solid #d0dee6;border-radius:15px;padding:3px 6px;white-space:nowrap;color:#536b7a}.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.swatch{padding:0;min-height:25px;border-radius:6px;background:var(--c);border:2px solid white}.swatch.active{outline:2px solid #ffd26d}.slots{display:none;flex-direction:column;gap:5px}.slots.open{display:flex}.slot{background:#27485b;padding:6px 4px;border-radius:8px}.slotlabel{font-size:11px;text-align:center;margin-bottom:4px}.slotbuttons{display:grid;grid-template-columns:1fr 1fr;gap:4px}.slotbuttons button{font-size:11px;min-height:30px;padding:3px}.field{display:flex;flex-direction:column;gap:4px}.field select{min-width:0;width:100%;border-radius:8px;border:1px solid #a2b8c6;background:#f5f8fa;padding:7px;font-size:12px}.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0)}#toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#173e58ec;color:white;border-radius:10px;padding:8px 15px;font-size:13px;font-weight:750;pointer-events:none;z-index:10;max-width:85%;text-align:center;opacity:0;transition:opacity .15s}#toast.show{opacity:1}#aimHelp{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#47687b;background:#ffffffde;border-radius:15px;padding:5px 12px;pointer-events:none;white-space:nowrap}.hide{display:none!important}#intro{position:absolute;inset:0;background:#102d44b8;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}#intro.hide{display:none}.introcard{background:#fff;border-radius:16px;max-width:375px;padding:21px;box-shadow:0 8px 30px #0003;text-align:center}.introcard h2{margin:0 0 8px;font-size:22px}.introcard p{line-height:1.65;color:#506775;font-size:14px}.introcard button{min-width:170px;background:#257b61}#popup{position:absolute;top:14px;right:12px;max-width:280px;background:#fff;border:1px solid #a7becb;border-radius:10px;padding:10px;display:none;z-index:6;font-size:13px;box-shadow:0 4px 16px #0002}#popup.show{display:block}@media(max-width:740px){.shell{grid-template-columns:108px minmax(0,1fr)}.tools{padding:6px 4px;gap:5px}.tools button{font-size:10px;min-height:30px;padding:6px 2px}.role button{font-size:10px}.brand{font-size:11px}.main{padding:4px;gap:3px}.scoreboard{padding:3px;gap:8px}.meta{font-size:9px}.scorecol{min-width:45px}.hint{font-size:10px;padding:4px;min-height:29px}.hint small,.chips{display:none}.boardbox{padding:0}.tiny{font-size:9px}#aimHelp{font-size:9px}}
 
 /* 遊戲版：簡化左側操作，球場在任何桌面／平板橫向視窗均完整縮放 */
@@ -1183,6 +1183,13 @@ body.left-handed .quick-tactic-drawer{left:auto;right:clamp(146px,16vw,188px)}
 #briefSkillRow:not([hidden]){display:flex!important}
 #briefSkillRow[hidden]{display:none!important}
 
+/* V4.88 — switchable adventure abilities: keep controls reachable on phones. */
+#advSkillWrap{grid-row:3!important;display:flex;gap:5px;align-items:stretch;margin:4px 6px 2px;min-width:0;}
+#advSkillWrap[hidden]{display:none!important;}
+#advSkillWrap #advSkill{display:block!important;flex:1;min-width:0!important;width:auto!important;margin:0!important;min-height:43px!important;font-size:12px!important;padding:5px 4px!important;}
+#advSkillChoice{flex:0 0 39%;min-width:0;max-width:105px;background:#243f63;color:#e8faff;border:2px solid #75a8d4;border-radius:10px;font-weight:800;font-size:12px;padding:3px 2px;touch-action:manipulation;}
+#advSkillChoice:focus-visible{outline:2px solid #f3e7a5;}
+@media(max-width:610px){#advSkillChoice{flex-basis:36%;max-width:88px;font-size:11px;}#advSkillWrap #advSkill{font-size:11px!important;}}
 /* V4.20: compact left skill, collapsible tactical popup, and adventure sprint gating. */
 .shell>.touch-actions{grid-template-rows:auto auto auto minmax(0,1fr)!important;}
 .shell>.touch-actions>.quick-action-row{grid-row:2!important;}
@@ -1234,6 +1241,196 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
 .mode-footer:has(#modeDescription:empty){justify-content:flex-end}
 @media(max-width:700px){.mode-card{min-height:63px;padding:8px 10px;gap:5px}.mode-card strong{font-size:12px}.mode-card .stars{font-size:15px}}
 @media(max-height:650px){.mode-card{min-height:58px;padding:6px 9px;gap:3px}}
+
+/* V4.88: responsive MOBA-like direct-cast skill buttons; fixed joystick position. */
+#advSkillWrap{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important;align-items:center;justify-items:center;align-self:center;width:min(100% - 8px,162px)!important;margin:5px auto!important;min-width:0;flex:0 0 auto;grid-row:3!important;}
+#advSkillWrap[hidden]{display:none!important;}
+#advSkillWrap .adv-hotkey{position:relative;width:clamp(42px,5.8dvh,59px);height:clamp(42px,5.8dvh,59px);border-radius:50%;padding:3px 2px!important;min-width:0;min-height:0!important;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;background:radial-gradient(circle at 40% 28%,#386b89,#173e61);border:2px solid #86c9e5;color:#fff;box-shadow:0 2px 5px #081e36aa;touch-action:manipulation;overflow:hidden;}
+#advSkillWrap .adv-hotkey:disabled{opacity:.73;filter:saturate(.75)}
+#advSkillWrap .adv-hotkey:not(:disabled):active{transform:scale(.93)}
+#advSkillWrap .adv-hot-icon{font-size:clamp(17px,2.7dvh,25px);line-height:1.1;position:relative;z-index:2}
+#advSkillWrap .adv-hot-name{font-size:9px;font-weight:850;letter-spacing:-.5px;white-space:nowrap;position:relative;z-index:2;line-height:1.1}
+#advSkillWrap .adv-hot-time{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:950;text-shadow:0 1px 3px #0b233d;z-index:4;pointer-events:none}
+#advSkillWrap .adv-hot-time:not(:empty){background:#07182f7a}
+#advSkillWrap .adv-hotkey[hidden]{display:none!important}
+@media(max-height:620px){#advSkillWrap{gap:3px!important;margin:2px auto!important}#advSkillWrap .adv-hotkey{width:clamp(36px,6.8dvh,46px);height:clamp(36px,6.8dvh,46px)}#advSkillWrap .adv-hot-icon{font-size:17px}#advSkillWrap .adv-hot-name{font-size:8px}}
+.adv-brief-config{background:#e8f3f9;border:1px solid #90bdce;border-radius:12px;padding:10px;margin:8px 0;color:#254c63}
+.adv-brief-config[hidden]{display:none!important}
+.adv-config-title{font-size:15px;font-weight:900;margin-bottom:3px}
+.adv-config-hint{font-size:11px;line-height:1.5;color:#4c7188;margin:4px 0}
+.adv-config-slots{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0}
+.adv-config-slot{display:flex;align-items:center;gap:4px;min-width:0;font-size:11px;font-weight:800}
+.adv-config-slot span{white-space:nowrap}
+.adv-config-slot select{min-width:0;width:100%;min-height:36px;border:1px solid #8db4c9;border-radius:9px;font-size:12px;padding:3px;background:white;color:#21465e;touch-action:manipulation}
+.adv-config-slot.locked{background:#d8e3ea;color:#778a94;border-radius:9px;padding:9px;justify-content:center}
+
+
+/* V4.88: shop-style skill picker, with scrollable catalog and bottom equipment dock. */
+.adv-skill-shop{padding:11px!important;background:#e6f0f7!important;border:1px solid #8cb6c9!important;display:flex;flex-direction:column;gap:8px;min-height:0}
+.adv-shop-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px;color:#173f5a}
+.adv-shop-heading span{font-size:11px;font-weight:700;color:#47758d;white-space:nowrap}
+.adv-shop-instruction{font-size:11px;line-height:1.4;color:#547589;margin:0}
+.adv-shop-filters{display:flex;gap:5px;overflow-x:auto;padding:2px 0;scrollbar-width:thin;flex:none}
+.adv-shop-filter{flex:1 0 auto;min-height:30px;padding:5px 9px;border:1px solid #b2cad8;border-radius:8px;background:#f9fdff;color:#35617a;font-weight:850;font-size:11px;touch-action:manipulation}
+.adv-shop-filter.selected{color:white;background:#246991;border-color:#246991}
+.adv-shop-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:6px;min-height:95px;max-height:185px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:3px}
+.adv-shop-card{min-width:0;min-height:70px;display:flex;align-items:center;gap:6px;text-align:left;padding:7px;border:1px solid #b9d0de;border-radius:10px;background:#fff;color:#24445e;touch-action:manipulation}
+.adv-shop-card:active{transform:scale(.985)}
+.adv-shop-card.equipped{background:#e3f7ee;border-color:#52a997}
+.adv-shop-card-icon{font-size:24px;flex:none;width:28px;text-align:center}
+.adv-shop-card-text{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.adv-shop-card-text strong{font-size:12px;line-height:1.2}
+.adv-shop-card-text small{font-size:10px;line-height:1.25;color:#637e91;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.adv-shop-card-meta{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;align-items:end;flex:none;gap:3px;font-size:10px;color:#5d839c;white-space:nowrap}
+.adv-shop-owned{color:#14745f;font-weight:900;font-size:9px}
+.adv-shop-dock{position:relative;z-index:1;border-top:1px solid #9fbfcd;padding-top:7px;background:#e6f0f7;flex:none}
+.adv-shop-dock-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;font-size:12px;color:#224b65}
+.adv-shop-clear{font-size:11px;font-weight:850;min-height:29px;padding:4px 8px;border:1px solid #9cb9c9;border-radius:7px;background:white;color:#396682}
+.adv-shop-clear:disabled{opacity:.5}
+.adv-shop-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.adv-shop-slot{position:relative;min-width:0;border:2px solid #8bacbd;border-radius:10px;background:#f8fcfe;overflow:visible}
+.adv-shop-slot.active{border-color:#087cab;box-shadow:0 0 0 2px #6bd3ed77;background:#e6faff}
+.adv-shop-slot.locked{background:#dae3e9;border-color:#b7c4cc}
+.adv-shop-slot-pick{width:100%;min-width:0;min-height:79px;padding:4px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;border:0;color:#315c76;touch-action:manipulation}
+.adv-shop-slot-num{font-size:10px;font-weight:900;opacity:.8}
+.adv-shop-slot-icon{font-size:23px;line-height:1.2}
+.adv-shop-slot-name{font-size:10px;line-height:1.1;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.adv-shop-slot-remove{position:absolute;top:-7px;right:-5px;z-index:2;width:24px;height:24px;min-width:24px;border:1px solid #b2c6d1;border-radius:50%;background:#fff;color:#9c3d48;font-size:18px;line-height:1;font-weight:900;touch-action:manipulation}
+.adv-shop-status{font-size:10px;line-height:1.4;color:#4b7388;min-height:14px;margin-top:5px}
+@media(max-width:440px){.adv-shop-catalog{grid-template-columns:1fr 1fr;max-height:158px}.adv-shop-card{min-height:64px;padding:5px;gap:4px}.adv-shop-card-icon{font-size:20px;width:23px}.adv-shop-card-text strong{font-size:11px}.adv-shop-card-text small{font-size:9px}.adv-shop-slot-pick{min-height:67px}.adv-shop-slot-icon{font-size:20px}.adv-shop-slot-name{font-size:9px}}
+@media(max-height:620px){.adv-skill-shop{gap:5px;padding:7px!important}.adv-shop-catalog{max-height:116px;min-height:72px}.adv-shop-card{min-height:57px}.adv-shop-slot-pick{min-height:56px}.adv-shop-slot-icon{font-size:19px}.adv-shop-instruction{font-size:10px}}
+
+
+/* V4.89 skill shop: catalog browse/inspect first, explicit slot selection to equip. */
+.mission-brief-card:has(.adv-skill-shop:not([hidden])){width:min(650px,96vw)}
+.adv-shop-card.previewed{border-color:#187da7;box-shadow:0 0 0 2px #bce8f5;background:#f0faff}
+.adv-shop-card.equipped.previewed{background:#e3f9ef;border-color:#158c7a}
+.adv-shop-detail{display:flex;flex-direction:column;gap:4px;padding:9px 11px;border:1px solid #a7c7d7;border-radius:10px;background:#f9fdff;min-height:86px;color:#214d68}
+.adv-shop-detail-head{display:flex;align-items:center;gap:7px;font-size:13px}
+.adv-shop-detail-icon{font-size:22px}.adv-shop-detail-cd{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:800;color:#54768a}
+.adv-shop-detail-effect,.adv-shop-detail-use{font-size:11px;line-height:1.45;margin:0}
+.adv-shop-detail-use{color:#3f6a7d}.adv-shop-detail-equipped{font-size:10px;color:#187b61;font-weight:800}
+.adv-skill-shop.choosing-slot .adv-shop-instruction{color:#0d6b8a;font-weight:850}
+.adv-shop-slot.active{border-color:#087cab;box-shadow:0 0 0 3px #55c6e9aa;background:#dcf8ff}
+.adv-shop-slot-pick{min-height:66px}
+.adv-shop-card{min-height:60px}
+.adv-shop-catalog{max-height:165px}
+.adv-shop-detail{flex:none}
+@media(max-width:480px){.adv-shop-detail{padding:7px 8px}.adv-shop-detail-effect,.adv-shop-detail-use{font-size:10px}.adv-shop-detail-head{font-size:12px}.adv-shop-detail-cd{font-size:10px}}
+@media(max-height:620px){.adv-shop-detail{min-height:0;gap:2px;padding:5px 8px}.adv-shop-detail-effect,.adv-shop-detail-use{font-size:10px;line-height:1.3}.adv-shop-catalog{max-height:112px;min-height:65px}.adv-shop-slot-pick{min-height:52px}.adv-shop-card{min-height:54px}.adv-shop-heading{font-size:14px}}
+
+/* V4.90: separate pre-match skill screen. Keep mission confirmation compact. */
+.brief-open-skills[hidden],.adv-skill-overlay[hidden]{display:none!important}
+.brief-open-skills{display:block;width:100%;margin:10px 0 0;min-height:49px;border:2px solid #71b6d1;border-radius:11px;background:#e3f4fb;color:#1a597b;font-size:15px;font-weight:900;touch-action:manipulation}
+.brief-open-skills:active{background:#c9eaf7}
+.adv-skill-overlay{position:fixed;inset:0;z-index:145;background:#071b2dec;display:flex;align-items:center;justify-content:center;padding:clamp(6px,2vh,18px);box-sizing:border-box}
+.adv-skill-screen{width:min(790px,98vw);height:min(740px,96dvh);min-height:0;box-sizing:border-box;border-radius:17px;border:2px solid #aacddb;background:#f1f8fc;box-shadow:0 18px 65px #0009;display:flex;flex-direction:column;overflow:hidden;color:#20445e}
+.adv-skill-screen-head{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;border-bottom:1px solid #c5dce7;flex:none;gap:15px}
+.adv-skill-screen-kicker{font-size:11px;font-weight:750;color:#538199}
+.adv-skill-screen-head h2{font-size:22px;line-height:1.1;margin:4px 0 0;color:#174661}
+#advSkillsCloseTop{border:1px solid #adcbd9;background:white;border-radius:9px;width:38px;height:38px;font-size:21px;color:#355e76;flex:none}
+#advSkillOverlay #advBriefConfig{display:flex!important;flex:1 1 auto;min-height:0;margin:0;border:none!important;border-radius:0!important;padding:12px 15px!important;background:transparent!important;overflow:hidden}
+#advSkillOverlay #advBriefConfig[hidden]{display:none!important}
+#advSkillOverlay .adv-shop-heading{display:none}
+#advSkillOverlay .adv-shop-catalog{flex:1 1 auto;min-height:55px;max-height:none;overflow-y:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#advSkillOverlay .adv-shop-card{min-height:62px}
+#advSkillOverlay .adv-shop-detail{flex:none;min-height:68px;max-height:110px;overflow-y:auto}
+#advSkillOverlay .adv-shop-dock{padding-top:9px}
+#advSkillOverlay .adv-shop-slot-pick{min-height:64px}
+.adv-skill-screen-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 17px;background:#e8f3f9;border-top:1px solid #c5dce7;flex:none}
+.adv-skill-screen-footer span{font-size:11px;color:#547489}
+#advSkillsDone{min-height:45px;border:0;border-radius:10px;background:#217d69;color:#fff;font-size:14px;font-weight:900;padding:8px 20px;touch-action:manipulation}
+@media(max-width:650px){#advSkillOverlay .adv-shop-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.adv-skill-screen-head{padding:7px 11px}.adv-skill-screen-head h2{font-size:18px}#advSkillOverlay #advBriefConfig{padding:7px 9px!important}.adv-skill-screen-footer{padding:7px 10px}.adv-skill-screen-footer span{font-size:10px}#advSkillsDone{font-size:12px;padding:7px 11px}}
+@media(max-height:570px){.adv-skill-screen{height:calc(100dvh - 8px)}.adv-skill-screen-head{padding:5px 10px}.adv-skill-screen-head h2{font-size:17px;margin:1px}.adv-skill-screen-kicker{font-size:9px}#advSkillOverlay #advBriefConfig{gap:5px!important;padding:5px 9px!important}#advSkillOverlay .adv-shop-instruction{font-size:10px}#advSkillOverlay .adv-shop-filter{min-height:25px;padding:3px 6px}#advSkillOverlay .adv-shop-detail{min-height:0;max-height:74px;padding:5px 8px}#advSkillOverlay .adv-shop-card{min-height:47px}#advSkillOverlay .adv-shop-slot-pick{min-height:46px}#advSkillOverlay .adv-shop-dock-header{margin-bottom:3px}#advSkillOverlay .adv-shop-status{font-size:10px}.adv-skill-screen-footer{padding:5px 10px}#advSkillsDone{min-height:35px}}
+
+/* V4.91: accessible, responsive standalone skill selection for iPad & phones. */
+#advSkillOverlay{padding:max(4px,env(safe-area-inset-top,0px)) max(5px,env(safe-area-inset-right,0px)) max(4px,env(safe-area-inset-bottom,0px)) max(5px,env(safe-area-inset-left,0px));}
+#advSkillOverlay .adv-skill-screen{width:min(860px,100%);height:min(790px,100%);max-height:100%;border-radius:13px;}
+#advSkillOverlay #advBriefConfig{padding:clamp(7px,1.5vh,13px) clamp(9px,1.5vw,17px)!important;gap:clamp(6px,1.25vh,11px)!important;min-height:0;}
+#advSkillOverlay .adv-shop-filters{gap:clamp(5px,1vw,10px);padding:2px 0 4px;overflow:visible;}
+#advSkillOverlay .adv-shop-filter{flex:1 1 0;min-width:0;min-height:clamp(35px,5.5vh,43px);font-size:clamp(13px,1.85vw,16px);padding:6px 4px;line-height:1.15;}
+#advSkillOverlay .adv-shop-catalog{min-height:52px;max-height:none;flex:1 1 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,9px);padding:3px 5px 8px;overflow-y:auto;}
+#advSkillOverlay .adv-shop-card{min-height:clamp(55px,9vh,82px);padding:clamp(6px,1vh,11px);gap:7px;}
+#advSkillOverlay .adv-shop-card-icon{font-size:clamp(23px,3.4vh,30px);width:33px;}
+#advSkillOverlay .adv-shop-card-text strong{font-size:clamp(14px,1.8vw,17px);line-height:1.22;overflow-wrap:anywhere;}
+#advSkillOverlay .adv-shop-card-text small{font-size:clamp(12px,1.5vw,14px);line-height:1.2;}
+#advSkillOverlay .adv-shop-card-meta{font-size:clamp(12px,1.4vw,14px);}
+#advSkillOverlay .adv-shop-owned{font-size:12px;}
+#advSkillOverlay .adv-shop-detail{flex:0 1 auto;min-height:0;max-height:clamp(100px,23vh,165px);padding:clamp(9px,1.3vh,14px);gap:4px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+#advSkillOverlay .adv-shop-detail-head{font-size:clamp(16px,2vw,19px);line-height:1.25;flex-wrap:wrap;}
+#advSkillOverlay .adv-shop-detail-icon{font-size:clamp(23px,3.3vh,29px);}
+#advSkillOverlay .adv-shop-detail-cd{font-size:clamp(13px,1.6vw,15px);}
+#advSkillOverlay .adv-shop-detail-effect,#advSkillOverlay .adv-shop-detail-use{font-size:clamp(14px,1.75vw,17px);line-height:1.42;overflow-wrap:anywhere;}
+#advSkillOverlay .adv-shop-detail-equipped{font-size:13px;}
+#advSkillOverlay .adv-shop-dock{padding-top:clamp(5px,1vh,9px);}
+#advSkillOverlay .adv-shop-dock-header{font-size:clamp(13px,1.6vw,16px);margin-bottom:6px;}
+#advSkillOverlay .adv-shop-clear{font-size:clamp(12px,1.5vw,14px);min-height:32px;}
+#advSkillOverlay .adv-shop-slots{gap:clamp(5px,1vw,10px);}
+#advSkillOverlay .adv-shop-slot-pick{min-height:clamp(51px,9.5vh,83px);padding:4px 2px;gap:2px;}
+#advSkillOverlay .adv-shop-slot-num{font-size:clamp(11px,1.4vw,13px);}
+#advSkillOverlay .adv-shop-slot-icon{font-size:clamp(21px,3.4vh,30px);}
+#advSkillOverlay .adv-shop-slot-name{font-size:clamp(11px,1.5vw,14px);}
+#advSkillOverlay .adv-shop-slot-remove{width:27px;height:27px;min-width:27px;font-size:19px;}
+#advSkillOverlay .adv-shop-status{font-size:clamp(12px,1.5vw,14px);line-height:1.3;margin-top:4px;min-height:0;}
+#advSkillOverlay .adv-skill-screen-kicker{font-size:clamp(12px,1.4vw,14px);}
+#advSkillOverlay .adv-skill-screen-head h2{font-size:clamp(19px,2.5vw,24px);}
+#advSkillOverlay .adv-skill-screen-footer span{font-size:clamp(12px,1.4vw,14px);}
+#advSkillOverlay #advSkillsDone{min-height:40px;font-size:clamp(13px,1.6vw,16px);}
+@media(max-width:700px){
+ #advSkillOverlay .adv-shop-catalog{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #advSkillOverlay .adv-shop-card-text strong{font-size:14px;}
+ #advSkillOverlay .adv-shop-card-text small{font-size:12px;}
+ #advSkillOverlay .adv-shop-card-meta{font-size:12px;}
+}
+@media(max-width:410px){
+ #advSkillOverlay .adv-shop-card{padding:6px 4px;gap:3px;}
+ #advSkillOverlay .adv-shop-card-icon{width:24px;font-size:22px;}
+ #advSkillOverlay .adv-shop-card-text strong{font-size:13px;}
+ #advSkillOverlay .adv-shop-card-meta{font-size:11px;}
+ #advSkillOverlay .adv-shop-detail-effect,#advSkillOverlay .adv-shop-detail-use{font-size:14px;}
+ #advSkillOverlay .adv-shop-slot-name{font-size:11px;}
+}
+@media(max-height:540px){
+ #advSkillOverlay .adv-skill-screen-head{padding:4px 11px;}
+ #advSkillOverlay .adv-skill-screen-head h2{margin:0;font-size:19px;}
+ #advSkillOverlay .adv-skill-screen-kicker{display:none;}
+ #advSkillOverlay #advBriefConfig{padding:5px 10px!important;gap:5px!important;}
+ #advSkillOverlay .adv-shop-filter{min-height:33px;font-size:13px;}
+ #advSkillOverlay .adv-shop-catalog{min-height:36px;}
+ #advSkillOverlay .adv-shop-card{min-height:52px;}
+ #advSkillOverlay .adv-shop-detail{max-height:clamp(90px,27vh,130px);padding:7px 10px;}
+ #advSkillOverlay .adv-shop-detail-effect,#advSkillOverlay .adv-shop-detail-use{font-size:14px;line-height:1.35;}
+ #advSkillOverlay .adv-shop-slot-pick{min-height:48px;}
+ #advSkillOverlay .adv-shop-slot-icon{font-size:20px;}
+ #advSkillOverlay .adv-shop-dock-header{margin-bottom:3px;}
+ #advSkillOverlay .adv-shop-status{display:none;}
+ #advSkillOverlay .adv-skill-screen-footer{padding:4px 10px;}
+ #advSkillOverlay #advSkillsDone{min-height:35px;}
+}
+@media(max-height:420px){
+ #advSkillOverlay .adv-shop-detail{max-height:92px;}
+ #advSkillOverlay .adv-shop-slot-pick{min-height:43px;}
+ #advSkillOverlay .adv-shop-slot-icon{font-size:18px;}
+ #advSkillOverlay .adv-shop-slot-name{font-size:11px;}
+ #advSkillOverlay .adv-shop-card{min-height:46px;}
+}
+
+/* V4.92: compact landscape layout keeps the skill explanation visible without hiding it in a 35px strip. */
+@media (min-width:600px) and (max-height:540px){
+ #advSkillOverlay #advBriefConfig.adv-skill-shop{
+  display:grid!important;
+  grid-template-columns:minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-rows:auto minmax(0,1fr) auto;
+  column-gap:9px!important;
+  row-gap:5px!important;
+ }
+ #advSkillOverlay .adv-shop-filters{grid-column:1 / -1;grid-row:1;}
+ #advSkillOverlay .adv-shop-catalog{grid-column:1;grid-row:2;min-height:0;max-height:none;height:100%;align-content:start;overflow-y:auto;}
+ #advSkillOverlay .adv-shop-detail{grid-column:2;grid-row:2;min-height:0;max-height:none;height:100%;box-sizing:border-box;overflow-y:auto;}
+ #advSkillOverlay .adv-shop-dock{grid-column:1 / -1;grid-row:3;min-height:0;}
+ #advSkillOverlay .adv-shop-detail-head{gap:4px;}
+ #advSkillOverlay .adv-shop-detail-effect,#advSkillOverlay .adv-shop-detail-use{font-size:14px;line-height:1.35;}
+}
 </style></head><body class="is-setup">
 <div class="landscape-warning">請將 iPad 轉成橫向，即可使用雙手操作躲數球。<small>建議使用 Safari 的全螢幕檢視</small></div>
 <div class="quick-tactic-drawer" id="quickTacticDrawer" hidden><div class="tactic-drawer-head"><strong>戰術指定</strong><button id="closeQuickTactics" type="button">✕ 關閉</button></div><div class="quick-tactic-tabs" role="tablist" aria-label="戰術分類"><button type="button" id="tacticTabAttack" data-tactic-tab="atkGroup" class="active" aria-selected="true">🎯 進攻</button><button type="button" id="tacticTabDefense" data-tactic-tab="defGroup" aria-selected="false">🛡 保護</button><button type="button" id="tacticTabBlock" data-tactic-tab="blockGroup" aria-selected="false">🧱 擋球</button></div><div id="quickTacticContent"></div></div>
@@ -1249,7 +1446,7 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
     <div id="leftControls" class="left-controls secondary-dock"></div>
   </div>
 </div><aside class="tools" aria-label="遊戲操作">
-  <div class="brand">躲數球 <span class="brand-version">V4.44</span></div><button id="closeSettings" type="button" class="close-settings">✕ 關閉設定</button>
+  <div class="brand">躲數球 <span class="brand-version">V4.88</span></div><button id="closeSettings" type="button" class="close-settings">✕ 關閉設定</button>
   <section class="sidebar-section main-actions" aria-label="比賽控制">
     <button id="start" class="primary">▶ 開始比賽</button>
     <div class="toolrow"><button id="pause" disabled>Ⅱ 暫停</button><button id="reset">↻ 重來</button></div>
@@ -1287,7 +1484,7 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
 </aside>
 <main class="main"><div class="scoreboard"><div class="match-status"><div class="meta" id="period">賽前排陣</div><div id="attackClock" class="attack-clock" aria-live="off">進攻限時 15 秒</div></div><div class="scorecol blue"><span>藍隊</span><b id="blueScore">0</b></div><div class="centered"><div id="timer" class="clock">05:00</div></div><div class="scorecol orange"><b id="orangeScore">0</b><span>橘隊</span></div></div>
 <div class="play-area"><div class="boardbox"><div id="bossHud" hidden>👑 鐵壁隊長 · <span id="bossPhaseText">觀察防守</span></div><svg id="court" viewBox="125 90 850 520" preserveAspectRatio="xMidYMid meet" aria-label="加減乘除躲數球互動球場"></svg><div id="toast"></div><div id="eventBanner" aria-live="polite"></div><div id="victory"><div class="victory-card"><div style="font-size:38px">🏆</div><h2 id="victoryTitle">比賽結束</h2><div class="vscore" id="victoryScore">0 : 0</div><p id="victoryReason"></p><div id="missionResult" class="mission-result" hidden></div><section id="matchRecap" class="match-recap" aria-label="賽後回顧"><details id="recapDetails"><summary>查看命中與得分過程</summary><div id="recapEvents" class="recap-events"></div></details></section><button id="victoryAgain">再玩一局</button><button id="victoryNext" class="mission-next" hidden>下一關 ▶</button><button id="victoryModes" class="mission-modes">選擇模式</button></div></div><div id="aimHelp" hidden></div><div id="popup"></div>
-<div id="intro" class="hide"><div class="introcard"><h2>🏐 躲數球 V4.55</h2><p>拖曳球員移動，使用瞄準盤投球。<br>可從「模式選擇」切換冒險與其他挑戰。</p><button id="introClose">進入經典模式</button></div></div>
+<div id="intro" class="hide"><div class="introcard"><h2>🏐 躲數球 V4.88</h2><p>拖曳球員移動，使用瞄準盤投球。<br>可從「模式選擇」切換冒險與其他挑戰。</p><button id="introClose">進入經典模式</button></div></div>
 </div>
 </div><div class="hint"><span id="status">藍：左內右外｜橘：右內左外</span><small id="ballStatus">球權：藍隊</small><div class="chips"><span class="chip" id="countBlue">藍 內11／外3</span><span class="chip" id="countOrange">橘 內11／外3</span></div></div></main><div class="joybar" aria-label="快速選擇球員與虛擬搖桿"><div id="rightSelectDock" class="right-select-dock"></div><div id="rightActionsDock" class="right-actions-dock"></div><button class="joytoggle" id="showSquad" type="button" aria-expanded="true">球員名單 ▴</button><div class="joysquad" id="joySquad" aria-label="快速選擇藍隊球員"></div><div class="joywho" id="joyWho">操控：1 號</div><div id="controlSwitchHint" role="status" aria-live="polite"></div><div class="joypossession"><span id="joyHolder">持球：—</span><button id="jumpHolder" type="button" title="切換控制到藍隊持球者">切到持球</button></div><button id="quickPass" class="joypass" type="button" title="把球傳給目前選取的藍隊球員">傳球</button><button id="advSkill" type="button" hidden>🛡 守護屏障</button><div class="dashbar"><button id="dashButton" class="dashbutton" type="button" disabled aria-label="目前操控球員衝刺">⚡ 衝刺</button><div class="dash-meter" aria-hidden="true"><span id="dashMeter"></span></div><div class="dash-caption" id="dashCaption">冷卻 4 秒</div></div><div id="joystick" role="application" aria-label="拖曳控制所選球員方向"><div class="cross"></div><div id="joyKnob"></div></div></div></div>
 <div id="diagnostics" hidden></div>
@@ -1332,14 +1529,43 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
       <label for="briefSkillSelect" style="flex:none">移動技能</label>
       <select id="briefSkillSelect" style="flex:1;min-width:0;border-radius:8px;padding:8px 6px;font-size:13px;background:#fff;color:#174f6a"><option value="normal">⚡ 普通衝刺</option><option value="wind">💨 疾風閃步</option></select>
     </div>
+    <button type="button" id="briefOpenSkills" class="brief-open-skills" hidden>⚡ 技能選擇</button>
     <div class="mission-brief-actions"><button type="button" id="briefBack">返回</button><button type="button" id="briefConfirm">開始 ▶</button></div>
+  </div>
+</div>
+<div id="advSkillOverlay" class="adv-skill-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="advSkillsTitle">
+  <div class="adv-skill-screen">
+    <div class="adv-skill-screen-head">
+      <div><div class="adv-skill-screen-kicker">冒險模式 · 賽前設定</div><h2 id="advSkillsTitle">技能選擇</h2></div>
+      <button type="button" id="advSkillsCloseTop" aria-label="完成技能選擇並返回關卡">✕</button>
+    </div>
+    <div id="advBriefConfig" class="adv-brief-config" hidden></div>
+    <div class="adv-skill-screen-footer">
+      <span id="advSkillFooterSummary">可以不裝備技能直接開始</span>
+      <button type="button" id="advSkillsDone">✓ 完成配置，返回關卡</button>
+    </div>
   </div>
 </div>
 <script>
 (()=>{'use strict';
 const svg=document.querySelector('#court'),NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id), clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), hypot=Math.hypot;
+// 單一版本來源；標題、左上角及介紹視窗均由此設定同步。
+const GAME_VERSION='V4.92';
+document.title='躲數球'+GAME_VERSION;
+const versionLabel=document.querySelector('.brand-version');if(versionLabel)versionLabel.textContent=GAME_VERSION;
+const introTitle=document.querySelector('#intro h2');if(introTitle)introTitle.textContent='🏐 躲數球 '+GAME_VERSION;
 const nums=['1','2','3','4','5','6','7','8','9','−1','−5','0','×2','÷2'];const roleNames={attack:'進攻',defend:'防守',evade:'閃避',none:'一般'};
-const roleStats={attack:{a:5,c:2,d:1},defend:{a:1,c:5,d:2},evade:{a:2,c:1,d:5},none:{a:3,c:3,d:3}};
+const roleStats={attack:{a:6,c:2,d:1},defend:{a:2,c:6,d:2},evade:{a:2,c:2,d:6},none:{a:3.2,c:3.2,d:3.2}};
+// Each number has a subtle, deterministic specialty so same-role players are not clones.
+// This is shared by blue and orange; difficulty modifiers still apply only to orange AI.
+function roleStatsFor(p){
+ const base=roleStats[p?.role]||roleStats.none;
+ if(!p)return base;
+ const i=Number(String(p.id||'').split('-').pop())||0;
+ const focus=i%4;
+ if(p._roleStatRole===p.role&&p._roleStatCache)return p._roleStatCache;
+ p._roleStatRole=p.role;return (p._roleStatCache={a:clamp(base.a+(focus===0?.55:focus===3?-.25:0),1,6.6),c:clamp(base.c+(focus===1?.55:focus===0?-.20:0),1,6.6),d:clamp(base.d+(focus===2?.55:focus===1?-.20:0),1,6.6)});
+}
 const outerB=[[770,127],[917,270],[785,562],[914,432],[720,128],[810,564],[923,344],[742,563],[840,125],[915,528],[732,153]];
 const outerO=[[329,127],[183,270],[315,562],[186,432],[380,128],[290,564],[181,344],[355,563],[260,125],[186,528],[380,153]];
 const OWN={blue:{inner:[[292,523,192,508]],outer:[[722,943,122,158],[862,943,155,545],[722,943,542,578]]},orange:{inner:[[577,808,192,508]],outer:[[157,378,122,158],[157,238,155,545],[157,378,542,578]]}};
@@ -1397,51 +1623,51 @@ const debugMode=new URLSearchParams(location.search).get('debug')==='1';
 const CHAPTERS=['躲數球新秀','戰術高手','冠軍之路'];
 const LEVELS=[
  // V4.00 冒險第一章：以現有球場物理、數學運算及 AI 為基礎的四關。
- {id:'1-1',name:'開幕挑戰',desc:'150 秒內取得 16 分。這場先熟悉瞄準和計分。',goal:'score',score:16,duration:150,difficulty:'easy',blueInner:11,orangeInner:9,cpu:'balanced',cpuTier:0,aiStyle:'basic',adventure:true,chapter:1,scene:'學校體育館',outro:'第一場贏了，繼續下一場。'},
- {id:'1-2',name:'雙重目標',desc:'擊中橘隊 5 號及 −5 號，順序不限。',goal:'targets',targets:['5','−5'],duration:210,difficulty:'easy',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:0,aiStyle:'evade',adventure:true,chapter:1,scene:'學校體育館',outro:'兩個指定號碼都打中了。'},
- {id:'1-3',name:'傳球破陣',desc:'成功傳球至少 1 次，並命中 7 號。',goal:'passTarget',target:'7',duration:200,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:1,aiStyle:'guard',passesNeeded:1,adventure:true,chapter:1,scene:'學校體育館',outro:'傳球和進攻都做到了。'},
- {id:'1-4',name:'鐵壁隊長',desc:'擊敗鐵壁隊長，比分剛好 30 分。',goal:'boss30',bossNum:'7',duration:250,difficulty:'normal',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:1,aiStyle:'guard',adventure:true,chapter:1,boss:true,bossKind:'iron',scene:'鋼鐵競技場',outro:'鐵壁隊長退場，下一場等著我們。',reward:'守護屏障'},
+ {id:'1-1',name:'開幕挑戰',desc:'熟悉基本投球與瞄準。 達到30分或淘汰對方全部內場即可獲勝。',goal:'score',score:16,duration:150,difficulty:'easy',blueInner:11,orangeInner:9,cpu:'balanced',cpuTier:0,aiStyle:'basic',adventure:true,chapter:1,scene:'學校體育館',outro:'第一場贏了，繼續下一場。'},
+ {id:'1-2',name:'雙重目標',desc:'練習分辨正負號碼。 達到30分或淘汰對方全部內場即可獲勝。',goal:'targets',targets:['5','−5'],duration:210,difficulty:'easy',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:0,aiStyle:'evade',adventure:true,chapter:1,scene:'學校體育館',outro:'兩個指定號碼都打中了。'},
+ {id:'1-3',name:'傳球破陣',desc:'透過傳球創造進攻機會。 達到30分或淘汰對方全部內場即可獲勝。',goal:'passTarget',target:'7',duration:200,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:1,aiStyle:'guard',passesNeeded:1,adventure:true,chapter:1,scene:'學校體育館',outro:'傳球和進攻都做到了。'},
+ {id:'1-4',name:'鐵壁隊長',desc:'觀察鐵壁隊長的護盾空檔。 達到30分或淘汰對方全部內場即可獲勝。',goal:'boss30',bossNum:'7',duration:250,difficulty:'normal',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:1,aiStyle:'guard',adventure:true,chapter:1,boss:true,bossKind:'iron',scene:'鋼鐵競技場',outro:'鐵壁隊長退場，下一場等著我們。',reward:'守護屏障'},
  // 第二幕：守衛試煉後的正式資格賽；1-4 轉為中途小 Boss，1-8 為章節終戰。
- {id:'1-5',name:'逆風追分',desc:'開局 12：18 落後；在 180 秒內完成逆轉。',goal:'reverse',duration:180,startBlue:12,startOrange:18,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:1,aiStyle:'math',adventure:true,chapter:1,act:2,scene:'戶外運動場',outro:'六分的差距，追回來了。'},
- {id:'1-6',name:'外場突擊',desc:'用藍隊外場球員有效命中至少 1 次。',goal:'outer',count:1,duration:210,difficulty:'normal',blueInner:9,orangeInner:10,cpu:'balanced',cpuTier:1,aiStyle:'pass',adventure:true,chapter:1,act:2,scene:'戶外運動場',outro:'外場這一球打得漂亮。'},
- {id:'1-7',name:'精算追擊',desc:'從 18 分開始，最多投 7 球，剛好取得 30 分。',goal:'exact',startBlue:18,shotcap:7,duration:220,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:1,aiStyle:'math',adventure:true,chapter:1,act:2,scene:'未來競技場',outro:'算對了，剛好三十分。'},
- {id:'1-8',name:'聯盟總教官',desc:'270 秒內取得 30 分，並擊敗聯盟總教官。',goal:'boss30',bossNum:'9',duration:270,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'aggressive',cpuTier:2,aiStyle:'pass',adventure:true,chapter:1,act:2,boss:true,bossKind:'commander',scene:'未來競技場',outro:'總教官也輸了。第一章結束。',reward:'新秀冠軍徽章'},
+ {id:'1-5',name:'逆風追分',desc:'從落後比分展開追擊。 達到30分或淘汰對方全部內場即可獲勝。',goal:'reverse',duration:180,startBlue:12,startOrange:18,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:1,aiStyle:'math',adventure:true,chapter:1,act:2,scene:'戶外運動場',outro:'六分的差距，追回來了。'},
+ {id:'1-6',name:'外場突擊',desc:'讓外場也加入進攻。 達到30分或淘汰對方全部內場即可獲勝。',goal:'outer',count:1,duration:210,difficulty:'normal',blueInner:9,orangeInner:10,cpu:'balanced',cpuTier:1,aiStyle:'pass',adventure:true,chapter:1,act:2,scene:'戶外運動場',outro:'外場這一球打得漂亮。'},
+ {id:'1-7',name:'精算追擊',desc:'用有限投球次數安排得分。 達到30分或淘汰對方全部內場即可獲勝。',goal:'exact',startBlue:18,shotcap:7,duration:220,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:1,aiStyle:'math',adventure:true,chapter:1,act:2,scene:'未來競技場',outro:'算對了，剛好三十分。'},
+ {id:'1-8',name:'聯盟總教官',desc:'面對會變陣的聯盟總教官。 達到30分或淘汰對方全部內場即可獲勝。',goal:'boss30',bossNum:'9',duration:270,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'aggressive',cpuTier:2,aiStyle:'pass',adventure:true,chapter:1,act:2,boss:true,bossKind:'commander',scene:'未來競技場',outro:'總教官也輸了。第一章結束。',reward:'新秀冠軍徽章'},
  // V4.16 第二章正式八關：速度預判→指定追擊→化解攻勢→舊Boss→戰術切換→追分→殘影試煉→疾風獵手。
- {id:'2-1',name:'追風起點',desc:'150 秒內取得 18 分，迎戰速度型隊伍。',goal:'score',score:18,duration:150,difficulty:'normal',blueInner:11,orangeInner:9,cpu:'balanced',cpuTier:1,aiStyle:'evade',adventure:true,chapter:2,windChapter:true,scene:'疾風競技場',outro:'第一場疾風戰，贏了。'},
- {id:'2-2',name:'移動目標',desc:'180 秒內擊中 3 號與 8 號。8 號會側步。',goal:'targets',targets:['3','8'],duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:1,aiStyle:'evade',adventure:true,chapter:2,windChapter:true,movingTargets:true,eliteAbilities:[{num:'8',kind:'sidestep',name:'風行迴避'}],scene:'疾風競技場',outro:'八號這次沒閃掉。'},
- {id:'2-3',name:'風切突襲',desc:'180 秒內化解 2 次攻擊，並取得 22 分。6 號和 9 號都會風切投球。',goal:'windDefense',defensesNeeded:2,score:22,duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'aggressive',cpuTier:1,aiStyle:'press',adventure:true,chapter:2,windChapter:true,eliteAbilities:[{num:'6',kind:'strike',style:'wind',name:'風切投球'},{num:'9',kind:'strike',style:'wind',name:'風切投球'}],scene:'疾風競技場',outro:'撐過兩波進攻，分數也拿到了。'},
- {id:'2-4',name:'鐵壁再臨',desc:'180 秒內擊敗鐵壁隊長，並取得 30 分。',goal:'boss30',bossNum:'7',duration:180,difficulty:'normal',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'pass',adventure:true,chapter:2,windChapter:true,boss:true,bossKind:'iron',windIronReturn:true,scene:'疾風鋼鐵競技場',outro:'換了球場，結果還是我們贏。'},
- {id:'2-5',name:'風向轉換',desc:'180 秒內取得 25 分。風向、風速都會變，6 號與 9 號會風切投球。',goal:'score',score:25,duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:2,aiStyle:'pass',adventure:true,chapter:2,windChapter:true,windTactics:true,eliteAbilities:[{num:'6',kind:'strike',style:'wind',name:'風切投球'},{num:'9',kind:'strike',style:'wind',name:'疾風強投'}],scene:'疾風競技場',outro:'風一再變，球還是投進去了。'},
- {id:'2-6',name:'限時追擊',desc:'從 12：21 落後開始，90 秒內取得 30 分或在終場時反超。7 號會追擊強投。',goal:'reverse',duration:90,startBlue:12,startOrange:21,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:2,aiStyle:'math',adventure:true,chapter:2,windChapter:true,eliteAbilities:[{num:'7',kind:'strike',style:'wind',name:'追擊強投'}],scene:'疾風競技場',outro:'這場追分，總算追到了。'},
- {id:'2-7',name:'殘影試煉',desc:'180 秒內命中殘影精英 8 號，並取得 25 分。',goal:'wind25',windNum:'8',duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:1,aiStyle:'evade',adventure:true,chapter:2,windChapter:true,wind:true,windElite:true,scene:'疾風競技場',outro:'殘影再快，也有打中的時候。'},
- {id:'2-8',name:'疾風獵手',desc:'240 秒內取得 30 分，並打光疾風獵手 8 號的血量。',goal:'wind30',windNum:'8',duration:240,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'aggressive',cpuTier:2,aiStyle:'pass',adventure:true,chapter:2,windChapter:true,wind:true,windBoss:true,eliteAbilities:[{num:'6',kind:'strike',style:'wind',name:'風切投球'}],scene:'疾風王座競技場',outro:'疾風獵手停下來了。',reward:'衝刺'},
+ {id:'2-1',name:'追風起點',desc:'迎戰持續移動的疾風隊。 達到30分或淘汰對方全部內場即可獲勝。',goal:'score',score:18,duration:150,difficulty:'normal',blueInner:11,orangeInner:9,cpu:'balanced',cpuTier:1,aiStyle:'evade',adventure:true,chapter:2,windChapter:true,scene:'疾風競技場',outro:'第一場疾風戰，贏了。'},
+ {id:'2-2',name:'移動目標',desc:'預判8號的側步動作。 達到30分或淘汰對方全部內場即可獲勝。',goal:'targets',targets:['3','8'],duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:1,aiStyle:'evade',adventure:true,chapter:2,windChapter:true,movingTargets:true,eliteAbilities:[{num:'8',kind:'sidestep',name:'風行迴避'}],scene:'疾風競技場',outro:'八號這次沒閃掉。'},
+ {id:'2-3',name:'風切突襲',desc:'利用傳球破解風切攻擊。 達到30分或淘汰對方全部內場即可獲勝。',goal:'windDefense',defensesNeeded:2,score:22,duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'aggressive',cpuTier:1,aiStyle:'press',adventure:true,chapter:2,windChapter:true,eliteAbilities:[{num:'6',kind:'strike',style:'wind',name:'風切投球'},{num:'9',kind:'strike',style:'wind',name:'風切投球'}],scene:'疾風競技場',outro:'撐過兩波進攻，分數也拿到了。'},
+ {id:'2-4',name:'鐵壁再臨',desc:'把握鐵壁隊長的護盾空檔。 達到30分或淘汰對方全部內場即可獲勝。',goal:'boss30',bossNum:'7',duration:180,difficulty:'normal',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'pass',adventure:true,chapter:2,windChapter:true,boss:true,bossKind:'iron',windIronReturn:true,scene:'疾風鋼鐵競技場',outro:'換了球場，結果還是我們贏。'},
+ {id:'2-5',name:'風向轉換',desc:'風向持續轉換，重新判斷球路。 達到30分或淘汰對方全部內場即可獲勝。',goal:'score',score:25,duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:2,aiStyle:'pass',adventure:true,chapter:2,windChapter:true,windTactics:true,eliteAbilities:[{num:'6',kind:'strike',style:'wind',name:'風切投球'},{num:'9',kind:'strike',style:'wind',name:'疾風強投'}],scene:'疾風競技場',outro:'風一再變，球還是投進去了。'},
+ {id:'2-6',name:'限時追擊',desc:'從落後比分完成追擊。 達到30分或淘汰對方全部內場即可獲勝。',goal:'reverse',duration:90,startBlue:12,startOrange:21,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:2,aiStyle:'math',adventure:true,chapter:2,windChapter:true,eliteAbilities:[{num:'7',kind:'strike',style:'wind',name:'追擊強投'}],scene:'疾風競技場',outro:'這場追分，總算追到了。'},
+ {id:'2-7',name:'殘影試煉',desc:'觀察殘影精英的瞬步時機。 達到30分或淘汰對方全部內場即可獲勝。',goal:'wind25',windNum:'8',duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:1,aiStyle:'evade',adventure:true,chapter:2,windChapter:true,wind:true,windElite:true,scene:'疾風競技場',outro:'殘影再快，也有打中的時候。'},
+ {id:'2-8',name:'疾風獵手',desc:'挑戰疾風獵手的高速技能。 達到30分或淘汰對方全部內場即可獲勝。',goal:'wind30',windNum:'8',duration:240,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'aggressive',cpuTier:2,aiStyle:'pass',adventure:true,chapter:2,windChapter:true,wind:true,windBoss:true,eliteAbilities:[{num:'6',kind:'strike',style:'wind',name:'風切投球'}],scene:'疾風王座競技場',outro:'疾風獵手停下來了。',reward:'衝刺'},
  // V4.22 第三章：鋼鐵要塞。保護圈僅在指定時間保護指定號碼，冷卻時可正常命中。
- {id:'3-1',name:'要塞入口',desc:'180 秒內取得 22 分。對手守得很緊。',goal:'score',score:22,duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:1,aiStyle:'guard',adventure:true,chapter:3,steelChapter:true,eliteAbilities:[{num:'8',kind:'guardcatch',name:'強化接球'}],scene:'鋼鐵要塞前庭',outro:'鋼鐵隊的第一道防線過了。'},
- {id:'3-2',name:'雙重守衛',desc:'180 秒內擊中 3 號和 7 號。守衛會接球，也會開盾。',goal:'targets',targets:['3','7'],duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:1,aiStyle:'guard',adventure:true,chapter:3,steelChapter:true,fortressShieldNums:['7'],eliteAbilities:[{num:'3',kind:'guardcatch',name:'雙衛接球'}],scene:'鋼鐵要塞前庭',outro:'雙重守衛都退場了。'},
- {id:'3-3',name:'護盾支援',desc:'210 秒內取得 23 分。8 號受援護，5 號擅長接應。',goal:'score',score:23,duration:210,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:2,aiStyle:'guard',adventure:true,chapter:3,steelChapter:true,fortressShieldNums:['8'],eliteAbilities:[{num:'5',kind:'relay',name:'要塞接應'}],scene:'鋼鐵要塞內城',outro:'援護再好，還是有空檔。'},
- {id:'3-4',name:'鐵壁指揮官',desc:'230 秒內取得 30 分，擊敗鐵壁隊長。5 號接應、9 號反擊。',goal:'boss30',bossNum:'7',duration:230,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'pass',adventure:true,chapter:3,steelChapter:true,boss:true,bossKind:'iron',fortressShieldNums:['8'],eliteAbilities:[{num:'9',kind:'strike',style:'steel',name:'鋼鐵反擊'},{num:'5',kind:'relay',name:'鋼鐵傳令'}],scene:'鋼鐵指揮所',outro:'鐵壁隊長這次也沒擋住。'},
- {id:'3-5',name:'破解連鎖',desc:'210 秒內先命中供能者 3 號，再命中 7 號。',goal:'orderedTargets',targets:['3','7'],duration:210,difficulty:'normal',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'guard',adventure:true,chapter:3,steelChapter:true,fortressShieldNums:['7'],fortressCoreNum:'3',eliteAbilities:[{num:'3',kind:'guardcatch',name:'核心守護'}],scene:'鋼鐵要塞內城',outro:'供能斷了，七號也出局了。'},
- {id:'3-6',name:'攻守逆轉',desc:'195 秒內取得 25 分。6 號與 9 號會在變陣後強投。',goal:'score',score:25,duration:195,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:2,aiStyle:'pass',adventure:true,chapter:3,steelChapter:true,fortressAiSwitch:true,eliteAbilities:[{num:'6',kind:'strike',style:'fire',name:'赤焰球'},{num:'9',kind:'strike',style:'steel',name:'鋼鐵反擊'}],scene:'鋼鐵要塞內城',outro:'對手換了打法，我們也接住了。'},
- {id:'3-7',name:'最後防線',desc:'從 18 分開始，最多投 7 球，剛好取得 30 分。',goal:'exact',startBlue:18,shotcap:7,duration:220,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'math',adventure:true,chapter:3,steelChapter:true,fortressShieldNums:['9'],scene:'鋼鐵核心室',outro:'最後的算式剛好。'},
- {id:'3-8',name:'鋼鐵巨衛',desc:'270 秒內取得 30 分，擊敗四格血量的鋼鐵巨衛。',goal:'boss30',bossNum:'9',duration:270,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'guard',adventure:true,chapter:3,steelChapter:true,boss:true,bossKind:'giant',fortressShieldNums:['3','7'],eliteAbilities:[{num:'6',kind:'strike',style:'fire',name:'熔鋼火球'},{num:'5',kind:'relay',name:'護衛傳令'}],scene:'鋼鐵核心王座',outro:'要塞的最後一道防線倒了。',reward:'要塞破防徽章（紀念，無玩家技能）'},
- {id:'4-1',name:'正負試算',desc:'從 12 分開始，180 秒內取得至少 24 分。',goal:'score',score:24,startBlue:12,duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:1,aiStyle:'math',adventure:true,chapter:4,mathChapter:true,scene:'運算迷城入口',outro:'正負號總算沒看錯。'},
- {id:'4-2',name:'雙符號追蹤',desc:'190 秒內先命中 −5 號，再命中 8 號。',goal:'orderedTargets',targets:['−5','8'],duration:190,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:2,aiStyle:'evade',adventure:true,chapter:4,mathChapter:true,eliteAbilities:[{num:'8',kind:'sidestep',name:'符文側步'}],scene:'運算迷城入口',outro:'命中順序沒弄錯。'},
- {id:'4-3',name:'倍數守衛',desc:'200 秒內命中 ×2 號與 7 號。9 號會符文強投。',goal:'targets',targets:['×2','7'],duration:200,difficulty:'normal',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'guard',adventure:true,chapter:4,mathChapter:true,mathSealNums:['×2'],eliteAbilities:[{num:'9',kind:'strike',style:'seal',name:'封印球'},{num:'7',kind:'guardcatch',name:'符文接球'}],scene:'倍數迴廊',outro:'兩個號碼都打到了。'},
- {id:'4-4',name:'疾風亂入',desc:'220 秒內命中殘影精英 8 號，並剛好取得 30 分。',goal:'wind30',windNum:'8',duration:220,difficulty:'hard',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:2,aiStyle:'evade',adventure:true,chapter:4,mathChapter:true,wind:true,windElite:true,mathWindRematch:true,eliteAbilities:[{num:'5',kind:'relay',name:'符文接應'}],scene:'倍數迴廊',outro:'這次在迷城也贏了他。'},
- {id:'4-5',name:'封印核心',desc:'220 秒內先命中 3 號，再命中 7 號。',goal:'orderedTargets',targets:['3','7'],duration:220,difficulty:'normal',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'guard',adventure:true,chapter:4,mathChapter:true,mathSealNums:['7'],mathCoreNum:'3',eliteAbilities:[{num:'3',kind:'guardcatch',name:'核心護符'}],scene:'封印工房',outro:'結界停了，輪到七號出局。'},
- {id:'4-6',name:'替代算式',desc:'從 18 分開始，最多投 7 球，剛好取得 30 分。',goal:'exact',startBlue:18,shotcap:7,duration:220,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'math',adventure:true,chapter:4,mathChapter:true,mathSealNums:['×2'],scene:'封印工房',outro:'不用乘二，也能湊到三十分。'},
- {id:'4-7',name:'雙人術式',desc:'230 秒內依序命中 3 號、7 號。場上有符文折射球與封印球。',goal:'orderedTargets',targets:['3','7'],duration:230,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'aggressive',cpuTier:2,aiStyle:'pass',adventure:true,chapter:4,mathChapter:true,mathSealNums:['7'],mathCoreNum:'3',eliteAbilities:[{num:'7',kind:'strike',style:'arcane',name:'符文折射球'},{num:'5',kind:'relay',name:'雙子接應'},{num:'9',kind:'strike',style:'seal',name:'封印球'}],scene:'雙子術式間',outro:'雙人術式被拆開了。'},
- {id:'4-8',name:'數界魔導士',desc:'300 秒內取得 30 分，擊敗四格血量的數界魔導士。',goal:'boss30',bossNum:'9',duration:300,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'math',adventure:true,chapter:4,mathChapter:true,boss:true,bossKind:'mage',mathSealNums:['3','×2'],mathRotateSeal:true,eliteAbilities:[{num:'6',kind:'strike',style:'arcane',name:'符文強投'},{num:'5',kind:'relay',name:'奧術傳令'},{num:'7',kind:'strike',style:'seal',name:'封印球'}],scene:'數界核心王座',outro:'數界魔導士輸了，迷城打開了。',reward:'迷城解謎徽章（紀念，無玩家技能）'},
+ {id:'3-1',name:'要塞入口',desc:'突破要塞入口的接球防線。 達到30分或淘汰對方全部內場即可獲勝。',goal:'score',score:22,duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:1,aiStyle:'guard',adventure:true,chapter:3,steelChapter:true,eliteAbilities:[{num:'8',kind:'guardcatch',name:'強化接球'}],scene:'鋼鐵要塞前庭',outro:'鋼鐵隊的第一道防線過了。'},
+ {id:'3-2',name:'雙重守衛',desc:'挑戰接球與護盾的雙重守衛。 達到30分或淘汰對方全部內場即可獲勝。',goal:'targets',targets:['3','7'],duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:1,aiStyle:'guard',adventure:true,chapter:3,steelChapter:true,fortressShieldNums:['7'],eliteAbilities:[{num:'3',kind:'guardcatch',name:'雙衛接球'}],scene:'鋼鐵要塞前庭',outro:'雙重守衛都退場了。'},
+ {id:'3-3',name:'護盾支援',desc:'抓住8號援護停止的空檔。 達到30分或淘汰對方全部內場即可獲勝。',goal:'score',score:23,duration:210,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:2,aiStyle:'guard',adventure:true,chapter:3,steelChapter:true,fortressShieldNums:['8'],eliteAbilities:[{num:'5',kind:'relay',name:'要塞接應'}],scene:'鋼鐵要塞內城',outro:'援護再好，還是有空檔。'},
+ {id:'3-4',name:'鐵壁指揮官',desc:'面對鐵壁指揮官與傳令支援。 達到30分或淘汰對方全部內場即可獲勝。',goal:'boss30',bossNum:'7',duration:230,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'pass',adventure:true,chapter:3,steelChapter:true,boss:true,bossKind:'iron',fortressShieldNums:['8'],eliteAbilities:[{num:'9',kind:'strike',style:'steel',name:'鋼鐵反擊'},{num:'5',kind:'relay',name:'鋼鐵傳令'}],scene:'鋼鐵指揮所',outro:'鐵壁隊長這次也沒擋住。'},
+ {id:'3-5',name:'破解連鎖',desc:'先瓦解供能，再突破連鎖護盾。 達到30分或淘汰對方全部內場即可獲勝。',goal:'orderedTargets',targets:['3','7'],duration:210,difficulty:'normal',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'guard',adventure:true,chapter:3,steelChapter:true,fortressShieldNums:['7'],fortressCoreNum:'3',eliteAbilities:[{num:'3',kind:'guardcatch',name:'核心守護'}],scene:'鋼鐵要塞內城',outro:'供能斷了，七號也出局了。'},
+ {id:'3-6',name:'攻守逆轉',desc:'敵方將隨戰局切換進攻方式。 達到30分或淘汰對方全部內場即可獲勝。',goal:'score',score:25,duration:195,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:2,aiStyle:'pass',adventure:true,chapter:3,steelChapter:true,fortressAiSwitch:true,eliteAbilities:[{num:'6',kind:'strike',style:'fire',name:'赤焰球'},{num:'9',kind:'strike',style:'steel',name:'鋼鐵反擊'}],scene:'鋼鐵要塞內城',outro:'對手換了打法，我們也接住了。'},
+ {id:'3-7',name:'最後防線',desc:'在有限球數下挑戰最後防線。 達到30分或淘汰對方全部內場即可獲勝。',goal:'exact',startBlue:18,shotcap:7,duration:220,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'math',adventure:true,chapter:3,steelChapter:true,fortressShieldNums:['9'],scene:'鋼鐵核心室',outro:'最後的算式剛好。'},
+ {id:'3-8',name:'鋼鐵巨衛',desc:'面對巨衛與兩側支援球員。 達到30分或淘汰對方全部內場即可獲勝。',goal:'boss30',bossNum:'9',duration:270,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'guard',adventure:true,chapter:3,steelChapter:true,boss:true,bossKind:'giant',fortressShieldNums:['3','7'],eliteAbilities:[{num:'6',kind:'strike',style:'fire',name:'熔鋼火球'},{num:'5',kind:'relay',name:'護衛傳令'}],scene:'鋼鐵核心王座',outro:'要塞的最後一道防線倒了。',reward:'要塞破防徽章（紀念，無玩家技能）'},
+ {id:'4-1',name:'正負試算',desc:'利用正負數號碼規劃攻擊。 達到30分或淘汰對方全部內場即可獲勝。',goal:'score',score:24,startBlue:12,duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:1,aiStyle:'math',adventure:true,chapter:4,mathChapter:true,scene:'運算迷城入口',outro:'正負號總算沒看錯。'},
+ {id:'4-2',name:'雙符號追蹤',desc:'觀察負數目標與側步球員。 達到30分或淘汰對方全部內場即可獲勝。',goal:'orderedTargets',targets:['−5','8'],duration:190,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:2,aiStyle:'evade',adventure:true,chapter:4,mathChapter:true,eliteAbilities:[{num:'8',kind:'sidestep',name:'符文側步'}],scene:'運算迷城入口',outro:'命中順序沒弄錯。'},
+ {id:'4-3',name:'倍數守衛',desc:'掌握乘法號碼的結界空檔。 達到30分或淘汰對方全部內場即可獲勝。',goal:'targets',targets:['×2','7'],duration:200,difficulty:'normal',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'guard',adventure:true,chapter:4,mathChapter:true,mathSealNums:['×2'],eliteAbilities:[{num:'9',kind:'strike',style:'seal',name:'封印球'},{num:'7',kind:'guardcatch',name:'符文接球'}],scene:'倍數迴廊',outro:'兩個號碼都打到了。'},
+ {id:'4-4',name:'疾風亂入',desc:'疾風精英闖入符文迷城。 達到30分或淘汰對方全部內場即可獲勝。',goal:'wind30',windNum:'8',duration:220,difficulty:'hard',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:2,aiStyle:'evade',adventure:true,chapter:4,mathChapter:true,wind:true,windElite:true,mathWindRematch:true,eliteAbilities:[{num:'5',kind:'relay',name:'符文接應'}],scene:'倍數迴廊',outro:'這次在迷城也贏了他。'},
+ {id:'4-5',name:'封印核心',desc:'切斷核心供能，解除封印。 達到30分或淘汰對方全部內場即可獲勝。',goal:'orderedTargets',targets:['3','7'],duration:220,difficulty:'normal',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'guard',adventure:true,chapter:4,mathChapter:true,mathSealNums:['7'],mathCoreNum:'3',eliteAbilities:[{num:'3',kind:'guardcatch',name:'核心護符'}],scene:'封印工房',outro:'結界停了，輪到七號出局。'},
+ {id:'4-6',name:'替代算式',desc:'不用乘法號碼也能達成勝利。 達到30分或淘汰對方全部內場即可獲勝。',goal:'exact',startBlue:18,shotcap:7,duration:220,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'math',adventure:true,chapter:4,mathChapter:true,mathSealNums:['×2'],scene:'封印工房',outro:'不用乘二，也能湊到三十分。'},
+ {id:'4-7',name:'雙人術式',desc:'破解核心與雙人術式。 達到30分或淘汰對方全部內場即可獲勝。',goal:'orderedTargets',targets:['3','7'],duration:230,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'aggressive',cpuTier:2,aiStyle:'pass',adventure:true,chapter:4,mathChapter:true,mathSealNums:['7'],mathCoreNum:'3',eliteAbilities:[{num:'7',kind:'strike',style:'arcane',name:'符文折射球'},{num:'5',kind:'relay',name:'雙子接應'},{num:'9',kind:'strike',style:'seal',name:'封印球'}],scene:'雙子術式間',outro:'雙人術式被拆開了。'},
+ {id:'4-8',name:'數界魔導士',desc:'挑戰魔導士的輪換封印。 達到30分或淘汰對方全部內場即可獲勝。',goal:'boss30',bossNum:'9',duration:300,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'math',adventure:true,chapter:4,mathChapter:true,boss:true,bossKind:'mage',mathSealNums:['3','×2'],mathRotateSeal:true,eliteAbilities:[{num:'6',kind:'strike',style:'arcane',name:'符文強投'},{num:'5',kind:'relay',name:'奧術傳令'},{num:'7',kind:'strike',style:'seal',name:'封印球'}],scene:'數界核心王座',outro:'數界魔導士輸了，迷城打開了。',reward:'迷城解謎徽章（紀念，無玩家技能）'},
 
  // 第五章：幻影聯盟。前半練識破身影，後半要求處理真實傳球產生的雙人連攜。
- {id:'5-1',name:'陌生對手',desc:'180 秒內取得 23 分。幻影隊擅長拉開空間。',goal:'score',score:23,duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:2,aiStyle:'pass',adventure:true,chapter:5,phantomChapter:true,scene:'幻影聯盟練習場',outro:'幻影聯盟第一場拿下。'},
- {id:'5-2',name:'殘像騙局',desc:'190 秒內命中 3 號和 8 號。8 號擅長殘像閃避。',goal:'targets',targets:['3','8'],duration:190,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:2,aiStyle:'evade',adventure:true,chapter:5,phantomChapter:true,eliteAbilities:[{num:'8',kind:'mirage',name:'殘像替身'}],scene:'幻影聯盟練習場',outro:'這次找到真正的八號。'},
- {id:'5-3',name:'雙人快攻',desc:'200 秒內化解 2 次攻擊，並取得 23 分。7 號與 9 號都會追影投球。',goal:'windDefense',defensesNeeded:2,score:23,duration:200,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'aggressive',cpuTier:2,aiStyle:'pass',adventure:true,chapter:5,phantomChapter:true,phantomCombo:true,comboFrom:'5',comboTo:'9',comboTargets:['9','7'],eliteAbilities:[{num:'7',kind:'strike',style:'shadow',name:'影子球'},{num:'5',kind:'relay',name:'影縫接應'},{num:'9',kind:'strike',style:'phantom',name:'追影投球'}],scene:'幻影聯盟雙人場',outro:'快攻接下來了，也拿到分數了。'},
- {id:'5-4',name:'幻影先鋒',desc:'240 秒內取得 30 分，擊敗兩格血量的幻影先鋒。',goal:'boss30',bossNum:'8',duration:240,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'evade',adventure:true,chapter:5,phantomChapter:true,boss:true,bossKind:'phantom',eliteAbilities:[{num:'8',kind:'mirage',name:'殘像替身'},{num:'5',kind:'relay',name:'影縫接應'}],scene:'幻影競技場',outro:'替身騙不了我們一整場。'},
- {id:'5-5',name:'內外夾擊',desc:'210 秒內由藍隊外場有效命中至少 2 次。',goal:'outer',count:2,duration:210,difficulty:'normal',blueInner:9,orangeInner:10,cpu:'aggressive',cpuTier:2,aiStyle:'pass',adventure:true,chapter:5,phantomChapter:true,phantomCombo:true,comboFrom:'5',comboTo:'7',comboTargets:['7','9'],eliteAbilities:[{num:'9',kind:'strike',style:'shadow',name:'影子球'},{num:'5',kind:'relay',name:'影縫接應'},{num:'7',kind:'strike',style:'phantom',name:'雙翼穿梭'}],scene:'幻影聯盟雙人場',outro:'這次外場也打出兩波攻勢。'},
- {id:'5-6',name:'真假交錯',desc:'210 秒內先命中 3 號，再命中 8 號。',goal:'orderedTargets',targets:['3','8'],duration:210,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:3,aiStyle:'pass',adventure:true,chapter:5,phantomChapter:true,eliteAbilities:[{num:'8',kind:'mirage',name:'殘像替身'},{num:'7',kind:'relay',name:'幻影轉位'}],scene:'幻影競技場',outro:'兩個目標照順序擊中了。'},
- {id:'5-7',name:'三角連線',desc:'240 秒內取得 28 分。5 號接應、7 號與 9 號強投，8 號會閃避。',goal:'score',score:28,duration:240,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'aggressive',cpuTier:3,aiStyle:'pass',adventure:true,chapter:5,phantomChapter:true,phantomCombo:true,comboFrom:'5',comboTo:'7',comboTargets:['7','9'],eliteAbilities:[{num:'9',kind:'strike',style:'shadow',name:'影子球'},{num:'5',kind:'relay',name:'影縫接應'},{num:'7',kind:'strike',style:'phantom',name:'幻影追擊'},{num:'8',kind:'mirage',name:'殘像替身'}],scene:'幻影聯盟決勝場',outro:'三角連攜也有破口。'},
- {id:'5-8',name:'幻影雙子',desc:'300 秒內取得 30 分、命中 8 號，並擊敗四格血量的 9 號。',goal:'boss30',bossNum:'9',duration:300,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'aggressive',cpuTier:3,aiStyle:'pass',adventure:true,chapter:5,phantomChapter:true,phantomCombo:true,comboFrom:'8',comboTo:'9',phantomPartner:'8',boss:true,bossKind:'twin',eliteAbilities:[{num:'7',kind:'strike',style:'shadow',name:'影子球'},{num:'8',kind:'mirage',name:'雙生殘像'},{num:'5',kind:'relay',name:'影縫接應'}],scene:'幻影雙子王座',outro:'雙子的配合，終於停下來了。',reward:'幻影聯盟冠軍徽章（紀念，無玩家技能）'},
+ {id:'5-1',name:'陌生對手',desc:'利用傳球尋找幻影隊的空隙。 達到30分或淘汰對方全部內場即可獲勝。',goal:'score',score:23,duration:180,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'cautious',cpuTier:2,aiStyle:'pass',adventure:true,chapter:5,phantomChapter:true,scene:'幻影聯盟練習場',outro:'幻影聯盟第一場拿下。'},
+ {id:'5-2',name:'殘像騙局',desc:'辨別8號真身與殘像替身。 達到30分或淘汰對方全部內場即可獲勝。',goal:'targets',targets:['3','8'],duration:190,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:2,aiStyle:'evade',adventure:true,chapter:5,phantomChapter:true,eliteAbilities:[{num:'8',kind:'mirage',name:'殘像替身'}],scene:'幻影聯盟練習場',outro:'這次找到真正的八號。'},
+ {id:'5-3',name:'雙人快攻',desc:'切斷三名進攻球員的接應。 達到30分或淘汰對方全部內場即可獲勝。',goal:'windDefense',defensesNeeded:2,score:23,duration:200,difficulty:'normal',blueInner:11,orangeInner:10,cpu:'aggressive',cpuTier:2,aiStyle:'pass',adventure:true,chapter:5,phantomChapter:true,phantomCombo:true,comboFrom:'5',comboTo:'9',comboTargets:['9','7'],eliteAbilities:[{num:'7',kind:'strike',style:'shadow',name:'影子球'},{num:'5',kind:'relay',name:'影縫接應'},{num:'9',kind:'strike',style:'phantom',name:'追影投球'}],scene:'幻影聯盟雙人場',outro:'快攻接下來了，也拿到分數了。'},
+ {id:'5-4',name:'幻影先鋒',desc:'觀察幻影先鋒的替身冷卻。 達到30分或淘汰對方全部內場即可獲勝。',goal:'boss30',bossNum:'8',duration:240,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:2,aiStyle:'evade',adventure:true,chapter:5,phantomChapter:true,boss:true,bossKind:'phantom',eliteAbilities:[{num:'8',kind:'mirage',name:'殘像替身'},{num:'5',kind:'relay',name:'影縫接應'}],scene:'幻影競技場',outro:'替身騙不了我們一整場。'},
+ {id:'5-5',name:'內外夾擊',desc:'利用內外場的連續進攻。 達到30分或淘汰對方全部內場即可獲勝。',goal:'outer',count:2,duration:210,difficulty:'normal',blueInner:9,orangeInner:10,cpu:'aggressive',cpuTier:2,aiStyle:'pass',adventure:true,chapter:5,phantomChapter:true,phantomCombo:true,comboFrom:'5',comboTo:'7',comboTargets:['7','9'],eliteAbilities:[{num:'9',kind:'strike',style:'shadow',name:'影子球'},{num:'5',kind:'relay',name:'影縫接應'},{num:'7',kind:'strike',style:'phantom',name:'雙翼穿梭'}],scene:'幻影聯盟雙人場',outro:'這次外場也打出兩波攻勢。'},
+ {id:'5-6',name:'真假交錯',desc:'辨別真假，優先處理干擾者。 達到30分或淘汰對方全部內場即可獲勝。',goal:'orderedTargets',targets:['3','8'],duration:210,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'cautious',cpuTier:3,aiStyle:'pass',adventure:true,chapter:5,phantomChapter:true,eliteAbilities:[{num:'8',kind:'mirage',name:'殘像替身'},{num:'7',kind:'relay',name:'幻影轉位'}],scene:'幻影競技場',outro:'兩個目標照順序擊中了。'},
+ {id:'5-7',name:'三角連線',desc:'瓦解三角連線的強攻組合。 達到30分或淘汰對方全部內場即可獲勝。',goal:'score',score:28,duration:240,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'aggressive',cpuTier:3,aiStyle:'pass',adventure:true,chapter:5,phantomChapter:true,phantomCombo:true,comboFrom:'5',comboTo:'7',comboTargets:['7','9'],eliteAbilities:[{num:'9',kind:'strike',style:'shadow',name:'影子球'},{num:'5',kind:'relay',name:'影縫接應'},{num:'7',kind:'strike',style:'phantom',name:'幻影追擊'},{num:'8',kind:'mirage',name:'殘像替身'}],scene:'幻影聯盟決勝場',outro:'三角連攜也有破口。'},
+ {id:'5-8',name:'幻影雙子',desc:'拆除雙生護影，再挑戰主將。 達到30分或淘汰對方全部內場即可獲勝。',goal:'boss30',bossNum:'9',duration:300,difficulty:'hard',blueInner:11,orangeInner:11,cpu:'aggressive',cpuTier:3,aiStyle:'pass',adventure:true,chapter:5,phantomChapter:true,phantomCombo:true,comboFrom:'8',comboTo:'9',phantomPartner:'8',boss:true,bossKind:'twin',eliteAbilities:[{num:'7',kind:'strike',style:'shadow',name:'影子球'},{num:'8',kind:'mirage',name:'雙生殘像'},{num:'5',kind:'relay',name:'影縫接應'}],scene:'幻影雙子王座',outro:'雙子的配合，終於停下來了。',reward:'幻影聯盟冠軍徽章（紀念，無玩家技能）'},
  // V4.35：恢復原本一般闖關前四關，與冒險模式編號及進度完全分離。
  {id:'N1-1',name:'初次登場',desc:'3 分鐘內率先取得 20 分，通過新秀訓練隊',goal:'score',score:20,duration:180,difficulty:'easy',blueInner:11,orangeInner:9,cpu:'balanced',cpuTier:0,aiStyle:'basic',scene:'學校體育館'},
  {id:'N1-2',name:'精準一擊',desc:'有效命中橘隊 5 號和 −5 號，順序不限',goal:'targets',targets:['5','−5'],duration:180,difficulty:'easy',blueInner:11,orangeInner:10,cpu:'balanced',cpuTier:0,aiStyle:'basic',scene:'學校體育館'},
@@ -1542,9 +1768,93 @@ const STAR_CRITERIA={
  'v2':[['120秒後保留至少2名內場球員',null],['至少3名內場球員存活',s=>s.inner>=3],['至少4名內場球員存活',s=>s.inner>=4]],
  'v3':[['守住全部3個回合',null],['最後至少5名內場球員',s=>s.inner>=5],['最後至少7名內場球員',s=>s.inner>=7]]
 };
-function criteriaFor(c){if(c?.adventure&&c.extreme){const base=STAR_CRITERIA[c.id];return [['極限通關：'+c.extremeExtra,null],['失誤不超過2次',m=>m.turnovers<=2],['完成時間在'+Math.ceil(c.duration*.8)+'秒內',m=>m.elapsed<=Math.ceil(c.duration*.8)]];}return STAR_CRITERIA[c?.id]||[['完成本關任務',null],['失誤不超過1次',s=>s.turnovers<=1],['至少6名內場球員存活',s=>s.inner>=6]]}
-function missionMetrics(){return {left:remaining,elapsed:Math.max(0,missionStartRemaining-remaining),shots:missionStats.blueShots,passes:missionStats.bluePasses,successfulPasses:Math.max(0,gameStats.passCaught.blue-missionPassBaseline),takenHits:missionStats.takenHits,sideTargetHit:missionStats.sideTargetHit,bossWeakHit:missionStats.bossWeakHit,windCooldownHit:missionStats.windCooldownHit,defendedShots:missionStats.defendedShots,fortressOpenHits:missionStats.fortressOpenHits,fortressCoreBroken:missionStats.fortressCoreBroken,mathOpenHits:missionStats.mathOpenHits,mathFollowupWithin35:missionStats.mathFollowupWithin35,caughtDefense:missionStats.caughtDefense,outerHits:missionStats.outerHits,hits:missionStats.scoreEvents,turnovers:missionStats.blueTurnovers,stalls:attackClockViolations.blue,inner:missionStats.blueInnerAtFinish??players.filter(p=>p.team==='blue'&&p.zone==='inner').length,combo:missionStats.bestConsecutive}}
-function starAssessment(success){const criteria=criteriaFor(modeStage),s=missionMetrics();const achieved=criteria.map((c,i)=>!!success && (i===0||!!c[1]?.(s)));achieved[2]=achieved[1]&&achieved[2];let stars=success?1:0;if(success&&achieved[1])stars=2;if(success&&achieved[2])stars=3;return {stars,achieved,criteria,metrics:s}}
+
+// 40 adventure-stage star pairs. Star #1 always requires a real blue-team win.
+// Objective A and B are independent: either may award one additional star.
+const ADVENTURE_STARS={
+ '1-1':[['有效命中2次',m=>m.hits>=2],['前3次投球至少命中2次',m=>m.firstThreeHits>=2]],
+ '1-2':[['命中5號',m=>m.hitNums.includes('5')],['命中−5號',m=>m.hitNums.includes('−5')]],
+ '1-3':[['成功傳球3次',m=>m.successfulPasses>=3],['傳球後5秒內命中7號',m=>m.passFollowup7>=1]],
+ '1-4':[['對隊長造成1次有效傷害',m=>m.bossHits>=1],['護盾解除後命中隊長',m=>m.bossWeakHit]],
+ '1-5':[['命中2種不同號碼',m=>m.uniqueHits>=2],['得分反超對手',m=>m.reversed]],
+ '1-6':[['外場有效命中1次',m=>m.outerHits>=1],['傳球至外場後成功命中',m=>m.outerPassFollowupHits>=1]],
+ '1-7':[['7次投球內獲勝',m=>m.shots<=7],['命中3種不同號碼',m=>m.uniqueHits>=3]],
+ '1-8':[['對總教官造成2次有效傷害',m=>m.bossHits>=2],['總教官變陣後命中2名不同球員',m=>m.afterWaveUniqueHits>=2]],
+ '2-1':[['有效命中3次',m=>m.hits>=3],['命中2名不同的移動型球員',m=>m.mobileUniqueHits>=2]],
+ '2-2':[['命中8號',m=>m.hitNums.includes('8')],['8號側步結束後命中他',m=>m.sidestepCooldownHits8>=1]],
+ '2-3':[['命中6號',m=>m.hitNums.includes('6')],['傳球後命中9號',m=>m.passFollowup9>=1]],
+ '2-4':[['對隊長造成1次有效傷害',m=>m.bossHits>=1],['護盾解除後5秒內命中隊長',m=>m.bossWeakQuickHit]],
+ '2-5':[['在2種不同風向下各命中1次',m=>m.windPhasesHit>=2],['風向改變後8秒內命中',m=>m.windSwitchHit]],
+ '2-6':[['得分反超對手',m=>m.reversed],['命中7號',m=>m.hitNums.includes('7')]],
+ '2-7':[['命中8號',m=>m.hitNums.includes('8')],['8號瞬步後趁冷卻命中',m=>m.windAfterDashHit]],
+ '2-8':[['對獵手造成2次有效傷害',m=>m.bossHits>=2],['閃避技能冷卻後5秒內命中獵手',m=>m.windQuickCooldownHit]],
+ '3-1':[['命中8號',m=>m.hitNums.includes('8')],['傳球後5秒內命中8號',m=>m.passFollowup8>=1]],
+ '3-2':[['命中3號',m=>m.hitNums.includes('3')],['7號護盾停用時命中',m=>m.fortressTargetOpenHits>=1]],
+ '3-3':[['命中5號',m=>m.hitNums.includes('5')],['援護解除後10秒內命中8號',m=>m.fortressQuickHits8>=1]],
+ '3-4':[['對隊長造成2次有效傷害',m=>m.bossHits>=2],['先命中5號，再命中隊長',m=>m.hit5BeforeBoss]],
+ '3-5':[['命中供能核心3號',m=>m.hitNums.includes('3')],['核心解除後10秒內命中7號',m=>m.fortressFollowup10]],
+ '3-6':[['命中6號',m=>m.hitNums.includes('6')],['敵方變陣後命中9號',m=>m.waveHit9]],
+ '3-7':[['8次投球內獲勝',m=>m.shots<=8],['9號護盾解除後命中',m=>m.fortressOpenHits>=1]],
+ '3-8':[['對巨衛造成2格有效傷害',m=>m.bossHits>=2],['先命中5號，再對巨衛造成傷害',m=>m.hit5BeforeBoss]],
+ '4-1':[['命中正數號碼球員',m=>m.positiveHit],['命中負數號碼球員',m=>m.negativeHit]],
+ '4-2':[['命中−5號',m=>m.hitNums.includes('−5')],['依序命中−5號、8號',m=>m.orderedHit]],
+ '4-3':[['結界停用時命中×2號',m=>m.mathOpenHits>=1],['命中7號',m=>m.hitNums.includes('7')]],
+ '4-4':[['命中8號',m=>m.hitNums.includes('8')],['傳球後趁8號瞬步冷卻時命中',m=>m.windCooldownPassHit]],
+ '4-5':[['命中供能核心3號',m=>m.hitNums.includes('3')],['封印解除後10秒內命中7號',m=>m.mathFollowup10]],
+ '4-6':[['8次投球內獲勝',m=>m.shots<=8],['未命中×2號的情況下獲勝',m=>!m.hitNums.includes('×2')]],
+ '4-7':[['命中5號',m=>m.hitNums.includes('5')],['命中3號後35秒內命中7號',m=>m.mathFollowupWithin35]],
+ '4-8':[['對魔導士造成2格有效傷害',m=>m.bossHits>=2],['分別破解3號與×2號的封印',m=>m.mathDistinctOpenHits]],
+ '5-1':[['成功傳球4次',m=>m.successfulPasses>=4],['傳球後5秒內有效命中2次',m=>m.passFollowupHits>=2]],
+ '5-2':[['命中8號真身',m=>m.hitNums.includes('8')],['命中8號真身且未擊中替身',m=>m.hitNums.includes('8')&&m.decoyHits8===0]],
+ '5-3':[['命中5號',m=>m.hitNums.includes('5')],['命中7號與9號',m=>m.hitNums.includes('7')&&m.hitNums.includes('9')]],
+ '5-4':[['對先鋒造成1格有效傷害',m=>m.bossHits>=1],['替身技能冷卻時命中真身',m=>m.mirageCooldownHits8>=1]],
+ '5-5':[['外場有效命中2次',m=>m.outerHits>=2],['傳球後由內、外場各命中1次',m=>m.innerPassFollowupHits>=1&&m.outerPassFollowupHits>=1]],
+ '5-6':[['命中3號',m=>m.hitNums.includes('3')],['8號製造殘像後命中真身',m=>m.afterGhostHits8>=1]],
+ '5-7':[['命中5號',m=>m.hitNums.includes('5')],['命中7號與9號',m=>m.hitNums.includes('7')&&m.hitNums.includes('9')]],
+ '5-8':[['命中雙生護影8號',m=>m.hitNums.includes('8')],['連攜解除時對9號造成2格有效傷害',m=>m.linkDownBossHits>=2]],
+};
+function adventureStarPairs(c){return ADVENTURE_STARS[c?.id]||[];}
+function criteriaFor(c){
+ if(c?.adventure){const pair=adventureStarPairs(c);return [['贏得比賽（30分或淘汰對方全部內場）',null],...pair];}
+ return STAR_CRITERIA[c?.id]||[['完成本關任務',null],['失誤不超過1次',m=>m.turnovers<=1],['至少6名內場球員存活',m=>m.inner>=6]];
+}
+function missionMetrics(){
+ const s=missionStats;
+ return {left:remaining,elapsed:Math.max(0,missionStartRemaining-remaining),shots:s.blueShots,passes:s.bluePasses,
+ successfulPasses:Math.max(0,gameStats.passCaught.blue-missionPassBaseline),takenHits:s.takenHits,
+ sideTargetHit:s.sideTargetHit,bossWeakHit:s.bossWeakHit,windCooldownHit:s.windCooldownHit,
+ defendedShots:s.defendedShots,fortressOpenHits:s.fortressOpenHits,fortressCoreBroken:s.fortressCoreBroken,
+ mathOpenHits:s.mathOpenHits,mathFollowupWithin35:s.mathFollowupWithin35,
+ caughtDefense:s.caughtDefense,outerHits:s.outerHits,innerHits:s.innerHits||0,
+ hits:s.scoreEvents,hitNums:s.hitNums,misses:s.misses,turnovers:s.blueTurnovers,
+ stalls:attackClockViolations.blue,inner:s.blueInnerAtFinish??players.filter(p=>p.team==='blue'&&p.zone==='inner').length,
+ combo:s.bestConsecutive,dodges:Math.max(0,gameStats.dodgeConfirmed.blue-(s.dodgeBaseline||0)),
+ bossHits:s.bossHits,passFollowupHits:s.passFollowupHits||0,reversed:!!s.reversed,
+ windPhasesHit:s.windHitPhases?.size||0,windSwitchHit:!!s.windSwitchHit,
+ windAfterDashHit:!!s.windAfterDashHit,orderedHit:!!s.orderedHit,
+ fortressTargetOpenHits:s.fortressTargetOpenHits||0,fortressFollowup10:!!s.fortressFollowup10,
+ afterWaveHits:s.afterWaveHits||0,positiveHit:!!s.positiveHit,negativeHit:!!s.negativeHit,
+ mathFollowup:!!s.mathFollowup,rotatingSealHits:s.rotatingSealHits||0,
+ decoyHits8:s.decoyHits8||0,afterGhostHits8:s.afterGhostHits8||0,
+ firstShotHit:!!s.firstShotHit,uniqueHits:new Set(s.hitNums).size,outerPassFollowupHits:s.outerPassFollowupHits||0,
+ innerPassFollowupHits:s.innerPassFollowupHits||0,catchCounterHits:s.catchCounterHits||0,windStrikerCatches:s.windStrikerCatches||0,
+ mathFollowupWithin35:!!s.mathFollowupWithin35,
+ firstThreeHits:s.firstThreeHitSerials?.size||0,
+ passFollowup7:s.passFollowup7||0,passFollowup8:s.passFollowup8||0,passFollowup9:s.passFollowup9||0,
+ afterWaveUniqueHits:s.afterWaveHitNums?.size||0,mobileUniqueHits:s.mobileHitNums?.size||0,
+ sidestepCooldownHits8:s.sidestepCooldownHits8||0,bossWeakQuickHit:!!s.bossWeakQuickHit,
+ windQuickCooldownHit:!!s.windQuickCooldownHit,fortressQuickHits8:s.fortressQuickHits8||0,
+ hit5BeforeBoss:!!s.hit5BeforeBoss,waveHit9:!!s.waveHit9,
+ windCooldownPassHit:!!s.windCooldownPassHit,mathFollowup10:!!s.mathFollowup10,
+ mathDistinctOpenHits:!!(s.mathOpenHitNums?.has('3')&&s.mathOpenHitNums?.has('×2')),
+ mirageCooldownHits8:s.mirageCooldownHits8||0,linkDownBossHits:s.linkDownBossHits||0};
+}
+function starAssessment(success){
+ const criteria=criteriaFor(modeStage),m=missionMetrics();
+ const achieved=criteria.map((rule,i)=>!!success&&(i===0||!!rule[1]?.(m)));
+ const stars=achieved.filter(Boolean).length;
+ return {stars,achieved,criteria,metrics:m};
+}
 const arithmeticSequence=(initial,target,values,maxUses)=>{
  const walk=(score,remaining,used)=>{if(score===target)return true;if(used>=maxUses)return false;
   for(let i=0;i<remaining.length;i++){const after=calc(score,remaining[i]);if(after.win||(after.score===target))return true;
@@ -1562,6 +1872,62 @@ function validateMissionSetup(c){
  return {ok:!notes.length,notes};
 }
 let missionPassBaseline=0,skillShield={until:0,readyAt:0,used:false},bossPhaseName='normal',bossPhaseMemo='';
+// V4.88: 22 chapter-locked loadout choices, 1→4 equip slots.
+const ADVENTURE_SKILLS=Object.freeze({
+ shield:{name:'守護屏障',icon:'🛡',cooldown:24,chapter:1,description:'抵擋一次正面攻擊，最長1.8秒'},
+ power:{name:'強襲蓄力',icon:'🔥',cooldown:18,chapter:1,description:'下一球速度提升12%'},
+ parry:{name:'緊急格擋',icon:'✋',cooldown:18,chapter:1,description:'0.35秒內抵擋一次正面攻擊'},
+ relay:{name:'接應號令',icon:'🔗',cooldown:20,chapter:1,description:'下一次傳球更容易接住，接應者下一球加速'},
+ evade:{name:'幻影閃步',icon:'💨',cooldown:16,chapter:2,description:'朝搖桿方向短距離閃步'},
+ haste:{name:'疾風步伐',icon:'👟',cooldown:19,chapter:2,description:'2秒內提高移動速度，投球時結束'},
+ brake:{name:'急停變向',icon:'↪️',cooldown:20,chapter:2,description:'立即朝搖桿方向變向，短暫提升閃避'},
+ aim:{name:'精準鎖定',icon:'🎯',cooldown:22,chapter:2,description:'下一球飛行初段小幅修正朝向目標的角度'},
+ surge:{name:'二段加速',icon:'⚡',cooldown:21,chapter:2,description:'下一球飛行中再次加速'},
+ break:{name:'破盾投球',icon:'🪓',cooldown:26,chapter:3,description:'下一球命中守護類護盾時額外消耗防護'},
+ counter:{name:'反擊架勢',icon:'🗡️',cooldown:25,chapter:3,description:'1秒內擋下來球後強化下一球'},
+ teamguard:{name:'團隊防線',icon:'🏰',cooldown:28,chapter:3,description:'附近隊友短暫提高接球能力'},
+ guardtransfer:{name:'護衛轉移',icon:'🤝',cooldown:30,chapter:3,description:'把一次短暫防護交給最近的隊友'},
+ gather:{name:'戰術集結',icon:'📣',cooldown:26,chapter:3,description:'附近隊友朝受控球員靠攏3秒'},
+ curve:{name:'迴旋投球',icon:'🌀',cooldown:24,chapter:4,description:'下一球飛行中平滑轉向'},
+ zig:{name:'折線投球',icon:'↗️',cooldown:27,chapter:4,description:'下一球飛行中突然轉向'},
+ mark:{name:'連擊標記',icon:'📍',cooldown:25,chapter:4,description:'命中後標記敵人，連續命中可縮短冷卻'},
+ passfast:{name:'快速傳導',icon:'🔄',cooldown:22,chapter:4,description:'4秒內提高傳球速度'},
+ decoy:{name:'殘影替身',icon:'👤',cooldown:27,chapter:5,description:'留下吸引瞄準的短暫殘影'},
+ swap:{name:'瞬間轉位',icon:'🔀',cooldown:32,chapter:5,description:'與附近同場隊友交換位置'},
+ outercall:{name:'外場號令',icon:'📢',cooldown:25,chapter:5,description:'外場隊友優先接應3秒'},
+ combo:{name:'雙人連攜',icon:'✨',cooldown:30,chapter:5,description:'下一次傳球成功後強化雙方的下一球'}
+});
+// V4.88: keep each of the four slots, including intentionally empty slots.
+const ADV_LOADOUT_KEY='dodgeballAdvLoadoutV489_';
+let advLoadout=[null,null,null,null];
+let advSkillSelected=null,advSkillCooldowns=Object.fromEntries(Object.keys(ADVENTURE_SKILLS).map(k=>[k,0]));
+let advBuffs={};let advLastUiAt=-999;
+function advSlotsFor(chapter){return Math.min(4,Math.max(1,Number(chapter)||1));}
+function advEligible(chapter){return Object.keys(ADVENTURE_SKILLS).filter(k=>ADVENTURE_SKILLS[k].chapter<=chapter);}
+function advNormalizeLoadout(chapter,input){
+ const allowed=new Set(advEligible(chapter)),n=advSlotsFor(chapter),used=new Set();
+ return Array.from({length:4},(_,i)=>{
+  const key=Array.isArray(input)?input[i]:null;
+  if(i>=n||!allowed.has(key)||used.has(key))return null;
+  used.add(key);return key;
+ });
+}
+function advReadLoadout(chapter){
+ let saved=null;
+ try{
+  const raw=localStorage.getItem(ADV_LOADOUT_KEY+chapter);
+  if(raw!==null)saved=JSON.parse(raw);
+  else {const legacy=localStorage.getItem('dodgeballAdvLoadoutV488_'+chapter)??localStorage.getItem('dodgeballAdvLoadoutV487_'+chapter);if(legacy!==null)saved=JSON.parse(legacy);}
+ }catch(e){}
+ return advNormalizeLoadout(chapter,saved);
+}
+function advSaveLoadout(chapter,loadout){
+ try{localStorage.setItem(ADV_LOADOUT_KEY+chapter,JSON.stringify(advNormalizeLoadout(chapter,loadout)));}catch(e){}
+}
+function advSetupStage(chapter){advLoadout=advReadLoadout(chapter);advSkillSelected=advLoadout.find(Boolean)||null;}
+
+let advPower={owner:null,until:0},advRelay={owner:null,until:0};
+
 // V4.20 Boss 血量獨立於一般球員出局；每次有效命中扣一格。
 let bossHealth={id:null,hp:0,max:0,hitInvulnUntil:0};let phantomLinkReadyAt=10;
 // V4.29: shield charges and distinct chapter boss counter/arcane attacks.
@@ -1677,7 +2043,7 @@ function adventureStage(c){
   '5-7':'195秒內取得30分，必須剛好30分',
   '5-8':'270秒內取得30分、命中8號、打敗9號主將，並成功傳球一次'
  };
- return {...c,...changes,difficulty:'hard',extreme:true,extremeExtra:extra,extremeCheck:check,desc:extremeDescriptions[c.id]||c.desc+'；極限條件：'+extra,aiStyle:c.boss?'guard':c.aiStyle};
+ return {...c,...changes,difficulty:'hard',extreme:true,extremeExtra:'兩項星星挑戰各自計算',extremeCheck:null,desc:'勝利：達到30分或淘汰敵方全部內場；星星挑戰獨立計算。',aiStyle:c.boss?'guard':c.aiStyle};
 }
 function adventureKey(c){return c?.adventure?(c.extreme?'extreme':'normal'):c?.difficulty||selectedModeDifficulty;}
 function selectedAdventureStage(id){return adventureStage(modeById(id));}
@@ -1685,6 +2051,12 @@ const stageDifficultyKey=(id,diff)=>id+'|'+diff;
 let progress={stars:{},best:{}}; // Current open page only; reload starts fresh.
 const modeById=id=>LEVELS.concat(SPECIALS,SURVIVALS).find(c=>c.id===id);
 function saveModeProgress(){/* Keep this session's stars in memory only. */}
+// V4.88: Every adventure stage has the same two legal victory routes.
+// Chapter identity, roster, starting score, and BOSS behavior remain unchanged.
+for(const stage of LEVELS){if(!stage.adventure)continue;
+ stage.desc='勝利：30分或淘汰對方全部內場。另有兩項獨立星星挑戰。';
+ // Legacy shot caps and extreme mission requirements are no longer early-failure rules.
+}
 const ADVENTURE_CHAPTER=LEVELS.filter(c=>c.adventure); // 所有已實作章節關卡
 const V4_TEST_ALL_LEVELS=true; // V4.09 測試版：冒險與一般闖關全數開放；未修改成就及獎勵判定。
 function levelUnlocked(index){if(index<0||index>=LEVELS.length)return false;if(V4_TEST_ALL_LEVELS)return true;if(index===0||index>=ADVENTURE_CHAPTER.length)return true;return (progress.stars[stageDifficultyKey(LEVELS[index-1].id,LEVELS[index-1].difficulty)]||0)>0;}
@@ -1721,6 +2093,175 @@ function modeClose(){
  $('modeOverlay').hidden=true;
  if(pauseModePicker&&state==='paused'){$('pauseMissionOverlay').hidden=false;pauseModePicker=false;}
 }
+// V4.89: explicit select-slot → equip workflow. Without an active slot, tapping a skill only previews it.
+let advBriefDraft=[null,null,null,null],advBriefActiveSlot=null,advBriefCategory='attack',advBriefPreview=null;
+const ADV_SKILL_CATEGORIES=[
+ {key:'attack',name:'進攻'},
+ {key:'defense',name:'防守'},
+ {key:'move',name:'閃避'},
+ {key:'team',name:'團隊'}
+];
+const ADV_SKILL_USAGE=Object.freeze({
+ shield:'不需持球。點擊後立即展開護盾，持續最多1.8秒，抵擋一次正面來球。',
+ power:'需持球。先點技能，再於4秒內投球，強化該次投球。',
+ parry:'不需持球。看準來球時點擊，格擋時間只有0.35秒。',
+ relay:'需持球。啟動後5秒內傳球，強化接應與接應球員的下一次投球。',
+ evade:'不需持球。點擊後依目前搖桿方向快速閃步；未推搖桿時朝面向方向移動。',
+ haste:'不需持球。點擊後提高2秒移動速度；投球會提前結束效果。',
+ brake:'不需持球。點擊後朝目前移動方向短距離變向，並短暫提高閃避能力。',
+ aim:'需持球。先啟動，再於4秒內投球；飛行初段小幅修正球路。',
+ surge:'需持球。先啟動，再於4秒內投球；球在空中會再次加速。',
+ break:'需持球。先啟動，再於4秒內投球；對護盾類防護有額外破壞效果。',
+ counter:'不需持球。啟動後1秒內防守來球，成功時可強化下一球。',
+ teamguard:'不需持球。立即強化附近最多2名隊友的接球能力，持續2.5秒。',
+ guardtransfer:'不需持球。將一次短暫防護給予同場最近的隊友；附近需有隊友。',
+ gather:'不需持球。指揮同場附近最多2名隊友靠近，持續約3秒。',
+ curve:'需持球。啟動後4秒內投球；球路在飛行中平滑轉彎。',
+ zig:'需持球。啟動後4秒內投球；球路在飛行中快速折轉。',
+ mark:'需持球。啟動後4秒內投球；命中後可標記目標，連擊可縮短冷卻。',
+ passfast:'需持球。點擊後4秒內的傳球飛得更快。',
+ decoy:'不需持球。原地留下0.8秒殘影，干擾敵方瞄準。',
+ swap:'不需持球。同場155距離內要有隊友；點擊與最近的符合條件隊友交換位置。',
+ outercall:'不需持球。點擊後外場隊友進入3秒積極接應狀態。',
+ combo:'需持球。啟動後5秒內完成傳球，可強化雙方下一次投球。'
+});
+function advSkillCategory(key){
+ if(['power','aim','surge','break','curve','zig','mark'].includes(key))return 'attack';
+ if(['shield','parry','counter','teamguard','guardtransfer'].includes(key))return 'defense';
+ if(['evade','haste','brake','decoy','swap'].includes(key))return 'move';
+ return 'team';
+}
+function advRenderBrief(c){
+ const root=$('advBriefConfig');if(!root)return;
+ root.hidden=!c.adventure;if(!c.adventure)return;
+ const chapter=c.chapter,n=advSlotsFor(chapter),eligible=advEligible(chapter);
+ advBriefDraft=advReadLoadout(chapter);
+ advBriefActiveSlot=null;advBriefCategory='attack';advBriefPreview=eligible.find(k=>advSkillCategory(k)==='attack')||eligible[0]||null;
+ root.replaceChildren();root.classList.add('adv-skill-shop');
+ const title=document.createElement('div');title.className='adv-shop-heading';
+ const h=document.createElement('strong');h.textContent='可選技能';
+ const counterLabel=document.createElement('span');counterLabel.textContent='第'+chapter+'章 · '+n+'個可用欄位';title.append(h,counterLabel);
+ const filters=document.createElement('div');filters.className='adv-shop-filters';filters.setAttribute('aria-label','技能類別');
+ const catalog=document.createElement('div');catalog.className='adv-shop-catalog';catalog.setAttribute('aria-label','本章可選技能');
+ const detail=document.createElement('section');detail.className='adv-shop-detail';detail.setAttribute('aria-label','技能效果與操作說明');
+ const dock=document.createElement('div');dock.className='adv-shop-dock';
+ const dockHeader=document.createElement('div');dockHeader.className='adv-shop-dock-header';
+ const count=document.createElement('strong'),clear=document.createElement('button');clear.type='button';clear.className='adv-shop-clear';clear.textContent='全部卸下';
+ clear.onclick=()=>{advBriefDraft=[null,null,null,null];advBriefActiveSlot=null;message='全部技能已卸下，可以直接開始比賽';refresh();};
+ dockHeader.append(count,clear);
+ const slots=document.createElement('div');slots.className='adv-shop-slots';
+ const status=document.createElement('div');status.className='adv-shop-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ dock.append(dockHeader,slots,status);root.append(title,filters,catalog,detail,dock);
+ let message='目前為查看模式：點技能查看詳細說明；點下方欄位開始裝備';
+ function refresh(){
+  // Preserve catalog scroll position when a skill is selected or equipped.
+  const scrollTop=catalog.scrollTop;
+  const equipped=advBriefDraft.filter(Boolean).length;
+  count.textContent='已裝備 '+equipped+' / '+n+'（最多4格）';
+  const footer=$('advSkillFooterSummary');if(footer)footer.textContent='已裝備 '+equipped+' / '+n+'；空欄位可保留';
+  clear.disabled=equipped===0;
+  filters.replaceChildren();
+  for(const group of ADV_SKILL_CATEGORIES){
+   const b=document.createElement('button');b.type='button';b.className='adv-shop-filter'+(advBriefCategory===group.key?' selected':'');
+   b.textContent=group.name;b.setAttribute('aria-pressed',String(advBriefCategory===group.key));
+   b.onclick=()=>{advBriefCategory=group.key;catalog.scrollTop=0;refresh();};filters.append(b);
+  }
+  catalog.replaceChildren();
+  const shown=eligible.filter(k=>advSkillCategory(k)===advBriefCategory);
+  for(const key of shown){
+   const skill=ADVENTURE_SKILLS[key],where=advBriefDraft.indexOf(key);
+   const b=document.createElement('button');b.type='button';
+   b.className='adv-shop-card'+(where>=0?' equipped':'')+(advBriefPreview===key?' previewed':'');
+   const ico=document.createElement('span');ico.className='adv-shop-card-icon';ico.textContent=skill.icon;
+   const content=document.createElement('span');content.className='adv-shop-card-text';
+   const name=document.createElement('strong');name.textContent=skill.name;
+   const meta=document.createElement('span');meta.className='adv-shop-card-meta';
+   const cd=document.createElement('span');cd.textContent=skill.cooldown+'秒';meta.append(cd);
+   if(where>=0){const lab=document.createElement('span');lab.className='adv-shop-owned';lab.textContent='欄位'+(where+1);meta.append(lab);}
+   const tag=document.createElement('small');tag.textContent=ADV_SKILL_CATEGORIES.find(t=>t.key===advSkillCategory(key))?.name||'';
+   content.append(name,tag);b.append(ico,content,meta);
+   b.setAttribute('aria-label',skill.name+'，'+(where>=0?'已裝於欄位'+(where+1)+'，':'')+(advBriefActiveSlot===null?'查看說明':'裝備到欄位'+(advBriefActiveSlot+1)));
+   b.setAttribute('aria-pressed',String(advBriefPreview===key));
+   b.onclick=()=>{
+    advBriefPreview=key;
+    if(advBriefActiveSlot===null){message='正在查看「'+skill.name+'」；選下方欄位才能裝備';refresh();return;}
+    const target=advBriefActiveSlot,previous=advBriefDraft[target],source=advBriefDraft.indexOf(key);
+    if(source===target){message='欄位'+(target+1)+'已裝備「'+skill.name+'」';}
+    else if(source>=0){
+     advBriefDraft[target]=key;advBriefDraft[source]=previous||null;
+     message=previous?'已交換欄位'+(target+1)+'與欄位'+(source+1)+'的技能':'已將「'+skill.name+'」移至欄位'+(target+1);
+    }else{advBriefDraft[target]=key;message='已將「'+skill.name+'」裝備至欄位'+(target+1);}
+    // Every completed equip action exits edit mode; a stray tap cannot overwrite the next slot.
+    advBriefActiveSlot=null;
+    refresh();
+   };
+   catalog.append(b);
+  }
+  catalog.scrollTop=scrollTop;
+  detail.replaceChildren();
+  const selected=ADVENTURE_SKILLS[advBriefPreview];
+  if(selected){
+   const head=document.createElement('div');head.className='adv-shop-detail-head';
+   const detailIcon=document.createElement('span');detailIcon.className='adv-shop-detail-icon';detailIcon.textContent=selected.icon;
+   const detailName=document.createElement('strong');detailName.textContent=selected.name;
+   const detailCd=document.createElement('span');detailCd.className='adv-shop-detail-cd';detailCd.textContent='冷卻 '+selected.cooldown+' 秒';
+   head.append(detailIcon,detailName,detailCd);
+   const effect=document.createElement('p');effect.className='adv-shop-detail-effect';effect.textContent='效果｜'+selected.description;
+   const usage=document.createElement('p');usage.className='adv-shop-detail-use';usage.textContent='操作｜'+(ADV_SKILL_USAGE[advBriefPreview]||'比賽中點擊對應技能按鈕施放。');
+   detail.append(head,effect,usage);
+   const where=advBriefDraft.indexOf(advBriefPreview);
+   if(where>=0){const equippedTag=document.createElement('span');equippedTag.className='adv-shop-detail-equipped';equippedTag.textContent='目前裝備於第 '+(where+1)+' 格';detail.append(equippedTag);}
+  }
+  slots.replaceChildren();
+  for(let i=0;i<4;i++){
+   const key=advBriefDraft[i],skill=key&&ADVENTURE_SKILLS[key],locked=i>=n;
+   const cell=document.createElement('div');cell.className='adv-shop-slot'+(locked?' locked':'')+(i===advBriefActiveSlot?' active':'');
+   const pick=document.createElement('button');pick.type='button';pick.className='adv-shop-slot-pick';pick.disabled=locked;
+   pick.setAttribute('aria-pressed',String(i===advBriefActiveSlot&&!locked));
+   pick.setAttribute('aria-label','技能欄位'+(i+1)+(locked?'，尚未解鎖':skill?'，'+skill.name:'，空白')+'，點選以'+(i===advBriefActiveSlot?'取消選取':'選取'));
+   const number=document.createElement('span');number.className='adv-shop-slot-num';number.textContent='欄位 '+(i+1);
+   const picture=document.createElement('span');picture.className='adv-shop-slot-icon';picture.textContent=locked?'🔒':skill?skill.icon:'＋';
+   const label=document.createElement('span');label.className='adv-shop-slot-name';label.textContent=locked?'未解鎖':skill?skill.name:'空欄位';
+   pick.append(number,picture,label);
+   pick.onclick=()=>{
+    if(advBriefActiveSlot===i){advBriefActiveSlot=null;message='已取消欄位選取；點上方技能只會查看說明';}
+    else{advBriefActiveSlot=i;message='已選欄位'+(i+1)+'：請點上方技能裝備，或再點一次取消';if(skill)advBriefPreview=key;}
+    refresh();
+   };
+   cell.append(pick);
+   if(skill){const remove=document.createElement('button');remove.className='adv-shop-slot-remove';remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','卸下欄位'+(i+1)+'的'+skill.name);remove.onclick=()=>{advBriefDraft[i]=null;advBriefActiveSlot=null;advBriefPreview=key;message='已卸下「'+skill.name+'」';refresh();};cell.append(remove);}
+   slots.append(cell);
+  }
+  status.textContent=message+(equipped===0?'。不裝備技能也可以開始。':'');
+  root.classList.toggle('choosing-slot',advBriefActiveSlot!==null);
+ }
+ refresh();
+}
+
+
+function updateBriefSkillEntry(){
+ const button=$('briefOpenSkills');if(!button||button.hidden)return;
+ const n=advBriefDraft.filter(Boolean).length;
+ button.textContent='⚡ 技能選擇　｜　已裝備 '+n+' 個　·　點擊進入配置';
+}
+function openAdventureSkills(){
+ if(!pendingBriefId)return;
+ const c=selectedAdventureStage(pendingBriefId);
+ if(!c?.adventure)return;
+ $('missionBrief').hidden=true;
+ $('advSkillOverlay').hidden=false;
+ $('advSkillsDone').focus();
+}
+function closeAdventureSkills(){
+ if($('advSkillOverlay').hidden)return;
+ const c=selectedAdventureStage(pendingBriefId);
+ if(c?.adventure)advSaveLoadout(c.chapter,advBriefDraft);
+ $('advSkillOverlay').hidden=true;
+ $('missionBrief').hidden=false;
+ updateBriefSkillEntry();
+ $('briefOpenSkills').focus();
+}
+
 function showMissionBrief(id,origin='select'){
  const c=id==='classic'?{id:'classic',name:'經典對戰',desc:'先手動安排藍隊角色與內外場位置，再按「開始比賽」；正式比賽五分鐘，率先達到 30 分獲勝。',duration:300}:selectedAdventureStage(id);
  if(!c)return;
@@ -1738,12 +2279,12 @@ function showMissionBrief(id,origin='select'){
  if(c.extremeExtra)entries.push(['極限附加條件',c.extremeExtra]);
  if(c.startBlue!==undefined||c.startOrange!==undefined)entries.push(['起始比分',(c.startBlue||0)+' ： '+(c.startOrange||0)]);
  if(c.attackLimit)entries.push(['進攻限時',c.attackLimit+' 秒']);
- if(c.shotcap)entries.push(['投球限制',c.shotcap+' 次']);
+ if(c.shotcap&&!c.adventure)entries.push(['投球限制',c.shotcap+' 次']);
  if(c.blueInner)entries.push(['我方內場／外場',c.blueInner+'／'+(14-c.blueInner)+' 人']);
  if(c.orangeInner)entries.push(['橘隊內場／外場',c.orangeInner+'／'+(14-c.orangeInner)+' 人']);
  if(c.cpuTier!==undefined)entries.push(['對手戰術強度',['基礎','一般','進階','菁英'][c.cpuTier]]);
  if(c.rounds)entries.push(['挑戰回合',c.rounds+' 回合']);
- if(c.targets)entries.push(['指定目標',c.targets.join(' → ')+' 號']);if(c.target)entries.push(['合作目標',c.target+' 號']);
+ if(c.targets&&!c.adventure)entries.push(['指定目標',c.targets.join(' → ')+' 號']);if(c.target&&!c.adventure)entries.push(['合作目標',c.target+' 號']);
  // Only genuine boss abilities are listed as skills; temporary weakness and cooldown are effects, not skills.
  if(c.windBoss)entries.push(['Boss 技能','殘影步：遇到來球時快速閃避；旋風強襲：投出高速旋風球。']);
  else if(c.wind)entries.push(['疾風技能','殘影步：遇到來球時快速閃避。']);
@@ -1763,11 +2304,16 @@ function showMissionBrief(id,origin='select'){
  if(c.steelChapter){entries.push(['鋼鐵援護','金色護盾每輪擋下一次攻擊。']);}
  if(c.guard)entries.push(['保護球員',c.guard+' 號']);
  for(const [label,value] of entries){const box=document.createElement('div'),caption=document.createTextNode(label),bold=document.createElement('b');bold.textContent=value;box.append(caption,bold);detail.append(box)}
- $('briefSkillRow').hidden=true; // V4.20：移動能力由第二章通關自動解鎖，不再需要賽前選擇。
+ $('briefSkillRow').hidden=true;
+ $('advSkillOverlay').hidden=true;
+ const skillEntry=$('briefOpenSkills');
+ skillEntry.hidden=!c.adventure;
+ advRenderBrief(c);
+ if(c.adventure)updateBriefSkillEntry();
  const hint=$('briefHint');hint.replaceChildren();
  if(id==='classic')hint.textContent='確認後先進入賽前排陣，可點選藍隊球員設定專長及內外場，按左側開始比賽才開賽。';
  else{
-   criteriaFor(c).forEach((r,i)=>{const line=document.createElement('span');line.className='brief-star-row';const star=document.createElement('strong');star.className='brief-star-icon';star.textContent='★'.repeat(i+1);const condition=document.createElement('span');condition.textContent=r[0];line.append(star,condition);hint.append(line)});
+   criteriaFor(c).forEach((r,i)=>{const line=document.createElement('span');line.className='brief-star-row';const star=document.createElement('strong');star.className='brief-star-icon';star.textContent=c.adventure?(i===0?'★':i===1?'☆A':'☆B'):'★'.repeat(i+1);const condition=document.createElement('span');condition.textContent=r[0];line.append(star,condition);hint.append(line)});
  }
  $('modeOverlay').hidden=true;$('missionBrief').hidden=false;$('briefConfirm').textContent=id==='classic'?'進入賽前排陣':'確認，開始挑戰';$('briefConfirm').focus();
 }
@@ -1777,7 +2323,7 @@ function cancelMissionBrief(){
  else if(pendingBriefOrigin==='victory'){$('victory').classList.add('show');}
  pendingBriefId=null;
 }
-function confirmMissionBrief(){const id=pendingBriefId;if(!id)return;pendingBriefId=null;$('missionBrief').hidden=true;modeSelectAndStart(id)}
+function confirmMissionBrief(){const id=pendingBriefId;if(!id)return;const c=selectedAdventureStage(id);if(c?.adventure)advSaveLoadout(c.chapter,advBriefDraft);pendingBriefId=null;$('missionBrief').hidden=true;modeSelectAndStart(id)}
 function modeRandomized(){const options=[
  {goal:'reverse',startBlue:12,startOrange:23,duration:90},
  {goal:'score',score:22,startBlue:8,duration:105},
@@ -1795,6 +2341,7 @@ function modeSelectAndStart(id){
  modeSelection=id;modeType=id==='classic'?'classic':LEVELS.some(c=>c.id===id)?'levels':SPECIALS.some(c=>c.id===id)?'special':'survival';
  modeStage=id==='classic'?null:{...selectedAdventureStage(id),difficulty:modeById(id).adventure?selectedAdventureStage(id).difficulty:selectedModeDifficulty};
  if(modeStage?.goal==='random')modeStage={...modeStage,...modeRandomized(),id,name:'隨機挑戰'};
+ if(modeStage?.adventure)advSetupStage(modeStage.chapter);
  const autoTheme=suggestedThemeForStage(modeStage);if(autoTheme)setCourtTheme(autoTheme);
  modeClose();
  playerLineup=null; // New mode starts clean; custom classic lineup persists within its rematches only.
@@ -1813,6 +2360,8 @@ function modeSelectAndStart(id){
  }
 }
 function missionProgressText(){
+ if(modeStage?.adventure){const m=missionMetrics(),criteria=criteriaFor(modeStage);return `得分 ${scores.blue}/30 · 敵方內場 ${players.filter(p=>p.team==='orange'&&p.zone==='inner').length} 人 · 挑戰A ${criteria[1][1](m)?'✓':'○'} · 挑戰B ${criteria[2][1](m)?'✓':'○'}`;}
+
  if(!modeActive||!modeStage)return '';
  const c=modeStage,st=missionStats;
  const seconds=Math.ceil(Math.max(0,remaining));
@@ -1842,9 +2391,9 @@ function updateMissionProgress(){
  if(!active){el.textContent='';return;}
  const c=modeStage;
  $('missionCardName').textContent=(c.id||'')+' · '+c.name;
- $('missionCardGoal').textContent=c.desc||'依照本關規則完成挑戰';
- el.textContent=missionProgressText();
- const hint=$('missionStarsHint');if(hint)hint.textContent='★★ '+criteriaFor(c)[1][0]+'　｜　★★★ '+criteriaFor(c)[2][0];
+ $('missionCardGoal').textContent=c.adventure?'勝利：達到30分或淘汰敵方全部內場。':(c.desc||'依照本關規則完成挑戰');
+ const nextProgress=missionProgressText();if(el.textContent!==nextProgress)el.textContent=nextProgress;
+ const hint=$('missionStarsHint');if(hint){const cr=criteriaFor(c),m=missionMetrics(),nextText=c.adventure?`☆ 挑戰A ${cr[1][1](m)?'✓ ':''}${cr[1][0]}　｜　☆ 挑戰B ${cr[2][1](m)?'✓ ':''}${cr[2][0]}`:'★★ '+cr[1][0]+'　｜　★★★ '+cr[2][0];if(hint.textContent!==nextText)hint.textContent=nextText;}
 }
 function configureMissionLineup(){
  if(!modeStage)return;
@@ -1853,7 +2402,7 @@ function configureMissionLineup(){
   const requested=Number(team==='blue'?modeStage.blueInner:modeStage.orangeInner);
   if(!Number.isInteger(requested)||requested<3||requested>11)continue;
   const guard=team==='blue'?modeStage.guard:null;
-  const protectedTargets=team==='orange'?new Set([...(modeStage.targets||[]),...(modeStage.target?[modeStage.target]:[]),...(modeStage.bossNum?[modeStage.bossNum]:[]),...(modeStage.windNum?[modeStage.windNum]:[]),...(modeStage.fortressShieldNums||[]),...(modeStage.fortressCoreNum?[modeStage.fortressCoreNum]:[]),...(modeStage.mathSealNums||[]),...(modeStage.mathCoreNum?[modeStage.mathCoreNum]:[]),...(modeStage.eliteAbilities||[]).map(a=>a.num)]):new Set();
+  const protectedTargets=team==='orange'?new Set([...(modeStage.id==='4-1'?['5','−5']:[]),...(modeStage.targets||[]),...(modeStage.target?[modeStage.target]:[]),...(modeStage.bossNum?[modeStage.bossNum]:[]),...(modeStage.windNum?[modeStage.windNum]:[]),...(modeStage.fortressShieldNums||[]),...(modeStage.fortressCoreNum?[modeStage.fortressCoreNum]:[]),...(modeStage.mathSealNums||[]),...(modeStage.mathCoreNum?[modeStage.mathCoreNum]:[]),...(modeStage.eliteAbilities||[]).map(a=>a.num)]):new Set();
   // 讓必須被擊中的號碼從開局就站在內場：原本 CPU 的固定外場配置
   // 可能把 -5 或 7 號放在外場，造成任務無法開始甚至無解。
   if(team==='orange'&&protectedTargets.size){
@@ -1952,7 +2501,20 @@ function missionStart(){
  
  lastMissionResult=null;modeActive=!!modeStage;fortressShieldCharges.clear();fortressCounterUntil=0;fortressCounterReadyAt=0;mageRuneReadyAt=0;phantomLinkReadyAt=10;bossSignatureReadyAt=0;bossHealth={id:modeStage?.id||null,max:bossHealthMax(modeStage),hp:bossHealthMax(modeStage),hitInvulnUntil:0};ATTACK_LIMIT=modeStage?.attackLimit||15;updateAttackClockDisplay();
  missionStats={hitNums:[],history:[],orderedIndex:0,coopTargetHit:false,sideTargetHit:false,bossHits:0,bossWeakHit:false,takenHits:0,outerHits:0,consecutive:0,bestConsecutive:0,misses:0,blueShots:0,bluePasses:0,blueTurnovers:0,guardLost:false,scoreEvents:0,blueInnerAtFinish:null,windHits:0,windCooldownHit:false,defendedShots:0,caughtDefense:0,enemyShotSerial:0,enemyShotResolved:0,enemyShotHit:0,enemyShotCaught:0,fortressOpenHits:0,fortressCoreBroken:false,fortressCoreBreakAt:-1,fortressTargetHitAt:-1,mathOpenHits:0,mathCoreBroken:false,mathCoreBreakAt:-1,mathFollowupWithin35:false};
- missionPassBaseline=gameStats.passCaught.blue;skillShield={until:0,readyAt:0,used:false};bossPhaseMemo='';windAttackState={readyAt:0,used:0,passes:0};windState={status:'ready',nextAt:0,chargeUntil:0,dashUntil:0,cooldownUntil:0,startX:0,startY:0,endX:0,endY:0,ghostUntil:0,ghostX:0,ghostY:0,phase:0,used:0,impactWasCooling:false,castFromX:0,castFromY:0,castToX:0,castToY:0};updateAdvSkill();updateBossHud();
+ Object.assign(missionStats,{
+  dodgeBaseline:gameStats.dodgeConfirmed.blue,innerHits:0,passFollowupHits:0,lastBluePassAt:-999,
+  reversed:false,windHitPhases:new Set(),windSwitchHit:false,windAfterDashHit:false,
+  orderedHit:false,fortressTargetOpenHits:0,fortressFollowup10:false,afterWaveHits:0,
+  positiveHit:false,negativeHit:false,mathFollowup:false,rotatingSealHits:0,
+  decoyHits8:0,afterGhostHits8:0,ghostActivated8:false,
+  firstShotHit:false,outerPassFollowupHits:0,innerPassFollowupHits:0,catchCounterHits:0,windStrikerCatches:0,lastBlueCatchAt:-999,
+  firstThreeHitSerials:new Set(),passFollowup7:0,passFollowup8:0,passFollowup9:0,
+  afterWaveHitNums:new Set(),mobileHitNums:new Set(),sidestepCooldownHits8:0,bossWeakQuickHit:false,
+  windQuickCooldownHit:false,fortressQuickHits8:0,hit5BeforeBoss:false,waveHit9:false,
+  windCooldownPassHit:false,mathFollowup10:false,mathOpenHitNums:new Set(),
+  mirageCooldownHits8:0,linkDownBossHits:0
+ });
+ missionPassBaseline=gameStats.passCaught.blue;skillShield={until:0,readyAt:0,used:false};advSkillCooldowns=Object.fromEntries(Object.keys(ADVENTURE_SKILLS).map(k=>[k,0]));advBuffs={};advLastUiAt=-999;advPower={owner:null,until:0};advRelay={owner:null,until:0};bossPhaseMemo='';windAttackState={readyAt:0,used:0,passes:0};windState={status:'ready',nextAt:0,chargeUntil:0,dashUntil:0,cooldownUntil:0,startX:0,startY:0,endX:0,endY:0,ghostUntil:0,ghostX:0,ghostY:0,phase:0,used:0,impactWasCooling:false,castFromX:0,castFromY:0,castToX:0,castToY:0};updateAdvSkill();updateBossHud();
  missionShotSerial=0;missionLastHitSerial=0;missionShotEvaluated=0;
  missionRound=1;missionRoundBaseline=modeStage?.difficulty||'normal';adventureAiWave=0;
  if(!modeActive){updateMissionProgress();return;}
@@ -1976,12 +2538,66 @@ function missionOnLaunch(from,kind){if(!modeActive)return;if(from.team==='orange
  }}
 function missionOnHit(attack,p,shooter,impactSide=false){if(!modeActive)return;
  if(attack==='blue'){
+  if(modeStage?.adventure){
+   const ms=missionStats;
+   if(missionShotSerial>=1&&missionShotSerial<=3)ms.firstThreeHitSerials.add(missionShotSerial);
+   if(now-ms.lastBluePassAt<=5){
+    if(p.num==='7')ms.passFollowup7++;
+    if(p.num==='8')ms.passFollowup8++;
+    if(p.num==='9')ms.passFollowup9++;
+   }
+   if(p.role==='evade'||eliteAbility(p)?.kind==='sidestep'||eliteAbility(p)?.kind==='mirage'||Math.hypot(p.x-(p.prevX??p.x),p.y-(p.prevY??p.y))>0.2)ms.mobileHitNums.add(p.num);
+   if(adventureAiWave>0)ms.afterWaveHitNums.add(p.num);
+   if(modeStage?.id==='3-6'&&p.num==='9'&&adventureAiWave>0)ms.waveHit9=true;
+   if((modeStage?.id==='3-4'||modeStage?.id==='3-8')&&p.num===modeStage.bossNum&&ms.hitNums.includes('5'))ms.hit5BeforeBoss=true;
+   if(modeStage?.id==='2-2'&&p.num==='8'&&now<(p.eliteReadyAt||0))ms.sidestepCooldownHits8++;
+   if(modeStage?.id==='2-4'&&p.num===modeStage.bossNum&&bossPhaseName==='weak')ms.bossWeakQuickHit=true;
+   if(modeStage?.id==='3-3'&&p.num==='8'&&!fortressProtected(p)){const t=Math.max(0,missionStartRemaining-remaining)%(modeStage.extreme?11:12);if(t>=(modeStage.extreme?7:6)&&t<=(modeStage.extreme?11:12))ms.fortressQuickHits8++;}
+   if(modeStage?.id==='4-4'&&p.num==='8'&&now-ms.lastBluePassAt<=5&&windState.impactWasCooling)ms.windCooldownPassHit=true;
+   if(modeStage?.id==='4-5'&&p.num==='7'&&ms.mathCoreBreakAt>=0&&Math.max(0,missionStartRemaining-remaining)-ms.mathCoreBreakAt<=10)ms.mathFollowup10=true;
+   if(modeStage?.id==='5-4'&&p.num==='8'&&now<(p.eliteReadyAt||0))ms.mirageCooldownHits8++;
+   if(modeStage?.id==='5-8'&&p.num==='9'&&!players.some(q=>q.team==='orange'&&q.zone==='inner'&&q.num==='8'))ms.linkDownBossHits++;
+   if(modeStage?.id==='2-8'&&p.num===modeStage.windNum&&windState.impactWasCooling)ms.windQuickCooldownHit=true;
+   if(shooter?.zone!=='outer')ms.innerHits++;
+   if(now-ms.lastBluePassAt<=5){
+    ms.passFollowupHits++;
+    if(shooter?.zone==='outer')ms.outerPassFollowupHits++;
+    else ms.innerPassFollowupHits++;
+   }
+   if(now-(ms.lastBlueCatchAt??-999)<=8)ms.catchCounterHits++;
+   if(ms.blueShots===1&&ms.scoreEvents===0)ms.firstShotHit=true;
+   if(scores.blue>scores.orange)ms.reversed=true;
+   if(p.num.startsWith('−'))ms.negativeHit=true;
+   else if(/^[0-9]+$/.test(p.num))ms.positiveHit=true;
+   const targetOrder=modeStage.targets;
+   if(modeStage.goal==='orderedTargets'&&targetOrder?.length>=2){
+    // OrderedIndex is advanced below; use the count before this hit.
+    if(p.num===targetOrder[missionStats.orderedIndex]&&missionStats.orderedIndex===targetOrder.length-1)ms.orderedHit=true;
+   }
+   if(modeStage.id==='3-2'&&p.num==='7'&&!fortressProtected(p))ms.fortressTargetOpenHits++;
+   if(modeStage.id==='3-5'&&p.num==='7'&&ms.fortressCoreBreakAt>=0&&
+      Math.max(0,missionStartRemaining-remaining)-ms.fortressCoreBreakAt<=10)ms.fortressFollowup10=true;
+   if((modeStage.id==='3-6'||modeStage.id==='1-8')&&adventureAiWave>0)ms.afterWaveHits++;
+   if(modeStage.id==='4-5'&&p.num==='7'&&ms.mathCoreBroken)ms.mathFollowup=true;
+   if(modeStage.id==='4-8'&&modeStage.mathRotateSeal){
+    const active=mathSealState().active;if(p.num===active)ms.rotatingSealHits++;
+   }
+   if(p.num==='8'&&(modeStage.id==='5-4'||modeStage.id==='5-6')&&ms.ghostActivated8)ms.afterGhostHits8++;
+   if(modeStage.id==='2-7'&&p.num==='8'&&windState.used>0)ms.windAfterDashHit=true;
+   const windCfg=FIELD_WIND_STAGES[modeStage.id];
+   if(windCfg){
+    const elapsed=Math.max(0,missionStartRemaining-remaining);
+    const windPhase=Math.floor(elapsed/windCfg.cycle);
+    ms.windHitPhases.add(windPhase);
+    if(windPhase>0&&elapsed-windPhase*windCfg.cycle<=8)ms.windSwitchHit=true;
+   }
+  }
   if(modeStage?.goal==='orderedTargets'&&p.num===modeStage.targets[missionStats.orderedIndex]){missionStats.orderedIndex++;displayNotice('指定目標完成 '+missionStats.orderedIndex+'/'+modeStage.targets.length,1.5);}
   if(modeStage?.goal==='passTarget'&&p.num===modeStage.target){missionStats.coopTargetHit=true;missionStats.sideTargetHit=missionStats.sideTargetHit||!!impactSide;}
   if(modeStage?.wind&&p.num===modeStage.windNum){const windImpact=!!windState.impactWasCooling;if(!modeStage.windBoss||bossHealth.hp<=0)windState.status='ended';else{windState.status='cooldown';windState.cooldownUntil=Math.max(windState.cooldownUntil,now+windProfile().cooldown);windState.nextAt=windState.cooldownUntil;}missionStats.windHits++;if(windImpact){missionStats.windCooldownHit=true;displayNotice('抓住氣息紊亂的空檔！',1.5);}}
   if(modeStage?.boss&&p.num===modeStage.bossNum){missionStats.bossHits++;if(bossPhaseName==='weak'){missionStats.bossWeakHit=true;displayNotice('趁虛弱命中！',1.5);}}
   if(modeStage?.mathChapter){
-   if(modeStage.mathSealNums?.includes(p.num)&&!mathProtected(p))missionStats.mathOpenHits++;
+   if(modeStage.mathSealNums?.includes(p.num)&&!mathProtected(p)){missionStats.mathOpenHits++;if(modeStage.id==='4-8')missionStats.mathOpenHitNums.add(p.num);}
    if(modeStage.mathCoreNum&&p.num===modeStage.mathCoreNum){missionStats.mathCoreBroken=true;missionStats.mathCoreBreakAt=Math.max(0,missionStartRemaining-remaining);}
    if(modeStage.mathCoreNum&&p.num===modeStage.targets?.[1]&&missionStats.mathCoreBroken){const when=Math.max(0,missionStartRemaining-remaining);missionStats.mathFollowupWithin35=when-missionStats.mathCoreBreakAt<=35;}
   }
@@ -1996,7 +2612,7 @@ function missionOnHit(attack,p,shooter,impactSide=false){if(!modeActive)return;
  } else if(p.team==='blue'){missionStats.enemyShotHit=1;missionStats.takenHits++;if(modeStage?.guard===p.num)missionStats.guardLost=true;}
 }
 function missionFinalizeEnemyShot(){
- if(!modeActive||modeStage?.goal!=='windDefense'||missionStats.enemyShotSerial<=missionStats.enemyShotResolved||ball.mode==='air')return;
+ if(!modeActive||(!modeStage?.adventure&&modeStage?.goal!=='windDefense')||missionStats.enemyShotSerial<=missionStats.enemyShotResolved||ball.mode==='air')return;
  missionStats.enemyShotResolved=missionStats.enemyShotSerial;
  if(!missionStats.enemyShotHit){missionStats.defendedShots++;if(missionStats.enemyShotCaught)missionStats.caughtDefense++;}
 }
@@ -2007,7 +2623,7 @@ function missionFinalizeShot(){
  if(missionLastHitSerial!==missionShotSerial){missionStats.misses++;missionStats.consecutive=0;}
  missionShotEvaluated=missionShotSerial;
 }
-function missionLostShots(){if(!modeActive)return false;
+function missionLostShots(){if(!modeActive||modeStage?.adventure)return false;
  const c=modeStage;
  if(c.shotcap && missionStats.blueShots>c.shotcap)return true;
  // The last allowed shot must be resolved before a failure is declared.
@@ -2017,6 +2633,7 @@ function missionLostShots(){if(!modeActive)return false;
 }
 function missionCompleted(){if(!modeActive||!modeStage)return false;
  const c=modeStage;
+ if(c.adventure)return scores.blue===30||players.filter(p=>p.team==='orange'&&p.zone==='inner').length===0;
  if(c.extreme&&c.extremeCheck&&!c.extremeCheck())return false;
  const blueInner=missionStats.blueInnerAtFinish??players.filter(p=>p.team==='blue'&&p.zone==='inner').length;
  if(c.goal==='score'||c.goal==='shotcap')return scores.blue>=c.score;
@@ -2209,26 +2826,114 @@ function updateChapterTwoMotion(dt){
  }
 }
 // V4.16 兩個固定操作位置：移動鍵選普通衝刺或疾風閃步；舊冒險鍵固定使用弱化守護屏障。
-function skillAvailable(){return !!(modeActive&&modeStage?.adventure&&(modeStage.chapter>=2||progress.firstChapterCleared)&&state==='playing');}
-function updateAdvSkill(){
- const b=$('advSkill');if(!b)return;
- const allowed=!!(modeActive&&modeStage?.adventure&&(modeStage.chapter>=2||progress.firstChapterCleared));
- b.hidden=!allowed;
- if(!allowed)return;
- const left=Math.max(0,skillShield.readyAt-now);
- b.disabled=state!=='playing'||left>0||skillShield.until>now;
- b.textContent=skillShield.until>now?'🛡 防護中':left>0?'🛡 '+Math.ceil(left)+' 秒':'🛡 守護屏障';
- b.title='第二章起可直接使用；1.8 秒內替目前操控球員擋下 1 次正面攻擊，冷卻 26 秒';
+function skillAvailable(){return !!(modeActive&&modeStage?.adventure&&state==='playing');}
+function advSkillReady(key,p){
+ if(!skillAvailable()||!advLoadout.includes(key)||now<(advSkillCooldowns[key]||0)||!p)return false;
+ if(['power','relay','aim','surge','break','mark','curve','zig','passfast','combo'].includes(key)&&!(ball.mode==='held'&&ball.owner===p.id))return false;
+ if(['shield','parry','counter'].includes(key)&&skillShield.until>now)return false;
+ if(key==='evade'&&dashRunning(p))return false;
+ if(advBuffs[key]?.until>now&&!['passfast','teamguard','outercall'].includes(key))return false;
+ if(key==='swap'&&!players.some(q=>q.team==='blue'&&q.zone===p.zone&&q.id!==p.id&&Math.hypot(q.x-p.x,q.y-p.y)<155))return false;
+ return true;
 }
-function activateAdvSkill(){
- if(!skillAvailable()||now<skillShield.readyAt||skillShield.until>now)return false;
- const p=players.find(q=>q.id===selected&&q.team==='blue');if(!p)return false;
- skillShield.until=now+1.8;skillShield.readyAt=now+26;skillShield.used=false;
- burst(p.x,p.y,'#83e4fd',6);displayNotice('守護屏障！1.8秒內抵擋一次正面攻擊',1.6);updateAdvSkill();return true;
+function updateAdvSkill(){
+ const panel=$('advSkillWrap');if(!panel)return;
+ if(state==='playing'&&now>=advLastUiAt&&now-advLastUiAt<.12)return;advLastUiAt=now;
+ const available=!!(modeActive&&modeStage?.adventure);
+ panel.hidden=!available;if(!available)return;
+ const p=players.find(q=>q.id===selected&&q.team==='blue');
+ const buttons=panel.querySelectorAll('[data-adv-hotkey]');
+ for(let i=0;i<buttons.length;i++){
+  const b=buttons[i],key=advLoadout[i],skill=ADVENTURE_SKILLS[key];
+  b.hidden=!skill;if(!skill)continue;
+  const left=Math.max(0,(advSkillCooldowns[key]||0)-now);
+  const active=(key==='power'&&advPower.owner===selected&&advPower.until>now)||(key==='relay'&&advRelay.owner===selected&&advRelay.until>now)||(advBuffs[key]?.until>now);
+  b.disabled=state!=='playing'||left>0||!advSkillReady(key,p);
+  const time=left>0?Math.ceil(left)+'s':active?'✓':'';
+  const html='<span class="adv-hot-icon">'+skill.icon+'</span><span class="adv-hot-name">'+skill.name.replace('投球','').replace('號令','')+'</span><span class="adv-hot-time">'+time+'</span>';
+  if(b.innerHTML!==html)b.innerHTML=html;
+  b.style.setProperty('--adv-progress',left>0?Math.min(100,left/skill.cooldown*100)+'%':'0%');
+  b.title=skill.name+'｜'+skill.description+'｜冷卻'+skill.cooldown+'秒';
+  b.setAttribute('aria-label',skill.name+(left>0?'，冷卻'+Math.ceil(left)+'秒':''));
+ }
+}
+function activateAdvSkill(key=advSkillSelected){
+ if(!skillAvailable()||state!=='playing')return false;
+ const skill=ADVENTURE_SKILLS[key],p=players.find(q=>q.id===selected&&q.team==='blue');
+ if(!skill||!advSkillReady(key,p))return false;
+ advSkillSelected=key;
+ const buff=(duration,extra={})=>{advBuffs[key]={owner:p.id,until:now+duration,...extra};};
+ if(key==='shield'||key==='parry'){
+  const duration=key==='shield'?1.8:.35;
+  skillShield.until=now+duration;skillShield.readyAt=now+skill.cooldown;skillShield.used=false;
+  if(key==='parry')buff(duration);
+ }else if(key==='power'||key==='counter'){
+  advPower={owner:p.id,until:now+(key==='counter'?1.8:4)};
+  if(key==='counter'){advPower={owner:null,until:0};buff(1.0);skillShield.until=now+1;skillShield.used=false;}
+ }else if(key==='relay')advRelay={owner:p.id,until:now+5};
+ else if(key==='evade'||key==='brake'){
+  let dx=joystick.active?joystick.x:Math.cos(p.angle),dy=joystick.active?joystick.y:Math.sin(p.angle);
+  const mag=Math.hypot(dx,dy)||1;dx/=mag;dy/=mag;
+  dash.playerId=p.id;dash.until=now+(key==='evade'?.25:.13);dash.readyAt=Math.max(dash.readyAt,now+.9);dash.dirX=dx;dash.dirY=dy;
+  p.fxDodgeUntil=now+.4;p.skillVisualName='風行迴避';p.skillVisualUntil=now+.65;updateDashButton();
+ }else if(key==='swap'){
+  const mates=players.filter(q=>q.team==='blue'&&q.zone===p.zone&&q.id!==p.id&&Math.hypot(q.x-p.x,q.y-p.y)<155).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y));
+  const q=mates[0];if(!q)return false;[p.x,q.x]=[q.x,p.x];[p.y,q.y]=[q.y,p.y];
+  p.fxDodgeUntil=q.fxDodgeUntil=now+.35;
+ }else if(key==='gather'){
+  for(const q of players.filter(q=>q.team==='blue'&&q.zone===p.zone&&q.id!==p.id).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y)).slice(0,2)){
+   q.goal=allowed(q,p.x+(q.x<p.x?-46:46),p.y+(q.y<p.y?-27:27));q.act='support';q.actUntil=now+3;
+  }
+ }else if(key==='guardtransfer'){
+  const q=players.filter(q=>q.team==='blue'&&q.id!==p.id&&q.zone===p.zone).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
+  if(!q)return false;advBuffs.guardtransfer={owner:q.id,until:now+2.2,used:false};
+ }else if(key==='teamguard'){
+  const ids=players.filter(q=>q.team==='blue'&&q.zone===p.zone&&q.id!==p.id).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y)).slice(0,2).map(q=>q.id);
+  buff(2.5,{ids});
+ }else if(key==='outercall'){
+  for(const q of players.filter(q=>q.team==='blue'&&q.zone==='outer')){q.actUntil=now+3;q.relayCatchBonus=.12;q.relayCatchBonusUntil=now+3;}
+ }else if(key==='decoy'){
+  buff(.8,{x:p.x,y:p.y});p.fxDodgeUntil=now+.8;
+ }else if(['aim','surge','break','mark','curve','zig','passfast','combo'].includes(key))buff(key==='passfast'?4:key==='combo'?5:4);
+ else if(key==='haste')buff(2);
+ else return false;
+ advSkillCooldowns[key]=now+skill.cooldown;
+ p.skillVisualUntil=now+.7;
+ burst(p.x,p.y,key==='shield'||key==='parry'?'#9aeaff':key==='power'||key==='surge'?'#ffd17d':'#83eadb',5);
+ displayNotice(skill.icon+' '+skill.name,1);
+ updateAdvSkill();return true;
+}
+// Player skill travel motion uses the same real collision system as ordinary throws.
+function advShotMotion(b){
+ if(b.kind!=='throw'||b.team!=='blue'||!b.playerShotSkill)return;
+ const skill=b.playerShotSkill;
+ if(skill==='aim'&&!b.advMotionDone&&b.t>=.08){
+  const targets=players.filter(q=>q.team==='orange'&&q.zone==='inner');
+  let best=null,score=1e9;for(const q of targets){const dx=q.x-b.x,dy=q.y-b.y,forward=dx*b.vx+dy*b.vy;if(forward<=0)continue;const cross=Math.abs(dx*b.vy-dy*b.vx)/(Math.hypot(b.vx,b.vy)||1);if(cross<score){score=cross;best=q;}}
+  if(best&&score<90){const targetAngle=Math.atan2(best.y-b.y,best.x-b.x),angle=Math.atan2(b.vy,b.vx),delta=Math.max(-.12,Math.min(.12,angleDelta(targetAngle,angle)));const speed=Math.hypot(b.vx,b.vy);b.vx=Math.cos(angle+delta)*speed;b.vy=Math.sin(angle+delta)*speed;}b.advMotionDone=true;
+ }
+ if(skill==='surge'&&!b.advMotionDone&&b.t>=.18){b.vx*=1.18;b.vy*=1.18;b.advMotionDone=true;burst(b.x,b.y,'#ffe685',5);}
+ if(skill==='zig'&&!b.advMotionDone&&b.t>=.18){const a=(b.vy>=0?1:-1)*.22,c=Math.cos(a),sn=Math.sin(a),x=b.vx,y=b.vy;b.vx=x*c-y*sn;b.vy=x*sn+y*c;b.advMotionDone=true;burst(b.x,b.y,'#bbf6ff',4);}
+ if(skill==='curve'&&b.t<.35){const a=(b.vy>=0?1:-1)*.68/60,c=Math.cos(a),sn=Math.sin(a),x=b.vx,y=b.vy;b.vx=x*c-y*sn;b.vy=x*sn+y*c;}
+ const squared=b.vx*b.vx+b.vy*b.vy;if(squared>720*720){const k=720/Math.sqrt(squared);b.vx*=k;b.vy*=k;}
+}
+function advHandleBallLaunch(from,kind){
+ if(from.team!=='blue')return {boost:1,fastPass:false};
+ let boost=1,fastPass=false;
+ if(kind==='throw'){
+  for(const key of ['aim','surge','break','mark','curve','zig'])if(advBuffs[key]?.owner===from.id&&advBuffs[key].until>now){
+   from.advShotKey=key;advBuffs[key].until=0;break;
+  }
+  if(advBuffs.haste?.owner===from.id)advBuffs.haste.until=0;
+ }else{
+  if(advBuffs.passfast?.owner===from.id&&advBuffs.passfast.until>now)fastPass=true;
+  if(advBuffs.combo?.owner===from.id&&advBuffs.combo.until>now){advBuffs.combo.pending=true;advBuffs.combo.origin=from.id;}
+ }
+ return {boost,fastPass};
 }
 function missionTick(){if(!modeActive||state!=='playing')return;
  updateBossHud();updateAdvSkill();missionUpdateRound();adventureAiTick();missionFinalizeShot();missionFinalizeEnemyShot();updateMissionProgress();
- if(missionLostShots()||((modeStage.goal==='guard'||modeStage.goal==='guardWin')&&missionStats.guardLost)){finishGame('orangewin','mission');return}
+ if(missionLostShots()||(!modeStage.adventure&&(modeStage.goal==='guard'||modeStage.goal==='guardWin')&&missionStats.guardLost)){finishGame('orangewin','mission');return}
  if(missionCompleted()){finishGame('bluewin','mission');return}
 }
 // V4.09 一章專用戰術演出：依比分/時間更換球隊策略，不修改跑速、命中物理及角色能力。
@@ -2678,7 +3383,7 @@ function eliteSkillTick(dt){
   if(a.name==='符文側步')p.relayRuneCharge='rune';
   if(a.name==='風行迴避')p.eliteUntil+=.07;
   if(a.kind==='mirage'){
-   p.phantomGhost={x:p.x,y:p.y,until:now+(variant?.ghost??.85),active:true,shotId};
+   p.phantomGhost={x:p.x,y:p.y,until:now+(variant?.ghost??.85),active:true,shotId};if(modeStage?.adventure&&p.num==='8')missionStats.ghostActivated8=true;
    burst(p.x,p.y,'#b9a2ff',8);
   }
   eliteShow(p,a.name,a.kind==='mirage'?'#bea1ff':'#6af5e8');
@@ -2819,9 +3524,7 @@ function adventureAiTick(){
 function missionOutcome(result,reason=''){
  if(!modeActive||!modeStage)return null;
  missionFinalizeShot();
- const completed=missionCompleted();
- const defeatedByEnemy=(result==='orangewin'&&reason!=='mission-timeout-success');
- const success=completed&&!missionLostShots()&&!defeatedByEnemy;
+ const success=modeStage.adventure?(result==='bluewin'&&(scores.blue===30||reason==='clear'||players.every(p=>p.team!=='orange'||p.zone!=='inner'))):(missionCompleted()&&!missionLostShots()&&result!=='orangewin');
  return {success,...starAssessment(success)};
 }
 function missionFinish(result,reason=''){
@@ -2832,31 +3535,31 @@ function missionFinish(result,reason=''){
  if(success){const key=stageDifficultyKey(c.id,c.adventure?(c.extreme?'extreme':c.difficulty):(c.difficulty||selectedModeDifficulty));progress.stars[key]=Math.max(progress.stars[key]||0,stars);if(c.id==='1-4')progress.firstChapterCleared=true;if(c.id==='1-8')progress.chapterOneCompleted=true;if(c.id==='2-8'){progress.windSkillUnlocked=true;updateDashButton();}const best=progress.best[key]||0;progress.best[key]=Math.max(best,Math.round(remaining));saveModeProgress()}
  lastMissionResult={id:c.id,difficulty:c.difficulty,success,stars,achieved:[...achieved]};
  $('victoryTitle').textContent=(success?'挑戰成功！':'挑戰未達成')+' '+c.name+'（'+(c.adventure?(c.extreme?'極限模式':'一般模式'):DIFF_LABEL[c.difficulty||'normal'])+'）';
- $('victoryReason').textContent=success?((c.outro||'本場任務已結算')+(c.id==='2-8'?'｜解鎖冒險模式普通衝刺！其他對戰模式不受限制。':c.id==='3-8'?'｜獲得要塞破防徽章；鋼鐵巨衛連鎖防護不會解鎖給玩家。':c.id==='4-8'?'｜獲得迷城解謎徽章；運算封印不解鎖給玩家。':'')):'未完成：'+c.desc;
+ $('victoryReason').textContent=success?(((c.adventure&&c.boss&&bossHealth.hp>0)?'已達成比賽勝利條件；Boss 仍有剩餘血量。':(c.outro||'本場任務已結算'))+(c.id==='2-8'?'｜解鎖冒險模式普通衝刺！其他對戰模式不受限制。':c.id==='3-8'?'｜獲得要塞破防徽章；鋼鐵巨衛連鎖防護不會解鎖給玩家。':c.id==='4-8'?'｜獲得迷城解謎徽章；運算封印不解鎖給玩家。':'')):'未完成：'+c.desc;
  el.hidden=false;el.replaceChildren();
  const title=document.createElement('div');title.className='analysis-title';title.textContent=(c.adventure?'冒險成果':'關卡成果')+' · 星星目標';el.append(title);
  const badges=document.createElement('div');badges.className='analysis-metrics';
  const items=[['正式投球',metrics.shots+' 次'],['有效命中',metrics.hits+' 次'],['傳球',metrics.passes+' 次'],['失誤',metrics.turnovers+' 次'],['剩餘時間',Math.ceil(metrics.left)+' 秒'],['內場存活',metrics.inner+' 人']];
  for(const [name,value] of items){const cell=document.createElement('div');cell.className='analysis-metric';const l=document.createElement('small');l.textContent=name;const v=document.createElement('b');v.textContent=value;cell.append(l,v);badges.append(cell)}el.append(badges);
  const conditions=document.createElement('div');conditions.className='analysis-criteria';
- criteria.forEach((criterion,i)=>{const line=document.createElement('div');line.className='analysis-condition'+(achieved[i]?' met':'');line.textContent=(achieved[i]?'✓ ':'○ ')+('★'.repeat(i+1))+' '+criterion[0];conditions.append(line)});
+ criteria.forEach((criterion,i)=>{const line=document.createElement('div');line.className='analysis-condition'+(achieved[i]?' met':'');line.textContent=(achieved[i]?'✓ ':'○ ')+(c.adventure?(i===0?'★ 勝利':i===1?'☆ 挑戰A':'☆ 挑戰B'):('★'.repeat(i+1)))+' '+criterion[0];conditions.append(line)});
  el.append(conditions);
 
  const tip=document.createElement('div');tip.className='analysis-tip';
  if(!success){
-  if(missionStats.guardLost)tip.textContent='本關指定守護號碼已出局。先控制關鍵球員，預判球路；冒險衝刺要通過第二章後才會解鎖。';
-  else if(missionLostShots())tip.textContent='投球次數或連續命中條件未達標。先尋找容易命中的號碼，再把握出手機會。';
-  else if(c.goal==='targets')tip.textContent='尚缺目標：'+c.targets.filter(n=>!missionStats.hitNums.includes(n)).join('、')+' 號；試著讓隊友協助尋找投球角度。';
-  else if(c.goal==='survival')tip.textContent='本關需要保留至少 '+c.minInner+' 位內場球員；請善用接球、閃避與衝刺。';
-  else tip.textContent='未達到主要目標。可優先尋找有利的數學號碼，必要時調整傳球與跑位。';
- } else if(stars<3){const nextGoal=criteria[stars];tip.textContent='下次挑戰可嘗試：'+(nextGoal?.[0]||'完成更高階的附加目標')}
+  if(!c.adventure&&missionStats.guardLost)tip.textContent='本關指定守護號碼已出局。先控制關鍵球員，預判球路；冒險衝刺要通過第二章後才會解鎖。';
+  else if(!c.adventure&&missionLostShots())tip.textContent='投球次數或連續命中條件未達標。先尋找容易命中的號碼，再把握出手機會。';
+  else if(!c.adventure&&c.goal==='targets')tip.textContent='尚缺目標：'+c.targets.filter(n=>!missionStats.hitNums.includes(n)).join('、')+' 號；試著讓隊友協助尋找投球角度。';
+  else if(!c.adventure&&c.goal==='survival')tip.textContent='本關需要保留至少 '+c.minInner+' 位內場球員；請善用接球、閃避與衝刺。';
+  else tip.textContent=c.adventure?'未達勝利條件：需取得30分或淘汰敵方全部內場。':'未達到主要目標。可優先尋找有利的數學號碼，必要時調整傳球與跑位。';
+ } else if(stars<3){const nextGoal=criteria.find((x,i)=>i>0&&!achieved[i]);tip.textContent='下次挑戰可嘗試：'+(nextGoal?.[0]||'完成尚未取得的星星任務')}
  else tip.textContent='本關三個星級目標全部達成！可挑戰更高難度。';
  el.append(tip);
  const ix=LEVELS.findIndex(x=>x.id===c.id),advIx=ADVENTURE_CHAPTER.findIndex(x=>x.id===c.id);
  const nextStage=c.adventure?(advIx>=0?ADVENTURE_CHAPTER[advIx+1]:null):(ix>=0?LEVELS.slice(ix+1).find(x=>!x.adventure):null);
  next.hidden=!(success&&nextStage);
  if(nextStage)next.dataset.next=nextStage.id;else delete next.dataset.next;
- if(success&&(c.id==='1-4'||c.id==='1-8'||c.id==='2-8')){const reward=document.createElement('div');reward.className='v4-reward';reward.textContent=c.id==='1-4'?'🛡 擊敗中途小 Boss！解鎖技能「守護屏障」':c.id==='1-8'?'🏆 第一章完成！獲得新秀冠軍徽章，可繼續挑戰第二章':'💨 第二章完成！解鎖冒險模式的普通衝刺功能';el.prepend(reward);}
+ if(success&&(c.id==='1-4'||c.id==='1-8'||c.id==='2-8')){const reward=document.createElement('div');reward.className='v4-reward';reward.textContent=c.id==='1-4'?'🛡 通過中途 Boss 關！解鎖技能「守護屏障」':c.id==='1-8'?'🏆 第一章完成！獲得新秀冠軍徽章，可繼續挑戰第二章':'💨 第二章完成！解鎖冒險模式的普通衝刺功能';el.prepend(reward);}
 }
 
 let debugTime=0;
@@ -3487,7 +4190,7 @@ function normalizeBlueOuterToThree(){
  playerFormationBase=new Map(blue.map(p=>[p.id,{x:p.anchorX,y:p.anchorY,zone:p.zone}]));
  // 不覆寫開賽前記錄的球員配置；下局恢復賽前配置。
 }
-function reset(){gestureInverseMatrix=null;lastTouchInputAt=-1e9;for(const g of phantomGhostNodes.values())g.remove();phantomGhostNodes.clear();$('pauseMissionOverlay').hidden=true;resetMatchRecap();$('controlSwitchHint').classList.remove('show');controlSwitchHideAt=0;modeActive=false;fortressShieldCharges.clear();fortressCounterUntil=0;fortressCounterReadyAt=0;mageRuneReadyAt=0;phantomLinkReadyAt=10;bossHealth={id:null,hp:0,max:0,hitInvulnUntil:0};$('difficulty').disabled=false;bossPhaseName='normal';bossPhaseMemo='';skillShield={until:0,readyAt:0,used:false};updateBossHud();updateAdvSkill();ATTACK_LIMIT=15;updateMissionProgress();if(players.length&&state==='setup')rememberLineup();resetStats();dash={playerId:null,until:0,readyAt:0,dirX:1,dirY:0};attackClockTeam=null;attackClockStart=0;attackClockViolations={blue:0,orange:0};$('victory').classList.remove('show','moment-win');$('eventBanner').classList.remove('show');bannerUntil=0;last30Announced=false;scoreReason='';effectVisualAccumulator=0;nextWindVisualAt=-1;stopJoystick();cancelAnimationFrame(raf);players=makePlayers();setupCpuTeam();restoreLineup();normalizeBlueOuterToThree();rememberLineup();scores={blue:0,orange:0};tacticalModeKey='';tacticalPlanNext=0;queuedShot=null;selected='blue-0';passReadyAt=0;controlLast=null;cpuHeldSince=0;cpuDecisionAt=0;cpuPassChain=0;cpuLastDecision=null;cpuSupportAt=0;cpuSupportId=null;pickupAssignment=null;state='setup';phase='normal';remaining=300;last=0;nextHudUpdate=0;now=0;pending=[];shotId=0;aiCooldown=1.8;drag=null;setupReposition=null;ball={mode:'held',owner:'blue-0',x:players[0].x+22,y:players[0].y,z:14,vx:0,vy:0,t:0,flight:0,team:'blue',origin:'blue-0',power:0};$('start').textContent='▶ 開始比賽';$('start').disabled=false;$('pause').disabled=true;$('pause').textContent='Ⅱ 暫停';$('period').textContent='賽前排陣';$('timer').textContent='05:00';$('timer').classList.remove('last30');winMessage='';playerFormationBase=new Map(players.filter(p=>p.team==='blue').map(p=>[p.id,{x:p.anchorX,y:p.anchorY,zone:p.zone}]));formationTick=0;cpuSituationKey='';orangeTacticNext=0;orangeTacticKey='';cpuBlockerIds.clear();cpuProtectedIds.clear();cpuAttackIds.clear();drawStatic();sync();updateDashButton();raf=requestAnimationFrame(loop);}
+function reset(){gestureInverseMatrix=null;lastTouchInputAt=-1e9;for(const g of phantomGhostNodes.values())g.remove();phantomGhostNodes.clear();$('pauseMissionOverlay').hidden=true;resetMatchRecap();$('controlSwitchHint').classList.remove('show');controlSwitchHideAt=0;modeActive=false;fortressShieldCharges.clear();fortressCounterUntil=0;fortressCounterReadyAt=0;mageRuneReadyAt=0;phantomLinkReadyAt=10;bossHealth={id:null,hp:0,max:0,hitInvulnUntil:0};$('difficulty').disabled=false;bossPhaseName='normal';bossPhaseMemo='';skillShield={until:0,readyAt:0,used:false};advSkillCooldowns=Object.fromEntries(Object.keys(ADVENTURE_SKILLS).map(k=>[k,0]));advBuffs={};advLastUiAt=-999;advPower={owner:null,until:0};advRelay={owner:null,until:0};updateBossHud();updateAdvSkill();ATTACK_LIMIT=15;updateMissionProgress();if(players.length&&state==='setup')rememberLineup();resetStats();dash={playerId:null,until:0,readyAt:0,dirX:1,dirY:0};attackClockTeam=null;attackClockStart=0;attackClockViolations={blue:0,orange:0};$('victory').classList.remove('show','moment-win');$('eventBanner').classList.remove('show');bannerUntil=0;last30Announced=false;scoreReason='';effectVisualAccumulator=0;nextWindVisualAt=-1;stopJoystick();cancelAnimationFrame(raf);players=makePlayers();setupCpuTeam();restoreLineup();normalizeBlueOuterToThree();rememberLineup();scores={blue:0,orange:0};tacticalModeKey='';tacticalPlanNext=0;queuedShot=null;selected='blue-0';passReadyAt=0;controlLast=null;cpuHeldSince=0;cpuDecisionAt=0;cpuPassChain=0;cpuLastDecision=null;cpuSupportAt=0;cpuSupportId=null;pickupAssignment=null;state='setup';phase='normal';remaining=300;last=0;nextHudUpdate=0;now=0;pending=[];shotId=0;aiCooldown=1.8;drag=null;setupReposition=null;ball={mode:'held',owner:'blue-0',x:players[0].x+22,y:players[0].y,z:14,vx:0,vy:0,t:0,flight:0,team:'blue',origin:'blue-0',power:0};$('start').textContent='▶ 開始比賽';$('start').disabled=false;$('pause').disabled=true;$('pause').textContent='Ⅱ 暫停';$('period').textContent='賽前排陣';$('timer').textContent='05:00';$('timer').classList.remove('last30');winMessage='';playerFormationBase=new Map(players.filter(p=>p.team==='blue').map(p=>[p.id,{x:p.anchorX,y:p.anchorY,zone:p.zone}]));formationTick=0;cpuSituationKey='';orangeTacticNext=0;orangeTacticKey='';cpuBlockerIds.clear();cpuProtectedIds.clear();cpuAttackIds.clear();drawStatic();sync();updateDashButton();raf=requestAnimationFrame(loop);}
 function zoneRectDist(x,y,rect){let [x1,x2,y1,y2]=rect,xx=clamp(x,x1,x2),yy=clamp(y,y1,y2);return Math.hypot(xx-x,yy-y)}
 function allowed(p,x,y){const arr=OWN[p.team][p.zone];let best=1e20,out=null;for(const r of arr){let nx=clamp(x,r[0],r[1]),ny=clamp(y,r[2],r[3]),d=(nx-x)**2+(ny-y)**2;if(d<best){best=d;out={x:nx,y:ny}}}return out;}
 // V3.12: Use the actual drawn court, not the distant SVG canvas boundary.
@@ -4216,7 +4919,7 @@ function steerAutoDestination(p,target){
  return allowed(p,dest.x+pushX,dest.y+pushY);
 }
 function moveTowards(p,target,dt,speed=145){
- speed*=cpuDifficultyBoost(p);
+ speed*=cpuDifficultyBoost(p);if(p.team==='blue'&&advBuffs.haste?.owner===p.id&&advBuffs.haste.until>now)speed*=1.20;
  if(p.sealedSlowUntil>now)speed*=.72;
  if(isBossWeak(p))speed*=.60; // 破盾虛弱：移動上限降低40%，不影響普通模式
  let dest=allowed(p,target.x,target.y);
@@ -4318,7 +5021,7 @@ function updateAI(dt){let bx=ball.x,by=ball.y;let interceptors={},designatedCatc
   }
   if(p.team==='blue'&&p.manualUntil>now){if(p.goal)moveTowards(p,p.goal,dt,settings.playerSpeed);continue;}
   if(ball.mode!=='air'&&ball.mode!=='ground')continue;
-  let st=roleStats[p.role],d=Math.hypot(ball.x-p.x,ball.y-p.y);
+  let st=roleStatsFor(p),d=Math.hypot(ball.x-p.x,ball.y-p.y);
   if(ball.mode==='air'){
    // A targeted pass needs an actual receiver response. Only the named
    // teammate may seek the pass; movement is speed-limited and zone-clamped.
@@ -4343,14 +5046,14 @@ function updateAI(dt){let bx=ball.x,by=ball.y;let interceptors={},designatedCatc
    if(ball.kind==='throw'&&ball.team!==p.team&&p.zone==='inner'&&until>.035&&until<.42&&miss<23&&!shotDefenseMap.has(p.id)){shotDefenseMap.set(p.id,{shot:shotId,x:p.x,y:p.y,dodged:false,exposure:miss,team:p.team,kind:ball.kind});gameStats.defenseThreats[p.team]++;}
    if(blockerMove(p,dt)){moveTowards(p,p.goal,dt,settings.playerSpeed*.90);continue;}
    const profile=tacticsProfile(p),flightSpeed=Math.hypot(ball.vx,ball.vy);
-   const reaction=(settings.aiReaction[p.role]??.18)*cpuReactionBoost(p);
+   const reaction=(settings.aiReaction[p.role]??.18)*cpuReactionBoost(p)*clamp(1.10-(st.d-3)*.065,.76,1.23);
    const exposed=!(modeStage?.wind&&p===windEnemy()&&windState.status==='cooldown')&&ball.kind==='throw'&&ball.t>=reaction && until>=.065 && miss<31 && ball.team!==p.team;
    // 每人都能嘗試閃避；能力 5 反應快、變向更果斷；能力 1 仍可能靠走位躲過。
    // 遵守相同物理移動上限，絕不在球發射前讀取球路。
    if(exposed && now>p.actUntil){
     const dodgeSkill=st.d;
     const highRisk=profile.protect>=1.6;
-    const movementFactor=(.56+(dodgeSkill-1)*.105)*(p.team==='orange'&&cpuLevel()==='easy'?.78:p.team==='orange'&&cpuHard()?1.28:1);
+    const movementFactor=(.52+(dodgeSkill-1)*.135)*(p.team==='orange'&&cpuLevel()==='easy'?.78:p.team==='orange'&&cpuHard()?1.28:1);
     const room=until*settings.playerSpeed*movementFactor*profile.dodgeBias;
     const remainingClearance=Math.max(0,25-miss);
     const dodgeChance=clamp((room-remainingClearance+7)/27,0,.94);
@@ -4372,7 +5075,7 @@ function updateAI(dt){let bx=ball.x,by=ball.y;let interceptors={},designatedCatc
     }
    }
   }
-  if(p.goal&&now<p.actUntil+0.3)moveTowards(p,p.goal,dt,settings.playerSpeed*(p.act==='dodge'?(.63+(st.d-1)*.09):p.act==='outerCatch'?.92:.72));else if(p.goal){p.goal=null;p.act='watch';p.anchorX=p.x;p.anchorY=p.y}
+  if(p.goal&&now<p.actUntil+0.3)moveTowards(p,p.goal,dt,settings.playerSpeed*(p.act==='dodge'?(.59+(st.d-1)*.115):p.act==='outerCatch'?.92:.72));else if(p.goal){p.goal=null;p.act='watch';p.anchorX=p.x;p.anchorY=p.y}
  }
  // 地面球：由球所在地區的隊員撿取。玩家操作中的球員不由 AI 搶控制權。
  // AI 僅派一人追球；選擇球到達時間最短的合格球員，移動仍受速度上限與 ㄇ 字外場路線限制。
@@ -4501,17 +5204,17 @@ function tryPickupGroundBall(){
  return true;
 }
 function catchChanceAt(p,speed,flightTime,ballX,ballY){
- const st=roleStats[p.role],incoming=Math.atan2(ballY-p.y,ballX-p.x);
+ const st=roleStatsFor(p),incoming=Math.atan2(ballY-p.y,ballX-p.x);
  const angle=Math.abs(angleDelta(p.angle,incoming)),cone=Math.PI*50/180;
  if(angle>cone)return 0;
  const face=Math.pow(Math.max(0,1-angle/cone),1.18);
  const timeToRead=clamp((flightTime-.13)/.75,0,1),speedPenalty=clamp((710-speed)/440,.19,1);
- const skill=clamp(.065+st.c*.080,.09,.51),profile=tacticsProfile(p);
- const trained=st.c>=5?.07:0;
+ const skill=clamp(.055+st.c*.083,.09,.60),profile=tacticsProfile(p);
+ const trained=st.c>=5?.065:0;
  const readiness=.50+timeToRead*.48;
  return clamp((skill*(.26+.74*face)*speedPenalty*readiness+trained*timeToRead)*profile.catchBias*cpuCatchBoost(p),0,p.team==='orange'&&cpuHard()?.92:settings.catchCap);
 }
-function catchChance(p,speed){const base=catchChanceAt(p,speed,ball.t,ball.x,ball.y)+(now<(p.relayCatchBonusUntil||0)?(p.relayCatchBonus||0):0);const e=eliteAbility(p);if(e?.kind==='guardcatch'&&eliteReady(p)){
+function catchChance(p,speed){const base=catchChanceAt(p,speed,ball.t,ball.x,ball.y)+(now<(p.relayCatchBonusUntil||0)?(p.relayCatchBonus||0):0)+(p.team==='blue'&&advBuffs.teamguard?.until>now&&advBuffs.teamguard.ids?.includes(p.id)?.15:0);const e=eliteAbility(p);if(e?.kind==='guardcatch'&&eliteReady(p)){
   p.eliteReadyAt=now+(modeStage.extreme?8:10);
   eliteShow(p,e.name,'#ffe8a0');
   const v=NAMED_SKILL_GUARDS[e.name]||NAMED_SKILL_GUARDS['強化接球'];
@@ -4522,7 +5225,7 @@ function catchChance(p,speed){const base=catchChanceAt(p,speed,ball.t,ball.x,bal
 // The intended recipient gets a preparation bonus, never a guaranteed catch.
 function passCatchChance(p,speed){
  const friendly=p.team===ball.team,assigned=p.id===ball.targetId;
- const skill=roleStats[p.role].c;
+ const skill=roleStatsFor(p).c;
  const facing=Math.abs(angleDelta(p.angle,Math.atan2(ball.y-p.y,ball.x-p.x)));
  const face=clamp(1-facing/Math.PI,0,1);
  const readiness=clamp(ball.t/.35,.25,1);
@@ -4670,12 +5373,12 @@ function applyBossSignatureMotion(b){
  if(sig==='twin'&&t>.36&&b.bossSigPhase===1){turnBossBall(b,-(b.arcaneTurnSign||1)*.42);b.bossSigPhase=2;}
 }
 function turnBossBall(b,angle){const c=Math.cos(angle),s=Math.sin(angle),vx=b.vx,vy=b.vy;b.vx=vx*c-vy*s;b.vy=vx*s+vy*c;}
-function launchFlight(from,vx,vy,kind='throw',targetId=null){if(!from||state!=='playing'||ball.mode!=='held')return;if(kind==='throw')clearAttackClock();shotId++;if(kind==='throw'){gameStats.shots[from.team]++;if(from.zone==='outer')gameStats.outerShots[from.team]++;}else gameStats.passes[from.team]++;missionOnLaunch(from,kind);shotDefenseMap.clear();pending=[];if(kind==='throw')triggerAttackFx(from);const signature=activeBossSignature(from,kind);const bossWindShot=kind==='throw'&&modeStage?.windBoss&&from.team==='orange'&&from.num===modeStage.windNum&&windAttackReady();const eliteShot=eliteShotReady(from,kind);const giantCounter=kind==='throw'&&modeStage?.bossKind==='giant'&&from.team==='orange'&&from.zone==='inner'&&bossHealth.hp>0&&from.num===modeStage.bossNum&&now<fortressCounterUntil;const comboStrike=kind==='throw'&&modeStage?.phantomCombo&&from.team==='orange'&&from.zone==='inner'&&now<(from.phantomComboUntil||0)&&players.some(q=>q.team==='orange'&&q.zone==='inner'&&q.num===modeStage.comboFrom);const fieldCombo=comboStrike&&now<(from.phantomFieldBoostUntil||0);const mageRune=kind==='throw'&&modeStage?.bossKind==='mage'&&from.team==='orange'&&from.zone==='inner'&&bossHealth.hp>0&&from.num===modeStage.bossNum&&now>=mageRuneReadyAt;
+function launchFlight(from,vx,vy,kind='throw',targetId=null){if(!from||state!=='playing'||ball.mode!=='held')return;if(kind==='throw')clearAttackClock();const advLaunch=advHandleBallLaunch(from,kind);shotId++;if(kind==='throw'){gameStats.shots[from.team]++;if(from.zone==='outer')gameStats.outerShots[from.team]++;}else gameStats.passes[from.team]++;missionOnLaunch(from,kind);shotDefenseMap.clear();pending=[];if(kind==='throw')triggerAttackFx(from);const signature=activeBossSignature(from,kind);const bossWindShot=kind==='throw'&&modeStage?.windBoss&&from.team==='orange'&&from.num===modeStage.windNum&&windAttackReady();const eliteShot=eliteShotReady(from,kind);const giantCounter=kind==='throw'&&modeStage?.bossKind==='giant'&&from.team==='orange'&&from.zone==='inner'&&bossHealth.hp>0&&from.num===modeStage.bossNum&&now<fortressCounterUntil;const comboStrike=kind==='throw'&&modeStage?.phantomCombo&&from.team==='orange'&&from.zone==='inner'&&now<(from.phantomComboUntil||0)&&players.some(q=>q.team==='orange'&&q.zone==='inner'&&q.num===modeStage.comboFrom);const fieldCombo=comboStrike&&now<(from.phantomFieldBoostUntil||0);const mageRune=kind==='throw'&&modeStage?.bossKind==='mage'&&from.team==='orange'&&from.zone==='inner'&&bossHealth.hp>0&&from.num===modeStage.bossNum&&now>=mageRuneReadyAt;
  if(kind==='throw'){
-  const strength=roleStats[from.role]?.a??3;const boost=1+(strength-3)*.030;
+  const strength=roleStatsFor(from).a;const boost=1+(strength-3)*.045;
   const base=Math.hypot(vx,vy);
   // 旋風強襲：速度較高、視覺獨特；不會改變數學分數或穿透球員，也可被接球。
-  const a=eliteShot?eliteAbility(from):null;const namedAttack=a?NAMED_SKILL_SHOTS[a.name]:null;const eliteMultiplier=namedAttack?.speed??(a?.style==='arcane'?1.07:a?.style==='seal'?1.06:a?.style==='fire'?1.07:a?.style==='shadow'?1.08:a?.style==='steel'?1.10:a?.style==='phantom'?1.14:1.12);const actual=clamp(base*boost*(bossWindShot?1.20:giantCounter?1.13:mageRune?1.10:comboStrike?(fieldCombo?1.18:1.14):eliteShot?eliteMultiplier:1),settings.throwMin,bossWindShot?760:settings.throwMax);
+  const a=eliteShot?eliteAbility(from):null;const namedAttack=a?NAMED_SKILL_SHOTS[a.name]:null;const eliteMultiplier=namedAttack?.speed??(a?.style==='arcane'?1.07:a?.style==='seal'?1.06:a?.style==='fire'?1.07:a?.style==='shadow'?1.08:a?.style==='steel'?1.10:a?.style==='phantom'?1.14:1.12);const charged=from.team==='blue'&&advPower.owner===from.id&&advPower.until>now;const playerShotKey=kind==='throw'?from.advShotKey:null;const powerFactor=charged?1.12:1;const actual=clamp(base*boost*powerFactor*(bossWindShot?1.20:giantCounter?1.13:mageRune?1.10:comboStrike?(fieldCombo?1.18:1.14):eliteShot?eliteMultiplier:1),settings.throwMin,bossWindShot?760:settings.throwMax);if(charged){advPower={owner:null,until:0};from.skillVisualName='疾風強投';from.skillVisualUntil=now+.8;burst(from.x,from.y,'#ffc66a',5);updateAdvSkill();}
   vx=vx/(base||1)*actual;vy=vy/(base||1)*actual;
  }
  if(signature){bossSignatureReadyAt=now+signature.cooldown;from.bossFloatText=signature.name+'！';from.bossFloatStart=now;burst(from.x,from.y,'#f3b7ff',10);}
@@ -4684,8 +5387,10 @@ function launchFlight(from,vx,vy,kind='throw',targetId=null){if(!from||state!=='
  if(comboStrike){from.phantomComboUntil=0;from.phantomFieldBoostUntil=0;eliteShow(from,fieldCombo?'幻影共鳴強投！':'雙人連攜！','#d6b7ff');burst(from.x,from.y,'#a48cff',fieldCombo?19:13);}
  if(eliteShot){const ability=eliteAbility(from);from.eliteReadyAt=now+(modeStage.extreme?11:14);eliteShow(from,ability.name,'#fff0a1');}
  if(bossWindShot){windAttackState.readyAt=now+windAttackCooldown();windAttackState.used++;windFloat(from,'旋風強襲！');burst(from.x,from.y,'#54ffe0',12);displayNotice('疾風獵手：旋風強襲！',1.25);}
+ if(kind==='pass'&&advLaunch.fastPass){vx*=1.2;vy*=1.2;}
+ if(kind==='throw'&&advBuffs.counter?.owner===from.id&&advBuffs.counter.chargedUntil>now){vx*=1.12;vy*=1.12;advBuffs.counter.chargedUntil=0;}
  if(kind==='throw'&&from.relayNextSpeedBoost){const bonus=Math.min(.09,Math.max(0,from.relayNextSpeedBoost));vx*=1+bonus;vy*=1+bonus;from.relayNextSpeedBoost=0;}
- let speed=Math.hypot(vx,vy);ball={mode:'air',owner:null,team:from.team,origin:from.id,x:from.x+Math.cos(Math.atan2(vy,vx))*21,y:from.y+Math.sin(Math.atan2(vy,vx))*21,z:16,vx,vy,t:0,flight:kind==='pass'?Math.max(.15,Math.min(2.15,Math.hypot(players.find(p=>p.id===targetId)?.x-from.x||250,players.find(p=>p.id===targetId)?.y-from.y||0)/440+.07)):(.62+speed/900),kind,targetId,power:speed,bossSignature:signature?modeStage.bossKind:null,bossSigPhase:0,skillKey:signature?signature.name:bossWindShot?'旋風強襲':giantCounter?'重盾反擊':mageRune?'符文折射':comboStrike?(fieldCombo?'幻影共鳴':'雙人連攜'):eliteShot?eliteAbility(from)?.name:null,skillVariant:bossWindShot?NAMED_SKILL_SHOTS['旋風強襲']:giantCounter?NAMED_SKILL_SHOTS['重盾反擊']:mageRune?NAMED_SKILL_SHOTS['符文折射']:comboStrike?NAMED_SKILL_SHOTS[fieldCombo?'幻影共鳴':'雙人連攜']:eliteShot?NAMED_SKILL_SHOTS[eliteAbility(from)?.name]:null,relayRune:kind==='throw'?(from.relayRuneCharge||null):null,skillPhase:0,windSpecial:bossWindShot||eliteShot||giantCounter||mageRune||comboStrike,specialStyle:eliteShot?eliteAbility(from)?.style:(mageRune?'arcane':giantCounter?'steel':comboStrike?'shadow':null),arcaneSpecial:mageRune||(eliteShot&&eliteAbility(from)?.style==='arcane'),arcaneBendStep:0,arcaneTurnSign:from.y<350?1:-1,steelSpecial:giantCounter,shadowBent:false,phantomSurged:false,sealPower:eliteShot&&eliteAbility(from)?.style==='seal',attackSkill:roleStats[from.role]?.a??3,groundTime:0,impacts:0,history:[]};if(kind==='throw')from.relayRuneCharge=null;sync();}
+ const advRelayPass=kind==='pass'&&from.team==='blue'&&advRelay.owner===from.id&&advRelay.until>now;if(advRelayPass){advRelay={owner:null,until:0};burst(from.x,from.y,'#8fdfff',4);updateAdvSkill();}let speed=Math.hypot(vx,vy);ball={mode:'air',playerShotSkill:kind==='throw'?from.advShotKey||null:null,advFastPass:advLaunch.fastPass,advRelayPass,owner:null,team:from.team,origin:from.id,x:from.x+Math.cos(Math.atan2(vy,vx))*21,y:from.y+Math.sin(Math.atan2(vy,vx))*21,z:16,vx,vy,t:0,flight:kind==='pass'?Math.max(.15,Math.min(2.15,Math.hypot(players.find(p=>p.id===targetId)?.x-from.x||250,players.find(p=>p.id===targetId)?.y-from.y||0)/440+.07)):(.62+speed/900),kind,targetId,power:speed,bossSignature:signature?modeStage.bossKind:null,bossSigPhase:0,skillKey:signature?signature.name:bossWindShot?'旋風強襲':giantCounter?'重盾反擊':mageRune?'符文折射':comboStrike?(fieldCombo?'幻影共鳴':'雙人連攜'):eliteShot?eliteAbility(from)?.name:null,skillVariant:bossWindShot?NAMED_SKILL_SHOTS['旋風強襲']:giantCounter?NAMED_SKILL_SHOTS['重盾反擊']:mageRune?NAMED_SKILL_SHOTS['符文折射']:comboStrike?NAMED_SKILL_SHOTS[fieldCombo?'幻影共鳴':'雙人連攜']:eliteShot?NAMED_SKILL_SHOTS[eliteAbility(from)?.name]:null,relayRune:kind==='throw'?(from.relayRuneCharge||null):null,skillPhase:0,windSpecial:bossWindShot||eliteShot||giantCounter||mageRune||comboStrike,specialStyle:eliteShot?eliteAbility(from)?.style:(mageRune?'arcane':giantCounter?'steel':comboStrike?'shadow':null),arcaneSpecial:mageRune||(eliteShot&&eliteAbility(from)?.style==='arcane'),arcaneBendStep:0,arcaneTurnSign:from.y<350?1:-1,steelSpecial:giantCounter,shadowBent:false,phantomSurged:false,sealPower:eliteShot&&eliteAbility(from)?.style==='seal',attackSkill:roleStatsFor(from).a,groundTime:0,impacts:0,history:[]};if(kind==='throw'){from.relayRuneCharge=null;from.advShotKey=null;}sync();}
 // V4.56: an inner-court pass uses a dedicated flight path; it must grant the
 // same legitimate combo as an ordinary caught pass. Only matching sender and
 // recipient numbers can charge the skill, and it still requires a real catch.
@@ -4710,6 +5415,7 @@ function collidePhantomDecoy(){
   if(distance>23)continue;
   // Do not allow an afterimage to override a hit already registered earlier.
   ghost.active=false;
+  if(modeStage?.adventure&&p.num==='8')missionStats.decoyHits8++;
   p.phantomGhost=null;
   p.eliteFlashUntil=now+.85;
   burst(ghost.x,ghost.y,'#d8c3ff',13);
@@ -4738,9 +5444,9 @@ function collidePlayer(p,dt){if(ball.mode!=='air'||p.id===ball.origin&&ball.t<.1
  if(ball.kind==='pass'){
   // Passing is a separate possession exchange: never award an elimination or
   // maths points for a pass, even if the enemy touches it.
-  const chance=passCatchChance(p,speed);
+  const chance=Math.min(.97,passCatchChance(p,speed)+(ball.advRelayPass&&p.team===ball.team?.17:0));
   if(Math.random()<chance){
-   if(p.team===ball.team){gameStats.passCaught[ball.team]++;if(eliteAbility(p)?.kind==='relay'&&eliteReady(p)){relaySupportOnCatch(p);p.eliteReadyAt=now+(modeStage.extreme?8:10);eliteShow(p,eliteAbility(p).name,'#81e8ff');}}
+   if(p.team===ball.team){if(ball.team==='blue'&&advBuffs.combo?.pending&&advBuffs.combo.until>now&&ball.origin===advBuffs.combo.origin){p.relayNextSpeedBoost=Math.max(p.relayNextSpeedBoost||0,.10);const sender=players.find(q=>q.id===ball.origin);if(sender)sender.relayNextSpeedBoost=Math.max(sender.relayNextSpeedBoost||0,.10);advBuffs.combo.until=0;}if(ball.advRelayPass){p.relayNextSpeedBoost=Math.max(p.relayNextSpeedBoost||0,.075);p.relayCatchBonus=Math.max(p.relayCatchBonus||0,.06);p.relayCatchBonusUntil=now+2.2;p.skillVisualName='鋼鐵傳令';p.skillVisualUntil=now+.8;}gameStats.passCaught[ball.team]++;if(modeActive&&modeStage?.adventure&&p.team==='blue')missionStats.lastBluePassAt=now;if(eliteAbility(p)?.kind==='relay'&&eliteReady(p)){relaySupportOnCatch(p);p.eliteReadyAt=now+(modeStage.extreme?8:10);eliteShow(p,eliteAbility(p).name,'#81e8ff');}}
    else {gameStats.passIntercepted[ball.team]++;gameStats.turnovers++;if(modeActive&&ball.team==='blue')missionStats.blueTurnovers++;}
    triggerShieldFx(p);burst(p.x,p.y,'#8dd3ff',9);
    if(p.team===ball.team)grantPhantomPassCombo(p,ball.origin);
@@ -4751,14 +5457,20 @@ function collidePlayer(p,dt){if(ball.mode!=='air'||p.id===ball.origin&&ball.t<.1
   ball.passTouched.add(p.id);
   return false;
  }
- if(!friendly&&p.team==='blue'&&skillShield.until>now&&!skillShield.used&&p.id===selected&&ball.kind==='throw'){const angle=Math.abs(angleDelta(p.angle,Math.atan2(ball.y-p.y,ball.x-p.x)));if(angle<Math.PI*45/180){skillShield.used=true;skillShield.until=0;triggerShieldFx(p);burst(p.x,p.y,'#83e4fd',13);setHeld(p,'🛡 守護屏障擋下了一球！');updateAdvSkill();return true;}}
+ if(!friendly&&p.team==='blue'&&ball.kind==='throw'&&advBuffs.guardtransfer?.owner===p.id&&advBuffs.guardtransfer.until>now&&!advBuffs.guardtransfer.used){advBuffs.guardtransfer.used=true;triggerShieldFx(p);burst(p.x,p.y,'#88f6df',8);setHeld(p,'護衛轉移擋下來球！');return true;}
+ if(!friendly&&p.team==='blue'&&ball.kind==='throw'&&advBuffs.decoy?.owner===p.id&&advBuffs.decoy.until>now&&Math.random()<.75){advBuffs.decoy.until=0;triggerShieldFx(p);burst(p.x,p.y,'#cbb1ff',7);setHeld(p,'殘影替身！');return true;}
+ if(!friendly&&p.team==='blue'&&skillShield.until>now&&!skillShield.used&&p.id===selected&&ball.kind==='throw'){const angle=Math.abs(angleDelta(p.angle,Math.atan2(ball.y-p.y,ball.x-p.x)));if(angle<Math.PI*45/180){skillShield.used=true;skillShield.until=0;if(advBuffs.counter?.owner===p.id&&advBuffs.counter.until>now)advBuffs.counter.chargedUntil=now+4;triggerShieldFx(p);burst(p.x,p.y,'#83e4fd',13);setHeld(p,'🛡 守護屏障擋下了一球！');updateAdvSkill();return true;}}
  if(!friendly&&ball.kind==='throw'&&modeStage?.bossKind==='twin'&&p.team==='orange'&&p.num===modeStage.bossNum&&bossHealth.hp>0&&players.some(q=>q.team==='orange'&&q.zone==='inner'&&q.num===modeStage.phantomPartner)){triggerShieldFx(p);burst(p.x,p.y,'#bc9eff',10);const partner=players.find(q=>q.team==='orange'&&q.num===modeStage.phantomPartner);if(partner)eliteShow(partner,'雙生護影！','#c7a0ff');setHeld(p,'雙生護影擋下一球！');return true;}
  if(!friendly&&ball.kind==='throw'&&mathProtected(p)){triggerShieldFx(p);burst(p.x,p.y,'#d79cff',15);displayNotice('運算封印！'+p.num+'號暫時受到保護',1.1);setHeld(p,'運算結界擋下了攻擊！');return true;}
- if(!friendly&&ball.kind==='throw'&&fortressProtected(p)){fortressShieldExhaust(p);if(modeStage?.bossKind==='giant'&&bossHealth.hp>0&&now>=fortressCounterReadyAt){fortressCounterUntil=now+9;fortressCounterReadyAt=now+(modeStage.extreme?16:19);const chief=players.find(q=>q.team==='orange'&&q.num===modeStage.bossNum);if(chief){chief.bossFloatText='重盾反擊蓄能！';chief.bossFloatStart=now;}}triggerShieldFx(p);burst(p.x,p.y,'#ffe079',14);const coreLock=modeStage?.goal==='orderedTargets'&&modeStage?.fortressCoreNum&&p.num===modeStage.targets?.[1]&&missionStats.orderedIndex===0;displayNotice(coreLock?'供能尚在，先擊中'+modeStage.fortressCoreNum+'號！':'鋼鐵援護耗盡！'+p.num+'號本輪可再攻擊',1.4);setHeld(p,coreLock?'金色防護仍由供能者維持':'金色援護擋下一球，已耗盡！');return true;}
+ if(!friendly&&ball.kind==='throw'&&fortressProtected(p)){fortressShieldExhaust(p);if(ball.playerShotSkill==='break'){fortressShieldExhaust(p);displayNotice('破盾投球：追加削弱防護',.9);}if(modeStage?.bossKind==='giant'&&bossHealth.hp>0&&now>=fortressCounterReadyAt){fortressCounterUntil=now+9;fortressCounterReadyAt=now+(modeStage.extreme?16:19);const chief=players.find(q=>q.team==='orange'&&q.num===modeStage.bossNum);if(chief){chief.bossFloatText='重盾反擊蓄能！';chief.bossFloatStart=now;}}triggerShieldFx(p);burst(p.x,p.y,'#ffe079',14);const coreLock=modeStage?.goal==='orderedTargets'&&modeStage?.fortressCoreNum&&p.num===modeStage.targets?.[1]&&missionStats.orderedIndex===0;displayNotice(coreLock?'供能尚在，先擊中'+modeStage.fortressCoreNum+'號！':'鋼鐵援護耗盡！'+p.num+'號本輪可再攻擊',1.4);setHeld(p,coreLock?'金色防護仍由供能者維持':'金色援護擋下一球，已耗盡！');return true;}
  if(!friendly)gameStats.catchAttempts[p.team]++;
  let chance=isBlocker(p)&&ball.kind==='throw'&&ball.team!==p.team?0:catchChance(p,speed);if(!friendly&&modeActive&&modeStage?.adventure&&p.team==='orange'&&p.zone==='inner'&&bossHealth.hp>0){const chief=players.find(q=>q.team==='orange'&&q.num===modeStage.bossNum&&q.zone==='inner');if(chief&&chief.id!==p.id&&Math.hypot(chief.x-p.x,chief.y-p.y)<145){if(modeStage.bossKind==='commander')chance=Math.min(.90,chance+.16);else if(modeStage.bossKind==='iron')chance=Math.min(.86,chance+.08);}}if(!friendly&&ball.sealPower)chance*=ball.skillVariant?.catch??.75;if(friendly){chance=clamp(chance+(p.zone==='outer'?.50:.27),0,p.zone==='outer'?.93:.90);if(ball.kind==='pass'&&p.id===ball.targetId)chance=Math.min(.96,chance+.34);}
  const bossProtected=!!(!friendly&&modeActive&&modeStage?.boss&&p.team==='orange'&&p.num===modeStage.bossNum&&bossUsesShield()&&bossPhase()==='guard');
- if(Math.random()<chance||bossProtected){if(!friendly)gameStats.catch[p.team]++;else gameStats.recoveries[p.team]++;if(!friendly&&eliteAbility(p)?.kind==='guardcatch')applyNamedGuardCatch(p);if(modeActive&&modeStage?.goal==='windDefense'&&p.team==='blue'&&ball.team==='orange'&&ball.kind==='throw')missionStats.enemyShotCaught=1;triggerShieldFx(p);burst(p.x,p.y,bossProtected?'#78d2ff':'#8dd3ff',bossProtected?15:11);if(bossProtected){setHeld(p,(modeStage?.name||'Boss')+'擋下了攻擊');}else{eventFlash(friendly?'接應成功！':'接住了！','goal',.9);setHeld(p,(friendly?'傳球成功':'成功接球！球權轉換'));}return true;}
+ if(Math.random()<chance||bossProtected){if(!friendly)gameStats.catch[p.team]++;else gameStats.recoveries[p.team]++;if(!friendly&&modeActive&&modeStage?.adventure&&p.team==='blue'&&ball.team==='orange'&&ball.kind==='throw'){
+    missionStats.lastBlueCatchAt=now;
+    if((modeStage.id==='2-3')&&['6','9'].includes(players.find(q=>q.id===ball.origin)?.num))missionStats.windStrikerCatches++;
+   }
+   if(!friendly&&eliteAbility(p)?.kind==='guardcatch')applyNamedGuardCatch(p);if(modeActive&&modeStage?.adventure&&p.team==='blue'&&ball.team==='orange'&&ball.kind==='throw')missionStats.enemyShotCaught=1;else if(modeActive&&modeStage?.goal==='windDefense'&&p.team==='blue'&&ball.team==='orange'&&ball.kind==='throw')missionStats.enemyShotCaught=1;triggerShieldFx(p);burst(p.x,p.y,bossProtected?'#78d2ff':'#8dd3ff',bossProtected?15:11);if(bossProtected){setHeld(p,(modeStage?.name||'Boss')+'擋下了攻擊');}else{eventFlash(friendly?'接應成功！':'接住了！','goal',.9);setHeld(p,(friendly?'傳球成功':'成功接球！球權轉換'));}return true;}
  if(!friendly)gameStats.catchFailed[p.team]++;if(!friendly&&p.zone==='inner'){gameStats.shotImpacts[ball.team]++;gameStats.hits[ball.team]++;if(modeStage?.wind&&p.team==='orange'&&p.num===modeStage.windNum){windState.impactWasCooling=windState.status==='cooldown';windState.status='struck';}if(ball.sealPower)p.sealedSlowUntil=now+1.8;pending.push({id:p.id,team:p.team,num:p.num});triggerHitFx(p);burst(p.x,p.y,'#ffb470',9);eventFlash(p.num+' 號被擊中！','warning',.85);displayNotice(p.num+' 號被擊中！等待球落地',.9)}
  // 接球失敗，球向外反彈且速度損耗；避免重疊下一幀重複碰撞
  const dist=Math.hypot(dx,dy);let n=dist>0?{x:dx/dist,y:dy/dist}:{x:random(-1,1),y:random(-1,1)};let dot=ball.vx*n.x+ball.vy*n.y;ball.vx=(ball.vx-1.55*Math.min(dot,0)*n.x)*.67;ball.vy=(ball.vy-1.55*Math.min(dot,0)*n.y)*.67;ball.x=p.x+n.x*23;ball.y=p.y+n.y*23;ball.flight=Math.max(ball.flight,ball.t+.17);ball.impacts++;return true;}
@@ -4768,6 +5480,8 @@ function resolveHits(){if(!pending.length)return false;
  let victimTeam=valid[0].team,attack=other(victimTeam),list=valid.filter(h=>h.team===victimTeam);
  // A single throw cannot score against both teams. Discard unrelated stale impacts.
 for(const h of list){let p=players.find(p=>p.id===h.id);if(p&&p.zone==='inner'){const attacker=players.find(q=>q.id===ball.origin);const hitDirection=attacker?Math.atan2(attacker.y-p.y,attacker.x-p.x):p.angle;const impactSide=Math.abs(angleDelta(p.angle,hitDirection))>Math.PI*.31;
+ if(ball.team==='blue'&&ball.playerShotSkill==='mark'){advBuffs.markTarget={num:p.num,until:now+3};}
+ if(ball.team==='blue'&&advBuffs.markTarget?.num===p.num&&advBuffs.markTarget.until>now&&ball.playerShotSkill!=='mark'){advSkillCooldowns.mark=Math.max(now,(advSkillCooldowns.mark||now)-5);advBuffs.markTarget.until=0;}
  const damagedBoss=bossHealthTarget(p);
  if(damagedBoss){bossHealth.hp=Math.max(0,bossHealth.hp-1);bossHealth.hitInvulnUntil=now+1.35;
   if(bossHealth.hp>0&&(modeStage?.bossKind==='giant'||modeStage?.bossKind==='mage')){
@@ -4782,13 +5496,14 @@ for(const h of list){let p=players.find(p=>p.id===h.id);if(p&&p.zone==='inner'){
  if(!damagedBoss||bossHealth.hp===0){p.zone='outer';let xy=chooseOuterSpot(p);p.x=p.anchorX=xy.x;p.y=p.anchorY=xy.y;if(p.team==='orange')cpuBaseSlots.set(p.id,{x:p.x,y:p.y,zone:p.zone,index:nums.indexOf(p.num)});}
  let before=scores[attack],bossStillStanding=damagedBoss&&bossHealth.hp>0;
  if(bossStillStanding){missionOnHit(attack,p,attacker,impactSide);recordMatchHit(attack,p,before,before);displayNotice('Boss 剩餘 '+bossHealth.hp+' 格血量，本次不計分',1.25);continue;}
- let result=((damagedBoss||modeStage?.mathWindRematch)&&attack==='blue'&&before===30)?{score:30,win:true}:calc(scores[attack],p.num);scores[attack]=result.score;recordMatchHit(attack,p,before,result.score);missionOnHit(attack,p,attacker,impactSide);gameStats.scores[attack]++;pulseScore(attack);
+ let result=((damagedBoss||modeStage?.mathWindRematch)&&attack==='blue'&&before===30)?{score:30,win:true}:calc(scores[attack],p.num);scores[attack]=result.score;recordMatchHit(attack,p,before,result.score);missionOnHit(attack,p,attacker,impactSide);if(modeActive&&modeStage?.adventure&&attack==='blue'&&scores.blue>scores.orange)missionStats.reversed=true;gameStats.scores[attack]++;pulseScore(attack);
  const num=p.num;let op=num==='×2'?'× 2':num==='÷2'?'÷ 2':num.startsWith('−')?'− '+num.slice(1):'+ '+num;
  scoreReason=`${before} ${op} → ${result.score}`;
  burst(p.x,p.y,'#f8d16c',14);
  triggerScoreFx(p.x,p.y,before,result.score,list.length);
- eventFlash(result.win&&modeActive&&modeStage?.adventure&&!missionCompleted()&&attack==='blue'?`30 分達成・繼續擊敗 Boss！`:result.win?`剛好 30 分！  ${scoreReason}`:`${scoreReason}`,'goal',result.win?2.1:1.25);
- if(result.win){scoreReason=`剛好 30 分｜${scoreReason}`;if(!modeActive||!modeStage?.adventure||attack!=='blue'||missionCompleted()){finishGame(attack+'win','exact30');break;}else{displayNotice(modeStage?.mathWindRematch?'30 分達成！還需有效命中殘影精英':'30 分達成！仍須完成本關特殊目標',2);}}}}
+ eventFlash(result.win?`剛好 30 分！  ${scoreReason}`:`${scoreReason}`,'goal',result.win?2.1:1.25);
+ if(result.win){scoreReason=`剛好 30 分｜${scoreReason}`;finishGame(attack+'win','exact30');break;}}}
+
  if(state!=='ended'&&players.filter(p=>p.team===victimTeam&&p.zone==='inner').length===0)finishGame(attack+'win','clear');
  // 外場射手得分後，如果外場仍保留至少 3 人，可回內場
  const shooter=players.find(p=>p.id===ball.origin);if(shooter&&shooter.team===attack&&shooter.zone==='outer'&&players.filter(p=>p.team===attack&&p.zone==='outer').length>3){shooter.zone='inner';const spot=allowed(shooter,attack==='blue'?420:680,350);shooter.x=shooter.anchorX=spot.x;shooter.y=shooter.anchorY=spot.y;if(shooter.team==='orange')cpuBaseSlots.set(shooter.id,{x:shooter.x,y:shooter.y,zone:shooter.zone,index:nums.indexOf(shooter.num)});}
@@ -4812,6 +5527,7 @@ function updateBall(dt){
    if(ball.history.length>9)ball.history.length=9;
    if(progress>=1){
     gameStats.passCaught[ball.team]++;
+    if(modeActive&&modeStage?.adventure&&ball.team==='blue')missionStats.lastBluePassAt=now;
     grantPhantomPassCombo(target,ball.origin);
     triggerShieldFx(target);burst(target.x,target.y,'#8dd3ff',7);
     setHeld(target,'內場傳球成功');
@@ -4861,7 +5577,7 @@ function updateBall(dt){
       const speedSquared=ball.vx*ball.vx+ball.vy*ball.vy;
       if(speedSquared>speedCap*speedCap){const ratio=speedCap/Math.sqrt(speedSquared);ball.vx*=ratio;ball.vy*=ratio;}
     }
-    ball.t+=step;applyBossSignatureMotion(ball);runNamedShotMotion(ball);ball.x+=ball.vx*step;ball.y+=ball.vy*step;
+    ball.t+=step;applyBossSignatureMotion(ball);runNamedShotMotion(ball);advShotMotion(ball);ball.x+=ball.vx*step;ball.y+=ball.vy*step;
     // 魔導士的符文折射：飛行途中兩次小角度偏折，形成真正的曲線球路。
     // 使用正常碰撞檢測；不追蹤玩家位置、沒有必中或額外得分。
     if(ball.arcaneSpecial&&!ball.skillVariant&&ball.kind==='throw'){
@@ -4879,7 +5595,7 @@ function updateBall(dt){
     if(ball.traceT>=.024){ball.history.unshift({x:ball.x,y:ball.y,z:ball.z||0});ball.history.length=Math.min(9,ball.history.length);ball.traceT=0;}
     // Steel counter shots keep momentum; fire shots accelerate early;
     // shadow turns once and arcane twice. All use normal collision and scoring.
-    if(ball.kind==='throw'){let strength=clamp((ball.power-490)/240,0,1);const atk=ball.attackSkill??3;const steelDrag=ball.skillVariant?.drag??(ball.specialStyle==='steel'?.60:1);let factor=Math.exp(-settings.flyResistance*(1+strength*.58)*(1-(atk-3)*.045)*steelDrag*step);ball.vx*=factor;ball.vy*=factor;}
+    if(ball.kind==='throw'){let strength=clamp((ball.power-490)/240,0,1);const atk=ball.attackSkill??3;const steelDrag=ball.skillVariant?.drag??(ball.specialStyle==='steel'?.60:1);let factor=Math.exp(-settings.flyResistance*(1+strength*.58)*(1-(atk-3)*.060)*steelDrag*step);ball.vx*=factor;ball.vy*=factor;}
     let progress=clamp(ball.t/ball.flight,0,1);ball.z=12+22*Math.sin(Math.PI*progress);if(ball.t>=ball.flight){
       // Landing on yellow is an out; a ball that crossed yellow in flight is not.
       // Out-of-bounds statistics are handled by ballOutOfBounds (avoid double counting).
@@ -4933,7 +5649,7 @@ function cpuShotLine(p,q,flight){
   if(distance>35)continue;
   const facing=Math.abs(angleDelta(d.angle,Math.atan2(p.y-d.y,p.x-d.x)));
   const catchReadiness=facing<1.1?.55:0;
-  const risk=clamp((35-distance)/35,0,1)*(.30+roleStats[d.role].c*.115+catchReadiness)*(isBlocker(d)?.28:1);
+  const risk=clamp((35-distance)/35,0,1)*(.30+roleStatsFor(d).c*.115+catchReadiness)*(isBlocker(d)?.28:1);
   if(risk>interception){interception=risk;blocker=d;}
  }
  return {x:aimX,y:aimY,interception,blocker:blocker?.num||null};
@@ -4945,7 +5661,7 @@ function cpuShootQuality(p,q,diff){
  const line=cpuShotLine(p,q,travel);
  const motion=Math.hypot(q.visualVx||0,q.visualVy||0);
  const face=Math.abs(angleDelta(q.angle,Math.atan2(p.y-q.y,p.x-q.x)));
- const catchReadiness=clamp(roleStats[q.role].c/5*(face<.95?.83:.37),0,1);
+ const catchReadiness=clamp(roleStatsFor(q).c/5*(face<.95?.83:.37),0,1);
  const op=calc(scores.orange,q.num),gain=op.score-scores.orange;
  const win=op.win;
  const window=clamp(1-dist/880,.13,1),difficulty=diff==='hard'?1.06:diff==='easy'?.83:1;
@@ -5041,7 +5757,7 @@ function cpuPassDecision(holder,best,diff){
 }
 function passCatchChanceEstimate(rec,holder,dist){
  const facing=Math.abs(angleDelta(rec.angle,Math.atan2(holder.y-rec.y,holder.x-rec.x)));
- const face=clamp(1-facing/Math.PI,0,1),skill=roleStats[rec.role].c;
+ const face=clamp(1-facing/Math.PI,0,1),skill=roleStatsFor(rec).c;
  const readiness=clamp(dist/440/.35,.25,1);
  const movement=Math.hypot(rec.moveVx||0,rec.moveVy||0);
  const probability=.49+skill*.073+(face-.5)*.16+(readiness-.5)*.09;
@@ -5148,7 +5864,7 @@ function autoAttack(dt){
  // Only predict from observed displacement; AI never knows the player's next input.
  const vx=clamp(q.visualVx||0,-130,130),vy=clamp(q.visualVy||0,-130,130);
  const ax=q.x+vx*best.travel*lead,ay=q.y+vy*best.travel*lead;
- const skill=roleStats[p.role].a,baseError=(diff==='easy'?.32:diff==='hard'?.026:.135)*(1-stageCpuFactor()*.16);
+ const skill=roleStatsFor(p).a,baseError=(diff==='easy'?.32:diff==='hard'?.026:.135)*(1-stageCpuFactor()*.16);
  const err=random(-baseError,baseError)*(1.32-.11*skill);
  const angle=Math.atan2(ay-p.y,ax-p.x)+err;
  const spread=diff==='easy'?77:diff==='hard'?14:42;
@@ -5187,7 +5903,7 @@ function moveJoystickPlayer(p,dt,direction=null,multiplier=1){
  if((!joystick.active&&!direction)||p.team!=='blue'||p.id!==selected)return;
  let dx=direction?.x??joystick.x,dy=direction?.y??joystick.y;
  if(Math.hypot(dx,dy)<.12)return;
- const speed=settings.playerSpeed*multiplier*(playerAimingSlow(p)?.55:1)*Math.min(1,Math.hypot(dx,dy));
+ const speed=settings.playerSpeed*multiplier*(advBuffs.haste?.owner===p.id&&advBuffs.haste.until>now?1.2:1)*(playerAimingSlow(p)?.55:1)*Math.min(1,Math.hypot(dx,dy));
  const target={x:p.x+dx*speed*.12,y:p.y+dy*speed*.12};
  if(p.zone==='outer'){
   // Connected U-shaped movement lanes, including the two corners. Never jump
@@ -5364,6 +6080,7 @@ $('modeRandom').onclick=()=>{
 };
 document.querySelectorAll('#modeDifficultyOptions button').forEach(b=>b.onclick=()=>setModeDifficulty(b.dataset.diff));
 $('briefBack').onclick=cancelMissionBrief;$('briefConfirm').onclick=confirmMissionBrief;
+$('briefOpenSkills').onclick=openAdventureSkills;$('advSkillsDone').onclick=closeAdventureSkills;$('advSkillsCloseTop').onclick=closeAdventureSkills;
 $('victoryModes').onclick=()=>{reset();modeOpen()};
 $('victoryNext').onclick=()=>{if($('victoryNext').dataset.next)showMissionBrief($('victoryNext').dataset.next,'victory')};
 // Open directly in Classic pre-match setup; mode selection remains available on demand.
@@ -5391,7 +6108,10 @@ const rightButtonRow=document.createElement('div');
 rightButtonRow.className='right-button-row';
 rightButtonRow.append($('jumpHolder'),$('quickPass'));
 rightActionsDock.append(rightButtonRow);
-$('quickActionRow').after($('advSkill'));
+const advSkillWrap=document.createElement('div');advSkillWrap.id='advSkillWrap';advSkillWrap.setAttribute('aria-label','冒險技能快捷列');
+for(let i=0;i<4;i++){const b=document.createElement('button');b.type='button';b.className='adv-hotkey';b.dataset.advHotkey=String(i);b.onclick=()=>{const k=advLoadout[i];if(k){advLastUiAt=-999;activateAdvSkill(k);}};advSkillWrap.append(b);}
+$('quickActionRow').after(advSkillWrap);
+$('advSkill').hidden=true;$('advSkill').disabled=true;updateAdvSkill();
 dashDock.append($('dashButton').closest('.dashbar'));
 $('showSquad').textContent='選擇球員';
 $('showSquad').title='下方的號碼直接選擇操控球員，不會自動傳球';
