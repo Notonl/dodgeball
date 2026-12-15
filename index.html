@@ -1582,7 +1582,7 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
 (()=>{'use strict';
 const svg=document.querySelector('#court'),NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id), clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), hypot=Math.hypot;
 // 單一版本來源；標題、左上角及介紹視窗均由此設定同步。
-const GAME_VERSION='V4.98';
+const GAME_VERSION='V4.99';
 document.title='躲數球'+GAME_VERSION;
 const versionLabel=document.querySelector('.brand-version');if(versionLabel)versionLabel.textContent=GAME_VERSION;
 const introTitle=document.querySelector('#intro h2');if(introTitle)introTitle.textContent='🏐 躲數球 '+GAME_VERSION;
@@ -4435,32 +4435,6 @@ function setCourtTheme(name){courtThemeName=COURT_THEMES[name]?name:'gym';
  updateCourtThemeControl();
  if(players.length&&ball)drawStatic();
 }
-// V4.98: Rasterize immutable court geometry once per stage. The dynamic
-// field, players, ball and skills stay live SVG elements above this image.
-// The original SVG shapes remain as a fallback until the image has loaded;
-// browsers which reject an embedded SVG image keep the full original court.
-function cacheStaticCourtLayer(){
- const nodes=Array.from(svg.childNodes);
- if(nodes.length<2)return;
- try{
-  const doc=document.createElementNS(NS,'svg');
-  doc.setAttribute('xmlns',NS);doc.setAttribute('width','1100');doc.setAttribute('height','690');doc.setAttribute('viewBox','0 0 1100 690');
-  for(const node of nodes)doc.appendChild(node.cloneNode(true));
-  const encoded=encodeURIComponent(new XMLSerializer().serializeToString(doc));
-  const image=document.createElementNS(NS,'image');
-  image.setAttribute('width','1100');image.setAttribute('height','690');
-  image.setAttribute('preserveAspectRatio','none');image.setAttribute('pointer-events','none');
-  image.dataset.staticCourt='pending';
-  image.addEventListener('load',()=>{
-   if(image.parentNode!==svg)return;
-   image.dataset.staticCourt='cached';
-   for(const node of nodes)if(node.parentNode===svg)node.remove();
-  },{once:true});
-  image.addEventListener('error',()=>image.remove(),{once:true});
-  svg.insertBefore(image,nodes[0]);
-  image.setAttribute('href','data:image/svg+xml;charset=utf-8,'+encoded);
- }catch(error){console.warn('[躲數球] 靜態球場快取未啟用',error);}
-}
 function drawStatic(){const th=COURT_THEMES[courtThemeName];svg.replaceChildren();playerNodes.clear();
  el('rect',{x:0,y:0,width:1100,height:690,rx:16,fill:th.background});
  // Theme patterns are intentionally stronger in V4.09 so stage changes are easier to notice.
@@ -4531,7 +4505,6 @@ function drawStatic(){const th=COURT_THEMES[courtThemeName];svg.replaceChildren(
  // Court textures are very subtle so the number tokens remain legible.
  for(let y=285;y<=425;y+=140){el('line',{x1:269,y1:y,x2:547,y2:y,stroke:th.texture,'stroke-width':1.15,opacity:courtThemeName==='steel'?0.10:0.24});el('line',{x1:553,y1:y,x2:831,y2:y,stroke:th.texture,'stroke-width':1.15,opacity:courtThemeName==='steel'?0.10:0.24});}
 
- cacheStaticCourtLayer();
  // Every arena state is shown by floor color, with no central activation text.
  // The center strip glows more strongly but effects are felt across both inner courts.
  terrainVisual=null;
@@ -4619,7 +4592,7 @@ function drawStatic(){const th=COURT_THEMES[courtThemeName];svg.replaceChildren(
    }
   });
  }
- if(modeActive){
+ if(modeStage){
  const tetherGroup=el('g',{'pointer-events':'none'});
  adventureTethers=[0,1,2,3].map(()=>{
   const group=el('g',{opacity:0,'pointer-events':'none'},tetherGroup);
@@ -4632,14 +4605,14 @@ function drawStatic(){const th=COURT_THEMES[courtThemeName];svg.replaceChildren(
  }else adventureTethers=null;
  t(407,216,'藍隊內場',17,th.text);t(691,216,'橘隊內場',17,th.text);t(210,123,'橘隊外場',16,th.outerText);t(890,123,'藍隊外場',16,th.outerText);t(210,591,'外場',15,th.outerText);t(890,591,'外場',15,th.outerText);
  const shadowLayer=el('g',{'pointer-events':'none'});shadowNode=el('ellipse',{cx:600,cy:350,rx:10,ry:5,fill:'#395065',opacity:.3},shadowLayer);
- if(modeActive){
+ if(modeStage){
  const windTrack=el('g',{'pointer-events':'none'});windTrailNodes={glow:el('path',{d:'',fill:'none',stroke:'#40ffdd','stroke-width':17,'stroke-linecap':'round',opacity:0},windTrack),core:el('path',{d:'',fill:'none',stroke:'#dcfff8','stroke-width':5,'stroke-linecap':'round',opacity:0},windTrack),ring:el('circle',{r:19,fill:'none',stroke:'#83fff0','stroke-width':4,opacity:0},windTrack),ghost:el('circle',{r:16,fill:'#2ce8ce',stroke:'#d7fff5','stroke-width':3,opacity:0},windTrack)};
  }else windTrailNodes=null;
  // V4.98: Avoid constructing dozens of permanently hidden adventure-only
  // SVG shapes per classic player. The entire classic renderer uses only these
  // seven visual pieces; the adventure renderer below is unchanged.
  const tokens=el('g',{});for(const p of players){
-  if(!modeActive){
+  if(!modeStage){
    const g=el('g',{'data-p':p.id,style:'cursor:grab'},tokens);
    const sel=el('circle',{r:21,fill:'none',stroke:'#f8c951','stroke-width':4,opacity:0},g);
    el('ellipse',{cx:1,cy:4,rx:17,ry:16,fill:'#1b3b53',opacity:.16},g);
@@ -4667,7 +4640,7 @@ aimNodes={
  power:el('text',{'font-size':13,'font-weight':900,'text-anchor':'middle',fill:'#fff9d6',stroke:'#17324a','stroke-width':3.5,'paint-order':'stroke',opacity:0},aim)
 };
  const bgroup=el('g',{id:'ballgroup',style:'cursor:crosshair'});
- if(!modeActive){
+ if(!modeStage){
   ballNode=el('circle',{r:8,fill:'#fff',stroke:'#2d6a8b','stroke-width':2.5},bgroup);
   el('circle',{r:3,fill:'#e9f0f4','pointer-events':'none'},bgroup);
   ballFxNodes=null;
@@ -4678,7 +4651,7 @@ aimNodes={
  ballFxNodes={ballFlame1,ballFlame2,skillRing,skillRing2,skillCross,skillSig,skillAccent1,skillAccent2,skillSpark1,skillSpark2};
  }
  // Wind indicator: top-centre HUD gutter (court starts at y=85), never over players.
- if(modeActive){
+ if(modeStage){
  const windHud=el('g',{'pointer-events':'none',opacity:0});
  el('rect',{x:445,y:104,width:210,height:43,rx:12,fill:'#0c3b4e','fill-opacity':.76,stroke:'#9ef6e6','stroke-width':1.5},windHud);
  const windArrow=el('g',{},windHud);
@@ -6204,7 +6177,7 @@ function perfRaf(ts){const p=perfProbe;if(!p.recording)return;if(p.lastRaf){cons
 function perfUpdate(logicMs,drawMs){const p=perfProbe;if(!p.recording)return;p.updates++;p.logicTotal+=logicMs;p.drawTotal+=drawMs;p.maxLogic=Math.max(p.maxLogic,logicMs);p.maxDraw=Math.max(p.maxDraw,drawMs);const mode=modeActive?(modeStage?.id||'challenge'):'classic';p.modeCounts[mode]=(p.modeCounts[mode]||0)+1;}
 function perfSummary(){const p=perfProbe,duration=Math.max(.001,((p.stoppedAt||performance.now())-p.startedAt)/1000),sorted=p.intervals.slice().sort((a,b)=>a-b),p95=sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]||0;return {durationSeconds:+duration.toFixed(1),observedRafFps:+(p.rafFrames/duration).toFixed(1),lowestOneSecondFps:Number.isFinite(p.minWindowFps)?+p.minWindowFps.toFixed(1):null,updateCount:p.updates,avgLogicMs:p.updates?+(p.logicTotal/p.updates).toFixed(3):null,avgJsDrawMs:p.updates?+(p.drawTotal/p.updates).toFixed(3):null,maxLogicMs:+p.maxLogic.toFixed(3),maxJsDrawMs:+p.maxDraw.toFixed(3),frameIntervalP95Ms:+p95.toFixed(2),over33msFrames:p.longFrames,modeUpdateCounts:{...p.modeCounts},caughtErrors:p.errors};}
 function perfRefresh(){const p=perfProbe,r=perfSummary();$('perfFps').textContent=p.updates?r.observedRafFps:'—';$('perfMinFps').textContent=r.lowestOneSecondFps??'—';$('perfLogic').textContent=r.avgLogicMs??'—';$('perfRender').textContent=r.avgJsDrawMs??'—';$('perfP95').textContent=p.intervals.length?r.frameIntervalP95Ms:'—';$('perfLong').textContent=r.over33msFrames;$('perfRecordingBadge').textContent=p.recording?'● 錄製中':p.updates?'已停止':'尚未錄製';}
-function perfExport(){const p=perfProbe;if(!p.updates){perfUI.status.textContent='尚無紀錄。請先開始錄製，進入比賽後再匯出。';return;}const payload={game:'躲數球',version:GAME_VERSION,capturedAt:new Date().toISOString(),page:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,orientation:innerWidth>=innerHeight?'landscape':'portrait',userAgent:navigator.userAgent},settings:{targetFps:requestedFps==='30'?30:60},rendering:{svgElements:svg.querySelectorAll('*').length,staticCourtCache:svg.querySelector('image[data-static-court]')?.dataset.staticCourt||'fallback',playerCount:players.length,engine:modeActive?'adventure-svg':'classic-light-svg'},summary:perfSummary(),fpsTimeline:p.windows,frameIntervalsMs:p.intervals,notes:'FPS 為 requestAnimationFrame 回呼頻率；JS 繪圖不包含 GPU / SVG 提交後的渲染時間。'};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='躲數球V4.98_效能報告.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);perfUI.status.textContent='已建立效能報告；如未出現下載，請使用手機的分享／檔案功能檢查。';}
+function perfExport(){const p=perfProbe;if(!p.updates){perfUI.status.textContent='尚無紀錄。請先開始錄製，進入比賽後再匯出。';return;}const payload={game:'躲數球',version:GAME_VERSION,capturedAt:new Date().toISOString(),page:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,orientation:innerWidth>=innerHeight?'landscape':'portrait',userAgent:navigator.userAgent},settings:{targetFps:requestedFps==='30'?30:60},rendering:{svgElements:svg.querySelectorAll('*').length,staticCourtCache:'disabled-for-stability',playerCount:players.length,engine:modeStage?'stage-svg':'classic-light-svg'},summary:perfSummary(),fpsTimeline:p.windows,frameIntervalsMs:p.intervals,notes:'FPS 為 requestAnimationFrame 回呼頻率；JS 繪圖不包含 GPU / SVG 提交後的渲染時間。'};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='躲數球V4.99_效能報告.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);perfUI.status.textContent='已建立效能報告；如未出現下載，請使用手機的分享／檔案功能檢查。';}
 perfUI.toggle.addEventListener('click',()=>{perfProbe.shown=!perfProbe.shown;perfUI.panel.hidden=!perfProbe.shown;perfUI.toggle.classList.toggle('perf-on',perfProbe.shown);perfUI.toggle.setAttribute('aria-expanded',String(perfProbe.shown));if(perfProbe.shown)perfRefresh();});
 perfUI.record.addEventListener('click',()=>perfProbe.recording?perfStop():perfStart());
 $('perfClear').addEventListener('click',()=>{perfProbe.recording=false;perfReset();perfUI.record.textContent='● 開始錄製';perfUI.status.textContent='紀錄已清除。';perfRefresh();});
