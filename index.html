@@ -1436,24 +1436,8 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
  #advSkillOverlay .adv-shop-detail-effect,#advSkillOverlay .adv-shop-detail-use{font-size:14px;line-height:1.35;}
 }
 
-/* V4.97 — on-device performance recorder. Hidden during normal play. */
-#perfToggle{position:fixed;right:8px;top:8px;z-index:78;min-height:34px;padding:6px 11px;border:1px solid #80b9c3;background:#193c51e8;color:#f2fbff;border-radius:9px;font-size:13px;font-weight:800;touch-action:manipulation}
-#perfToggle.perf-on{background:#235e68;border-color:#85d4d5}
-#perfPanel{position:fixed;top:48px;right:8px;z-index:79;box-sizing:border-box;width:min(360px,calc(100vw - 16px));max-height:min(76dvh,540px);overflow:auto;padding:13px;border:1px solid #83c9d2;border-radius:12px;background:#122b3cf4;color:#effaff;box-shadow:0 8px 28px #0009;font:13px/1.5 system-ui,-apple-system,sans-serif}
-#perfPanel[hidden]{display:none!important}
-#perfPanel h3{font-size:17px;margin:0 0 7px;color:#fff}
-#perfPanel .perf-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-#perfPanel .perf-stat{background:#284457;padding:8px;border-radius:8px;min-width:0}
-#perfPanel .perf-stat b{display:block;font-size:21px;font-variant-numeric:tabular-nums;color:#fff}
-#perfPanel .perf-stat span{font-size:12px;color:#cae0eb}
-#perfPanel .perf-note{font-size:12px;line-height:1.5;color:#b7d2df;margin:8px 0}
-#perfPanel .perf-actions{display:flex;flex-wrap:wrap;gap:7px}
-#perfPanel .perf-actions button{flex:1;min-width:90px;padding:8px 7px;background:#315c76;border:1px solid #699bb5;color:#fff;border-radius:8px;font-size:13px;font-weight:700}
-#perfPanel .perf-actions button:disabled{opacity:.45}
-#perfPanel #perfStatus{font-size:12px;margin-top:8px;color:#a5d8e5;min-height:17px}
-@media (max-height:440px){#perfToggle{top:4px;right:5px;padding:5px 8px;min-height:29px;font-size:12px}#perfPanel{top:37px;right:5px;max-height:calc(100dvh - 42px);padding:10px}#perfPanel h3{font-size:15px}#perfPanel .perf-stat{padding:5px}#perfPanel .perf-stat b{font-size:18px}}
 </style></head><body class="is-setup">
-<div class="landscape-warning">請將 iPad 轉成橫向，即可使用雙手操作躲數球。<small>建議使用 Safari 的全螢幕檢視</small></div>
+<div class="landscape-warning">請將裝置轉為橫向</div>
 <div class="quick-tactic-drawer" id="quickTacticDrawer" hidden><div class="tactic-drawer-head"><strong>戰術指定</strong><button id="closeQuickTactics" type="button">✕ 關閉</button></div><div class="quick-tactic-tabs" role="tablist" aria-label="戰術分類"><button type="button" id="tacticTabAttack" data-tactic-tab="atkGroup" class="active" aria-selected="true">🎯 進攻</button><button type="button" id="tacticTabDefense" data-tactic-tab="defGroup" aria-selected="false">🛡 保護</button><button type="button" id="tacticTabBlock" data-tactic-tab="blockGroup" aria-selected="false">🧱 擋球</button></div><div id="quickTacticContent"></div></div>
 <div class="shell"><div class="touch-actions" aria-label="投球與左手操作">
   <div class="touch-header"><button id="openSettings" type="button">☰ 設定</button><button id="swapHands" type="button" title="交換左右手控制">⇄ 左右手</button></div>
@@ -1508,21 +1492,6 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
 <div id="intro" class="hide"><div class="introcard"><h2>🏐 躲數球 V4.88</h2><p>拖曳球員移動，使用瞄準盤投球。<br>可從「模式選擇」切換冒險與其他挑戰。</p><button id="introClose">進入經典模式</button></div></div>
 </div>
 </div><div class="hint"><span id="status">藍：左內右外｜橘：右內左外</span><small id="ballStatus">球權：藍隊</small><div class="chips"><span class="chip" id="countBlue">藍 內11／外3</span><span class="chip" id="countOrange">橘 內11／外3</span></div></div></main><div class="joybar" aria-label="快速選擇球員與虛擬搖桿"><div id="rightSelectDock" class="right-select-dock"></div><div id="rightActionsDock" class="right-actions-dock"></div><button class="joytoggle" id="showSquad" type="button" aria-expanded="true">球員名單 ▴</button><div class="joysquad" id="joySquad" aria-label="快速選擇藍隊球員"></div><div class="joywho" id="joyWho">操控：1 號</div><div id="controlSwitchHint" role="status" aria-live="polite"></div><div class="joypossession"><span id="joyHolder">持球：—</span><button id="jumpHolder" type="button" title="切換控制到藍隊持球者">切到持球</button></div><button id="quickPass" class="joypass" type="button" title="把球傳給目前選取的藍隊球員">傳球</button><button id="advSkill" type="button" hidden>🛡 守護屏障</button><div class="dashbar"><button id="dashButton" class="dashbutton" type="button" disabled aria-label="目前操控球員衝刺">⚡ 衝刺</button><div class="dash-meter" aria-hidden="true"><span id="dashMeter"></span></div><div class="dash-caption" id="dashCaption">冷卻 4 秒</div></div><div id="joystick" role="application" aria-label="拖曳控制所選球員方向"><div class="cross"></div><div id="joyKnob"></div></div></div></div>
-<button type="button" id="perfToggle" aria-controls="perfPanel" aria-expanded="false" title="開啟效能紀錄">📊 效能</button>
-<section id="perfPanel" hidden aria-label="遊戲效能診斷">
- <h3>📊 效能診斷 <span id="perfRecordingBadge" style="font-size:12px;color:#8ed5e5">尚未錄製</span></h3>
- <div class="perf-stats">
-  <div class="perf-stat"><span>畫面更新 FPS</span><b id="perfFps">—</b></div>
-  <div class="perf-stat"><span>最低 1 秒 FPS</span><b id="perfMinFps">—</b></div>
-  <div class="perf-stat"><span>遊戲邏輯平均</span><b id="perfLogic">—</b><span>毫秒／更新</span></div>
-  <div class="perf-stat"><span>JS 繪圖平均</span><b id="perfRender">—</b><span>毫秒／更新</span></div>
-  <div class="perf-stat"><span>影格間隔 P95</span><b id="perfP95">—</b><span>毫秒／畫面</span></div>
-  <div class="perf-stat"><span>超過 33ms 的影格</span><b id="perfLong">—</b><span>次</span></div>
- </div>
- <p class="perf-note">在經典模式進行一場對戰後匯出報告。JS 繪圖時間不含瀏覽器最終的 SVG 排版與 GPU 繪製。</p>
- <div class="perf-actions"><button type="button" id="perfRecord">● 開始錄製</button><button type="button" id="perfExport">⬇ 匯出報告</button><button type="button" id="perfClear">清除</button></div>
- <div id="perfStatus" role="status"></div>
-</section>
 <div id="diagnostics" hidden></div>
 
 <div id="modeOverlay" class="mode-overlay" hidden role="dialog" aria-modal="true" aria-label="選擇遊戲模式">
@@ -1612,12 +1581,18 @@ function canvasLine(ctx,x1,y1,x2,y2,width,color){ctx.beginPath();ctx.moveTo(x1,y
 function canvasCircle(ctx,x,y,r,fill,stroke,width=1){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
 
 // 單一版本來源；標題、左上角及介紹視窗均由此設定同步。
-const GAME_VERSION='V5.04';
+const GAME_VERSION='V5.07';
 document.title='躲數球'+GAME_VERSION;
 const versionLabel=document.querySelector('.brand-version');if(versionLabel)versionLabel.textContent=GAME_VERSION;
 const introTitle=document.querySelector('#intro h2');if(introTitle)introTitle.textContent='🏐 躲數球 '+GAME_VERSION;
 const nums=['1','2','3','4','5','6','7','8','9','−1','−5','0','×2','÷2'];const roleNames={attack:'進攻',defend:'防守',evade:'閃避',none:'一般'};
-const roleStats={attack:{a:6,c:2,d:1},defend:{a:2,c:6,d:2},evade:{a:2,c:2,d:6},none:{a:3.2,c:3.2,d:3.2}};
+// V5.06: three distinct specialists, identical for blue and orange teams.
+const roleStats={attack:{a:6,c:2,d:2},defend:{a:2,c:6,d:2},evade:{a:2,c:2,d:6},none:{a:3.2,c:3.2,d:3.2}};
+// Combat role effects are applied by the real flight/catch/movement paths, not just UI numbers.
+function attackThrowMultiplier(a){return 1+(a-3)*.075;}
+function attackThrowLimit(a){return settings.throwMax*(1+(a-3)*.035);}
+function mobilityMultiplier(p){return clamp(1+(roleStatsFor(p).d-3)*.055,.88,1.21);}
+
 // Each number has a subtle, deterministic specialty so same-role players are not clones.
 // This is shared by blue and orange; difficulty modifiers still apply only to orange AI.
 function roleStatsFor(p){
@@ -5367,7 +5342,7 @@ function steerAutoDestination(p,target){
  return allowed(p,dest.x+pushX,dest.y+pushY);
 }
 function moveTowards(p,target,dt,speed=145){
- speed*=cpuDifficultyBoost(p);if(p.team==='blue'&&advBuffs.haste?.owner===p.id&&advBuffs.haste.until>now)speed*=1.20;
+ speed*=cpuDifficultyBoost(p)*mobilityMultiplier(p);if(p.team==='blue'&&advBuffs.haste?.owner===p.id&&advBuffs.haste.until>now)speed*=1.20;
  if(p.sealedSlowUntil>now)speed*=.72;
  if(isBossWeak(p))speed*=.60; // 破盾虛弱：移動上限降低40%，不影響普通模式
  let dest=allowed(p,target.x,target.y);
@@ -5415,7 +5390,7 @@ function outerInterceptPlan(p){
    if(x<r[0]-13||x>r[1]+13||y<r[2]-13||y>r[3]+13)continue;
    const target={x:clamp(x,r[0],r[1]),y:clamp(y,r[2],r[3])};
    const distance=Math.hypot(target.x-p.x,target.y-p.y);
-   const maxTravel=settings.playerSpeed*cpuDifficultyBoost(p)*.92*Math.max(0,sec-.10)+20;
+   const maxTravel=settings.playerSpeed*cpuDifficultyBoost(p)*mobilityMultiplier(p)*.92*Math.max(0,sec-.10)+20;
    // 外場可以離開初始位置約 95 單位，但是不能衝過其他外場區域。
    if(distance<=maxTravel&&Math.hypot(target.x-p.anchorX,target.y-p.anchorY)<100){
       const score=distance+sec*44;if(!best||score<best.score)best={target,score};
@@ -5494,15 +5469,15 @@ function updateAI(dt){let bx=ball.x,by=ball.y;let interceptors={},designatedCatc
    if(ball.kind==='throw'&&ball.team!==p.team&&p.zone==='inner'&&until>.035&&until<.42&&miss<23&&!shotDefenseMap.has(p.id)){shotDefenseMap.set(p.id,{shot:shotId,x:p.x,y:p.y,dodged:false,exposure:miss,team:p.team,kind:ball.kind});gameStats.defenseThreats[p.team]++;}
    if(blockerMove(p,dt)){moveTowards(p,p.goal,dt,settings.playerSpeed*.90);continue;}
    const profile=tacticsProfile(p),flightSpeed=Math.hypot(ball.vx,ball.vy);
-   const reaction=(settings.aiReaction[p.role]??.18)*cpuReactionBoost(p)*clamp(1.10-(st.d-3)*.065,.76,1.23);
+   const reaction=(settings.aiReaction[p.role]??.18)*cpuReactionBoost(p)*clamp(1.07-(st.d-3)*.082,.70,1.27);
    const exposed=!(modeStage?.wind&&p===windEnemy()&&windState.status==='cooldown')&&ball.kind==='throw'&&ball.t>=reaction && until>=.065 && miss<31 && ball.team!==p.team;
    // 每人都能嘗試閃避；能力 5 反應快、變向更果斷；能力 1 仍可能靠走位躲過。
    // 遵守相同物理移動上限，絕不在球發射前讀取球路。
    if(exposed && now>p.actUntil){
     const dodgeSkill=st.d;
     const highRisk=profile.protect>=1.6;
-    const movementFactor=(.52+(dodgeSkill-1)*.135)*(p.team==='orange'&&cpuLevel()==='easy'?.78:p.team==='orange'&&cpuHard()?1.28:1);
-    const room=until*settings.playerSpeed*movementFactor*profile.dodgeBias;
+    const movementFactor=(.49+(dodgeSkill-1)*.16)*(p.team==='orange'&&cpuLevel()==='easy'?.78:p.team==='orange'&&cpuHard()?1.28:1);
+    const room=until*settings.playerSpeed*mobilityMultiplier(p)*movementFactor*profile.dodgeBias;
     const remainingClearance=Math.max(0,25-miss);
     const dodgeChance=clamp((room-remainingClearance+7)/27,0,.94);
     const estimateCatch=catchChanceAt(p,flightSpeed,ball.t+until,nearX,nearY);
@@ -5653,12 +5628,12 @@ function tryPickupGroundBall(){
 }
 function catchChanceAt(p,speed,flightTime,ballX,ballY){
  const st=roleStatsFor(p),incoming=Math.atan2(ballY-p.y,ballX-p.x);
- const angle=Math.abs(angleDelta(p.angle,incoming)),cone=Math.PI*50/180;
+ const angle=Math.abs(angleDelta(p.angle,incoming)),cone=Math.PI*(43+clamp(st.c-2,0,4.6)*3.5)/180;
  if(angle>cone)return 0;
  const face=Math.pow(Math.max(0,1-angle/cone),1.18);
  const timeToRead=clamp((flightTime-.13)/.75,0,1),speedPenalty=clamp((710-speed)/440,.19,1);
- const skill=clamp(.055+st.c*.083,.09,.60),profile=tacticsProfile(p);
- const trained=st.c>=5?.065:0;
+ const skill=clamp(.035+st.c*.105,.10,.73),profile=tacticsProfile(p);
+ const trained=st.c>=5?.075:0;
  const readiness=.50+timeToRead*.48;
  return clamp((skill*(.26+.74*face)*speedPenalty*readiness+trained*timeToRead)*profile.catchBias*cpuCatchBoost(p),0,p.team==='orange'&&cpuHard()?.92:settings.catchCap);
 }
@@ -5823,10 +5798,11 @@ function applyBossSignatureMotion(b){
 function turnBossBall(b,angle){const c=Math.cos(angle),s=Math.sin(angle),vx=b.vx,vy=b.vy;b.vx=vx*c-vy*s;b.vy=vx*s+vy*c;}
 function launchFlight(from,vx,vy,kind='throw',targetId=null){if(!from||state!=='playing'||ball.mode!=='held')return;if(kind==='throw')clearAttackClock();const advLaunch=advHandleBallLaunch(from,kind);shotId++;if(kind==='throw'){gameStats.shots[from.team]++;if(from.zone==='outer')gameStats.outerShots[from.team]++;}else gameStats.passes[from.team]++;missionOnLaunch(from,kind);shotDefenseMap.clear();pending=[];if(kind==='throw')triggerAttackFx(from);const signature=activeBossSignature(from,kind);const bossWindShot=kind==='throw'&&modeStage?.windBoss&&from.team==='orange'&&from.num===modeStage.windNum&&windAttackReady();const eliteShot=eliteShotReady(from,kind);const giantCounter=kind==='throw'&&modeStage?.bossKind==='giant'&&from.team==='orange'&&from.zone==='inner'&&bossHealth.hp>0&&from.num===modeStage.bossNum&&now<fortressCounterUntil;const comboStrike=kind==='throw'&&modeStage?.phantomCombo&&from.team==='orange'&&from.zone==='inner'&&now<(from.phantomComboUntil||0)&&players.some(q=>q.team==='orange'&&q.zone==='inner'&&q.num===modeStage.comboFrom);const fieldCombo=comboStrike&&now<(from.phantomFieldBoostUntil||0);const mageRune=kind==='throw'&&modeStage?.bossKind==='mage'&&from.team==='orange'&&from.zone==='inner'&&bossHealth.hp>0&&from.num===modeStage.bossNum&&now>=mageRuneReadyAt;
  if(kind==='throw'){
-  const strength=roleStatsFor(from).a;const boost=1+(strength-3)*.045;
+  const strength=roleStatsFor(from).a;const boost=attackThrowMultiplier(strength);
   const base=Math.hypot(vx,vy);
   // 旋風強襲：速度較高、視覺獨特；不會改變數學分數或穿透球員，也可被接球。
-  const a=eliteShot?eliteAbility(from):null;const namedAttack=a?NAMED_SKILL_SHOTS[a.name]:null;const eliteMultiplier=namedAttack?.speed??(a?.style==='arcane'?1.07:a?.style==='seal'?1.06:a?.style==='fire'?1.07:a?.style==='shadow'?1.08:a?.style==='steel'?1.10:a?.style==='phantom'?1.14:1.12);const charged=from.team==='blue'&&advPower.owner===from.id&&advPower.until>now;const playerShotKey=kind==='throw'?from.advShotKey:null;const powerFactor=charged?1.12:1;const actual=clamp(base*boost*powerFactor*(bossWindShot?1.20:giantCounter?1.13:mageRune?1.10:comboStrike?(fieldCombo?1.18:1.14):eliteShot?eliteMultiplier:1),settings.throwMin,bossWindShot?760:settings.throwMax);if(charged){advPower={owner:null,until:0};from.skillVisualName='疾風強投';from.skillVisualUntil=now+.8;burst(from.x,from.y,'#ffc66a',5);updateAdvSkill();}
+  const a=eliteShot?eliteAbility(from):null;const namedAttack=a?NAMED_SKILL_SHOTS[a.name]:null;const eliteMultiplier=namedAttack?.speed??(a?.style==='arcane'?1.07:a?.style==='seal'?1.06:a?.style==='fire'?1.07:a?.style==='shadow'?1.08:a?.style==='steel'?1.10:a?.style==='phantom'?1.14:1.12);const charged=from.team==='blue'&&advPower.owner===from.id&&advPower.until>now;const playerShotKey=kind==='throw'?from.advShotKey:null;const powerFactor=charged?1.12:1;// V5.07: globally reduce thrown-ball speed by 8%, preserving role and skill differences. Passes remain unchanged.
+  const actual=clamp(base*boost*powerFactor*(bossWindShot?1.20:giantCounter?1.13:mageRune?1.10:comboStrike?(fieldCombo?1.18:1.14):eliteShot?eliteMultiplier:1),settings.throwMin,bossWindShot?Math.max(760,attackThrowLimit(strength)):attackThrowLimit(strength))*.92;if(charged){advPower={owner:null,until:0};from.skillVisualName='疾風強投';from.skillVisualUntil=now+.8;burst(from.x,from.y,'#ffc66a',5);updateAdvSkill();}
   vx=vx/(base||1)*actual;vy=vy/(base||1)*actual;
  }
  if(signature){bossSignatureReadyAt=now+signature.cooldown;from.bossFloatText=signature.name+'！';from.bossFloatStart=now;burst(from.x,from.y,'#f3b7ff',10);}
@@ -6313,7 +6289,7 @@ function autoAttack(dt){
  const vx=clamp(q.visualVx||0,-130,130),vy=clamp(q.visualVy||0,-130,130);
  const ax=q.x+vx*best.travel*lead,ay=q.y+vy*best.travel*lead;
  const skill=roleStatsFor(p).a,baseError=(diff==='easy'?.32:diff==='hard'?.026:.135)*(1-stageCpuFactor()*.16);
- const err=random(-baseError,baseError)*(1.32-.11*skill);
+ const err=random(-baseError,baseError)*(1.37-.125*skill);
  const angle=Math.atan2(ay-p.y,ax-p.x)+err;
  const spread=diff==='easy'?77:diff==='hard'?14:42;
  const speed=clamp((350+best.dist*.32+random(-spread,spread))*(diff==='hard'?1.17:diff==='easy'?.89:1),285,diff==='hard'?690:590);
@@ -6351,7 +6327,7 @@ function moveJoystickPlayer(p,dt,direction=null,multiplier=1){
  if((!joystick.active&&!direction)||p.team!=='blue'||p.id!==selected)return;
  let dx=direction?.x??joystick.x,dy=direction?.y??joystick.y;
  if(Math.hypot(dx,dy)<.12)return;
- const speed=settings.playerSpeed*multiplier*(advBuffs.haste?.owner===p.id&&advBuffs.haste.until>now?1.2:1)*(playerAimingSlow(p)?.55:1)*Math.min(1,Math.hypot(dx,dy));
+ const speed=settings.playerSpeed*mobilityMultiplier(p)*multiplier*(advBuffs.haste?.owner===p.id&&advBuffs.haste.until>now?1.2:1)*(playerAimingSlow(p)?.55:1)*Math.min(1,Math.hypot(dx,dy));
  const target={x:p.x+dx*speed*.12,y:p.y+dy*speed*.12};
  if(p.zone==='outer'){
   // Connected U-shaped movement lanes, including the two corners. Never jump
@@ -6361,7 +6337,7 @@ function moveJoystickPlayer(p,dt,direction=null,multiplier=1){
   let best={x:p.x,y:p.y},dist=1e20;
   for(const box of r){let x=clamp(nx,box[0],box[1]),y=clamp(ny,box[2],box[3]);let d=(nx-x)**2+(ny-y)**2;if(d<dist){dist=d;best={x,y};}}
   p.x=best.x;p.y=best.y;
- }else moveTowards(p,target,dt,speed);
+ }else moveTowards(p,target,dt,speed/mobilityMultiplier(p));
  p.anchorX=p.x;p.anchorY=p.y;p.goal=null;
  if(ball.mode==='ground')tryPickupGroundBall();
 }
@@ -6396,23 +6372,8 @@ let nextHudUpdate=0;
 let consecutiveFrameFaults=0;
 let frameElapsedMs=0;
 // V4.97: explicit opt-in recorder; stays nearly inert when disabled.
-const perfProbe={recording:false,shown:false,startedAt:0,stoppedAt:0,lastRaf:0,lastUiAt:0,rafFrames:0,updates:0,logicTotal:0,drawTotal:0,longFrames:0,intervals:[],windows:[],windowStart:0,windowFrames:0,minWindowFps:Infinity,maxLogic:0,maxDraw:0,modeCounts:Object.create(null),errors:0};
-const perfUI={panel:$('perfPanel'),toggle:$('perfToggle'),record:$('perfRecord'),status:$('perfStatus')};
-function perfReset(){const p=perfProbe;p.startedAt=performance.now();p.stoppedAt=0;p.lastRaf=0;p.lastUiAt=0;p.rafFrames=0;p.updates=0;p.logicTotal=0;p.drawTotal=0;p.longFrames=0;p.intervals=[];p.windows=[];p.windowStart=0;p.windowFrames=0;p.minWindowFps=Infinity;p.maxLogic=0;p.maxDraw=0;p.modeCounts=Object.create(null);p.errors=0;}
-function perfStart(){perfReset();perfProbe.recording=true;perfProbe.lastRaf=performance.now();perfProbe.windowStart=performance.now();perfUI.record.textContent='■ 停止錄製';perfUI.status.textContent='正在紀錄。請進行實際對戰，再按停止及匯出。';perfRefresh();}
-function perfStop(){perfProbe.stoppedAt=performance.now();perfProbe.recording=false;perfUI.record.textContent='● 重新錄製';perfUI.status.textContent='錄製完成，可以匯出 JSON 報告。';perfRefresh();}
-function perfRaf(ts){const p=perfProbe;if(!p.recording)return;if(p.lastRaf){const gap=ts-p.lastRaf;if(gap>0&&gap<2000){p.rafFrames++;if(gap>33.34)p.longFrames++;if(p.intervals.length<1800)p.intervals.push(Math.round(gap*100)/100);else p.intervals[p.rafFrames%1800]=Math.round(gap*100)/100;}}p.lastRaf=ts;p.windowFrames++;if(ts-p.windowStart>=1000){const fps=1000*p.windowFrames/(ts-p.windowStart);p.minWindowFps=Math.min(p.minWindowFps,fps);p.windows.push({seconds:+((ts-p.startedAt)/1000).toFixed(1),fps:+fps.toFixed(1),state,mode:modeActive?(modeStage?.id||'challenge'):'classic'});if(p.windows.length>600)p.windows.shift();p.windowStart=ts;p.windowFrames=0;}if(ts-p.lastUiAt>=700){p.lastUiAt=ts;if(p.shown)perfRefresh();}}
-function perfUpdate(logicMs,drawMs){const p=perfProbe;if(!p.recording)return;p.updates++;p.logicTotal+=logicMs;p.drawTotal+=drawMs;p.maxLogic=Math.max(p.maxLogic,logicMs);p.maxDraw=Math.max(p.maxDraw,drawMs);const mode=modeActive?(modeStage?.id||'challenge'):'classic';p.modeCounts[mode]=(p.modeCounts[mode]||0)+1;}
-function perfSummary(){const p=perfProbe,duration=Math.max(.001,((p.stoppedAt||performance.now())-p.startedAt)/1000),sorted=p.intervals.slice().sort((a,b)=>a-b),p95=sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]||0;return {durationSeconds:+duration.toFixed(1),observedRafFps:+(p.rafFrames/duration).toFixed(1),lowestOneSecondFps:Number.isFinite(p.minWindowFps)?+p.minWindowFps.toFixed(1):null,updateCount:p.updates,avgLogicMs:p.updates?+(p.logicTotal/p.updates).toFixed(3):null,avgJsDrawMs:p.updates?+(p.drawTotal/p.updates).toFixed(3):null,maxLogicMs:+p.maxLogic.toFixed(3),maxJsDrawMs:+p.maxDraw.toFixed(3),frameIntervalP95Ms:+p95.toFixed(2),over33msFrames:p.longFrames,modeUpdateCounts:{...p.modeCounts},caughtErrors:p.errors};}
-function perfRefresh(){const p=perfProbe,r=perfSummary();$('perfFps').textContent=p.updates?r.observedRafFps:'—';$('perfMinFps').textContent=r.lowestOneSecondFps??'—';$('perfLogic').textContent=r.avgLogicMs??'—';$('perfRender').textContent=r.avgJsDrawMs??'—';$('perfP95').textContent=p.intervals.length?r.frameIntervalP95Ms:'—';$('perfLong').textContent=r.over33msFrames;$('perfRecordingBadge').textContent=p.recording?'● 錄製中':p.updates?'已停止':'尚未錄製';}
-function perfExport(){const p=perfProbe;if(!p.updates){perfUI.status.textContent='尚無紀錄。請先開始錄製，進入比賽後再匯出。';return;}const payload={game:'躲數球',version:GAME_VERSION,capturedAt:new Date().toISOString(),page:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,orientation:innerWidth>=innerHeight?'landscape':'portrait',userAgent:navigator.userAgent},settings:{targetFps:requestedFps==='30'?30:60},rendering:{svgElements:svg.querySelectorAll('*').length,staticCourtCache:'disabled-for-stability',playerCount:players.length,cachedClassicSprites:classicSpriteCache.size,cachedAdventureSprites:adventureSpriteCache.size,engine:modeStage?'adventure-hybrid-canvas-svg':'classic-canvas2d'},summary:perfSummary(),fpsTimeline:p.windows,frameIntervalsMs:p.intervals,notes:'經典與冒險模式採 Canvas2D 核心球員繪圖，冒險 SVG 特效保留；FPS 為 requestAnimationFrame 回呼頻率；JS 繪圖不包含 GPU / SVG 提交後的渲染時間。'};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='躲數球V5.03_效能報告.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);perfUI.status.textContent='已建立效能報告；如未出現下載，請使用手機的分享／檔案功能檢查。';}
-perfUI.toggle.addEventListener('click',()=>{perfProbe.shown=!perfProbe.shown;perfUI.panel.hidden=!perfProbe.shown;perfUI.toggle.classList.toggle('perf-on',perfProbe.shown);perfUI.toggle.setAttribute('aria-expanded',String(perfProbe.shown));if(perfProbe.shown)perfRefresh();});
-perfUI.record.addEventListener('click',()=>perfProbe.recording?perfStop():perfStart());
-$('perfClear').addEventListener('click',()=>{perfProbe.recording=false;perfReset();perfUI.record.textContent='● 開始錄製';perfUI.status.textContent='紀錄已清除。';perfRefresh();});
-$('perfExport').addEventListener('click',perfExport);
 // Preserve a usable reset button if a future update unexpectedly throws.
 function loop(ts){
- perfRaf(ts);
  try{
  const targetFps=requestedFps==='30'?30:60;
  const frameBudgetMs=1000/targetFps;
@@ -6426,7 +6387,6 @@ function loop(ts){
  // Do not enable the new scheduler in adventure until its timing-sensitive
  // boss skills have undergone their own full regression testing.
  const classicFixed=!modeActive&&targetFps===60&&state==='playing';
- const perfStarted=perfProbe.recording?performance.now():0;
  if(classicFixed){
   const fixedDt=1/60;
   let iterations=0;
@@ -6448,13 +6408,11 @@ function loop(ts){
   if(state==='playing')gameTick(dt);else if(state==='setup'){if(joystick.active){let p=players.find(q=>q.id===selected);if(p)moveJoystickPlayer(p,dt);}updatePlayerFormation(dt);if(setupReposition){const p=players.find(q=>q.id===setupReposition.id);if(p&&p.zone==='outer'){moveTowards(p,setupReposition.target,dt,settings.playerSpeed);p.anchorX=p.x;p.anchorY=p.y;}}for(const p of players.filter(q=>q.team==='blue'&&q.zone==='outer'&&q.goal)){if(Math.hypot(p.x-p.goal.x,p.y-p.goal.y)<3){p.goal=null;rememberLineup();}else{moveTowards(p,p.goal,dt,settings.playerSpeed);p.anchorX=p.x;p.anchorY=p.y;}}}
  }
  if(state!=='setup'&&state!=='ended'){const timeLabel=formatTime(remaining);if($('timer').textContent!==timeLabel)$('timer').textContent=timeLabel;}if(ts>=nextHudUpdate){updateDashButton();nextHudUpdate=ts+95;}
- const perfBeforeDraw=perfProbe.recording?performance.now():0;render();
- if(perfProbe.recording)perfUpdate(perfBeforeDraw-perfStarted,performance.now()-perfBeforeDraw);
+ render();
  consecutiveFrameFaults=0;
  }catch(err){
   // Never abandon the requestAnimationFrame chain: that used to freeze the entire
   // interface after an exception in throw, collision, scoring, HUD or rendering.
-  if(perfProbe.recording)perfProbe.errors++;
   console.error('[躲數球] 影格執行錯誤',err);
   const fault={message:String(err?.message||err),stack:String(err?.stack||''),stage:modeStage?.id||'classic',time:now,ballMode:ball?.mode||'unknown',ballSkill:ball?.skillKey||null};
   window.__dodgeLastError=fault;
@@ -6767,7 +6725,7 @@ window.__dodgeV39={snapshot:()=>({attackClock:{team:attackClockTeam,elapsed:atta
  cpuPlans:()=>debugMode?JSON.parse(JSON.stringify(cpuPlans)):null,
  cpuMode:()=>debugMode?{plan:cpuPlan,possession:cpuPossessionMode(),strategy:strategy('orange'),lastDecision:cpuLastDecision,passChain:cpuPassChain}:null,
  cpuShotRanking:()=>debugMode?(()=>{const p=players.find(p=>p.id===ball.owner);return p?.team==='orange'?players.filter(q=>q.team==='blue'&&q.zone==='inner').map(q=>({number:q.num,...cpuShootQuality(p,q,$('difficulty').value)})).sort((a,b)=>b.value-a.value):[];})():null,
- estimateThrowSpeed:(role,power)=>{if(!debugMode)return null;return clamp(power*(1+((roleStats[role]||roleStats.none).a-3)*.030),settings.throwMin,settings.throwMax);},
+ estimateThrowSpeed:(role,power)=>{if(!debugMode)return null;const a=(roleStats[role]||roleStats.none).a;return clamp(power*attackThrowMultiplier(a),settings.throwMin,attackThrowLimit(a));},
  reset:()=>{if(debugMode)reset()},step:gameTick, start:()=>{if(debugMode)startGame()},debugSetClock:(team,elapsed)=>{if(!debugMode||state!=='playing'||!['blue','orange'].includes(team))return false;attackClockTeam=team;attackClockStart=now-Math.max(0,elapsed);updateAttackClockDisplay();return true;},setOwner:(team,num)=>{if(!debugMode)return;const p=players.find(q=>q.team===team&&q.num===num);if(p)setHeld(p);},setCpuPlan:(plan)=>{if(debugMode&&cpuPlans[plan])cpuPlan=plan},applyCpuPlan:(plan)=>{if(!debugMode||!cpuPlans[plan]||state!=='setup')return false;setupCpuTeam(plan);sync();render();return true}};
 window.__windTest={status:()=>({stage:modeStage?.id,phase:windState.status,used:windState.used,attackReady:windAttackReady(),attackUsed:windAttackState.used,attackPasses:windAttackState.passes,attackReadyAt:windAttackState.readyAt,now,castFrom:[windState.castFromX,windState.castFromY],castTo:[windState.castToX,windState.castToY],pos:(windEnemy()?[windEnemy().x,windEnemy().y]:null),windHits:missionStats.windHits,cooldownHit:missionStats.windCooldownHit,remaining}),forceWind:()=>{if(!debugMode)return false;windState.nextAt=now;return true;},testShot:(toward=true)=>{if(!debugMode||state!=='playing')return false;const p=windEnemy();if(!p)return false;const origin=players.find(q=>q.team==='blue'&&q.zone==='inner');if(!origin)return false;const savedPos={x:origin.x,y:origin.y};const rect=OWN.blue.inner[0];origin.x=rect[0]+30;origin.y=p.y;setHeld(origin);launchFlight(origin,toward?590:0,toward?0:590,'throw');origin.x=savedPos.x;origin.y=savedPos.y;return true;}};
 window.__dodgeV37=window.__dodgeV39;window.__dodgeV36=window.__dodgeV39;window.__dodgeV35=window.__dodgeV39;window.__dodgeV34=window.__dodgeV39;window.__dodgeV33=window.__dodgeV39;window.__dodgeV28=window.__dodgeV39;
