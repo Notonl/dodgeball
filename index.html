@@ -1581,8 +1581,34 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
 <script>
 (()=>{'use strict';
 const svg=document.querySelector('#court'),NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id), clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), hypot=Math.hypot;
+// V5.00: Canvas handles classic moving sprites; SVG retains the fixed court
+// and transparent, accurately positioned player hit targets for all inputs.
+const classicCanvas=document.createElement('canvas');
+classicCanvas.id='classicCanvas';classicCanvas.setAttribute('aria-hidden','true');
+classicCanvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none';
+svg.insertAdjacentElement('afterend',classicCanvas);
+const classicCtx=classicCanvas.getContext('2d',{alpha:true});
+let classicCanvasW=0,classicCanvasH=0,classicCanvasRatio=1;
+function sizeClassicCanvas(){
+ if(!classicCtx)return false;
+ const box=svg.getBoundingClientRect(),w=Math.max(1,Math.round(box.width)),h=Math.max(1,Math.round(box.height));
+ // Avoid creating excessive physical pixels on phones where SVG was expensive.
+ const ratio=Math.min(window.devicePixelRatio||1,1.35);
+ if(w!==classicCanvasW||h!==classicCanvasH||ratio!==classicCanvasRatio){
+  classicCanvasW=w;classicCanvasH=h;classicCanvasRatio=ratio;
+  classicCanvas.width=Math.round(w*ratio);classicCanvas.height=Math.round(h*ratio);
+ }
+ const scale=Math.min(w/850,h/520)*ratio;
+ const ox=((w-850*scale/ratio)/2-125*scale/ratio)*ratio;
+ const oy=((h-520*scale/ratio)/2-90*scale/ratio)*ratio;
+ classicCtx.setTransform(scale,0,0,scale,ox,oy);
+ return true;
+}
+function canvasLine(ctx,x1,y1,x2,y2,width,color){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();}
+function canvasCircle(ctx,x,y,r,fill,stroke,width=1){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+
 // 單一版本來源；標題、左上角及介紹視窗均由此設定同步。
-const GAME_VERSION='V4.99';
+const GAME_VERSION='V5.00';
 document.title='躲數球'+GAME_VERSION;
 const versionLabel=document.querySelector('.brand-version');if(versionLabel)versionLabel.textContent=GAME_VERSION;
 const introTitle=document.querySelector('#intro h2');if(introTitle)introTitle.textContent='🏐 躲數球 '+GAME_VERSION;
@@ -4435,7 +4461,7 @@ function setCourtTheme(name){courtThemeName=COURT_THEMES[name]?name:'gym';
  updateCourtThemeControl();
  if(players.length&&ball)drawStatic();
 }
-function drawStatic(){const th=COURT_THEMES[courtThemeName];svg.replaceChildren();playerNodes.clear();
+function drawStatic(){const th=COURT_THEMES[courtThemeName];classicCanvas.style.display=modeStage||!classicCtx?'none':'block';svg.replaceChildren();playerNodes.clear();
  el('rect',{x:0,y:0,width:1100,height:690,rx:16,fill:th.background});
  // Theme patterns are intentionally stronger in V4.09 so stage changes are easier to notice.
  if(courtThemeName==='gym'){for(let y=105;y<608;y+=27)el('line',{x1:120,y1:y,x2:980,y2:y,stroke:th.texture,'stroke-width':1.2,opacity:.34});}
@@ -4604,14 +4630,14 @@ function drawStatic(){const th=COURT_THEMES[courtThemeName];svg.replaceChildren(
  });
  }else adventureTethers=null;
  t(407,216,'藍隊內場',17,th.text);t(691,216,'橘隊內場',17,th.text);t(210,123,'橘隊外場',16,th.outerText);t(890,123,'藍隊外場',16,th.outerText);t(210,591,'外場',15,th.outerText);t(890,591,'外場',15,th.outerText);
- const shadowLayer=el('g',{'pointer-events':'none'});shadowNode=el('ellipse',{cx:600,cy:350,rx:10,ry:5,fill:'#395065',opacity:.3},shadowLayer);
+ const shadowLayer=el('g',{'pointer-events':'none'});if(!modeStage&&classicCtx)shadowLayer.style.display='none';shadowNode=el('ellipse',{cx:600,cy:350,rx:10,ry:5,fill:'#395065',opacity:.3},shadowLayer);
  if(modeStage){
  const windTrack=el('g',{'pointer-events':'none'});windTrailNodes={glow:el('path',{d:'',fill:'none',stroke:'#40ffdd','stroke-width':17,'stroke-linecap':'round',opacity:0},windTrack),core:el('path',{d:'',fill:'none',stroke:'#dcfff8','stroke-width':5,'stroke-linecap':'round',opacity:0},windTrack),ring:el('circle',{r:19,fill:'none',stroke:'#83fff0','stroke-width':4,opacity:0},windTrack),ghost:el('circle',{r:16,fill:'#2ce8ce',stroke:'#d7fff5','stroke-width':3,opacity:0},windTrack)};
  }else windTrailNodes=null;
  // V4.98: Avoid constructing dozens of permanently hidden adventure-only
  // SVG shapes per classic player. The entire classic renderer uses only these
  // seven visual pieces; the adventure renderer below is unchanged.
- const tokens=el('g',{});for(const p of players){
+ const tokens=el('g',{});if(!modeStage&&classicCtx)tokens.setAttribute('opacity','0');for(const p of players){
   if(!modeStage){
    const g=el('g',{'data-p':p.id,style:'cursor:grab'},tokens);
    const sel=el('circle',{r:21,fill:'none',stroke:'#f8c951','stroke-width':4,opacity:0},g);
@@ -4628,10 +4654,10 @@ function drawStatic(){const th=COURT_THEMES[courtThemeName];svg.replaceChildren(
   let g=el('g',{'data-p':p.id,style:'cursor:grab'},tokens);let ghost2=el('circle',{r:14.6,fill:p.team==='blue'?'#53a9dc':'#efb16d',opacity:0},g);let ghost1=el('circle',{r:15.2,fill:p.team==='blue'?'#2f8ac1':'#e39a51',opacity:0},g);let windGhost=el('circle',{r:16,fill:'#52e5cf',stroke:'#b4fff0','stroke-width':3,opacity:0,'pointer-events':'none'},g);let windGather=el('circle',{r:30,fill:'none',stroke:'#96fff0','stroke-width':3,opacity:0,'pointer-events':'none'},g);let bossAura=el('circle',{r:24,fill:'none',stroke:'#ffd46b','stroke-width':3.2,opacity:0},g);let bossCore=el('circle',{r:19,fill:'#8fdcff',opacity:0},g);let bossCrown=el('path',{d:'M -11 -19 L -5 -11 L 0 -18 L 5 -11 L 11 -19 L 11 -10 L -11 -10 Z',fill:'#ffd65e',stroke:'#fff2ba','stroke-width':1.5,opacity:0},g);let bossStripe=el('path',{d:'M -12 -6 L -5 -13 L 0 -8 L 5 -13 L 12 -6',fill:'none',stroke:'#f6d466','stroke-width':2,opacity:0},g);let bossCrack=el('path',{d:'M -20 -20 L -9 -10 L -15 1 L -4 10 M 18 -18 L 7 -8 L 15 5 L 5 17',fill:'none',stroke:'#ffe4a2','stroke-width':2.8,'stroke-linecap':'round',opacity:0},g);let bossDizzy=el('g',{opacity:0},g);for(let j=0;j<3;j++){const a=j*Math.PI*2/3;el('path',{d:'M 0 -5 L 1.5 -1.5 L 5 0 L 1.5 1.5 L 0 5 L -1.5 1.5 L -5 0 L -1.5 -1.5 Z',fill:'#ffe57a',stroke:'#fff5c8','stroke-width':.6,transform:`translate(${Math.cos(a)*26} ${Math.sin(a)*10-27})`},bossDizzy);}let bossHpGroup=el('g',{'pointer-events':'none',opacity:0},g);let bossHpBg=el('rect',{x:-25,y:-43,width:50,height:9,rx:3,fill:'#1c2639',stroke:'#edf5ff','stroke-width':1.3},bossHpGroup);let bossHpCells=[];for(let h=0;h<4;h++)bossHpCells.push(el('rect',{x:-22+h*11.4,y:-40,width:9.8,height:3.4,rx:1,fill:'#ffcd67',opacity:0},bossHpGroup));let bossFloat=t(0,-36,'',12,'#fff5b0',g);bossFloat.setAttribute('stroke','#1a2739');bossFloat.setAttribute('stroke-width','2.5');bossFloat.setAttribute('paint-order','stroke');bossFloat.setAttribute('font-weight','900');bossFloat.setAttribute('pointer-events','none');bossFloat.setAttribute('opacity',0);let attackAura=el('circle',{r:19,fill:'none',stroke:'#ff9e36','stroke-width':3.6,opacity:0},g);let attackFlame1=el('circle',{cx:14,cy:-9,r:4.5,fill:'#ffca55',opacity:0},g);let attackFlame2=el('circle',{cx:18,cy:-2,r:3.2,fill:'#ff7c3a',opacity:0},g);let sel=el('circle',{r:21,fill:'none',stroke:'#f8c951','stroke-width':4,opacity:0},g);el('ellipse',{cx:1,cy:4,rx:17,ry:16,fill:'#1b3b53',opacity:.16},g);let shield=el('path',{d:'M 0 -18 Q 15 -13 14 1 Q 13 16 0 20 Q -13 16 -14 1 Q -15 -13 0 -18 Z',fill:'#8ed1ff',stroke:'#d9f1ff','stroke-width':2,opacity:0},g);let motionRing=el('ellipse',{cx:0,cy:4,rx:16,ry:15,fill:'none',stroke:p.team==='blue'?'#64b3de':'#f3c184','stroke-width':2.4,opacity:0},g);let elitePlate=el('path',{d:'',fill:'#4b7d7c',stroke:'#f1fff7','stroke-width':1.8,opacity:0,'pointer-events':'none'},g);
  let base=el('circle',{r:15,fill:p.team==='blue'?'#246da1':'#d88c37',stroke:'#fff','stroke-width':2.2},g);
  let eliteEmblem=el('path',{d:'',fill:'none',stroke:'#fff','stroke-width':2.3,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let facing=el('path',{d:'M 13.5 -11.5 A 18 18 0 0 1 13.5 11.5',fill:'none',stroke:'#34d8a2','stroke-width':4.3,'stroke-linecap':'round'},g);let label=t(0,5.2,p.num,14.5,'#fff',g);let tag=el('rect',{x:-18,y:16,width:36,height:13,rx:4.5,fill:'#263c4d'},g);let role=t(0,26,roleNames[p.role],9.5,'white',g);let fortressAura=el('circle',{r:26,fill:'#ffef91','fill-opacity':.10,stroke:'#ffe56e','stroke-width':6,opacity:0,'pointer-events':'none'},g);let eliteRing=el('circle',{r:20.2,fill:'none',stroke:'#78ffe6','stroke-width':3.1,opacity:0,'pointer-events':'none'},g);let eliteSig=el('path',{d:'',stroke:'#fff','stroke-width':1.9,fill:'none',opacity:0,'pointer-events':'none'},g);let dodgeRing=el('ellipse',{cx:0,cy:0,rx:23,ry:11,fill:'none',stroke:'#89fff2','stroke-width':2.4,opacity:0,'pointer-events':'none'},g);let dodgeMark=el('path',{d:'',fill:'none',stroke:'#d5fffb','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let dodgeSpark1=el('circle',{r:3.2,fill:'#dffffb',opacity:0,'pointer-events':'none'},g);let dodgeSpark2=el('circle',{r:3.2,fill:'#dffffb',opacity:0,'pointer-events':'none'},g);let supportHalo=el('circle',{r:31,fill:'none',stroke:'#ffe4a7','stroke-width':2.2,'stroke-dasharray':'5 6',opacity:0,'pointer-events':'none'},g);let supportHalo2=el('circle',{r:25,fill:'none',stroke:'#fff1c8','stroke-width':1.6,'stroke-dasharray':'2 7',opacity:0,'pointer-events':'none'},g);let supportMark=el('path',{d:'',fill:'none',stroke:'#fff6c2','stroke-width':2.1,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let supportLink=el('path',{d:'',fill:'none',stroke:'#fff1c8','stroke-width':1.9,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let supportOrb1=el('circle',{r:3.3,fill:'#fff4d1',opacity:0,'pointer-events':'none'},g);let supportOrb2=el('circle',{r:3.3,fill:'#fff4d1',opacity:0,'pointer-events':'none'},g);let supportOrb3=el('circle',{r:3.3,fill:'#fff4d1',opacity:0,'pointer-events':'none'},g);let eliteFloat=t(0,-34,'',10,'#c9fff2',g);eliteFloat.setAttribute('stroke','#172d3b');eliteFloat.setAttribute('stroke-width','2');eliteFloat.setAttribute('paint-order','stroke');eliteFloat.setAttribute('opacity',0);let missionTargetMark=el('circle',{r:21.5,fill:'none',stroke:'#12dbcb','stroke-width':3.7,opacity:0,'pointer-events':'none'},g);let hit=el('circle',{r:18,fill:'none',stroke:'#e3504a','stroke-width':2.8,opacity:0},g);let tacticMark=el('circle',{r:23,fill:'none',stroke:p.team==='orange'?'#ec9c2f':'#65b8fa','stroke-width':2.4,'stroke-dasharray':'5 4',opacity:0,'pointer-events':'none'},g);let blockMark=el('circle',{r:27,fill:'none',stroke:'#ed7955','stroke-width':3,'stroke-dasharray':'2 5',opacity:0,'pointer-events':'none'},g);playerNodes.set(p.id,{g,ghost1,ghost2,windGhost,windGather,bossAura,bossCore,bossCrown,bossStripe,bossCrack,bossDizzy,bossFloat,bossHpGroup,bossHpCells,attackAura,attackFlame1,attackFlame2,shield,sel,base,motionRing,facing,label,tag,role,hit,fortressAura,eliteRing,eliteSig,dodgeRing,dodgeMark,dodgeSpark1,dodgeSpark2,supportHalo,supportHalo2,supportMark,supportLink,supportOrb1,supportOrb2,supportOrb3,elitePlate,eliteEmblem,eliteFloat,missionTargetMark,tacticMark,blockMark});}
- trailLayer=el('g',{'pointer-events':'none'});
+ trailLayer=el('g',{'pointer-events':'none'});if(!modeStage&&classicCtx)trailLayer.style.display='none';
  trailDots=[];for(let k=0;k<9;k++){let dot=el('circle',{r:5,fill:'#ffffff',opacity:0},trailLayer);trailDots.push(dot);}
  fxLayer=el('g',{'pointer-events':'none'});effects=[];
- const aim=el('g',{'pointer-events':'none'});
+ const aim=el('g',{'pointer-events':'none'});if(!modeStage&&classicCtx)aim.style.display='none';
 aimNodes={
  outline:el('line',{stroke:'#152638','stroke-width':8,'stroke-dasharray':'10 7','stroke-linecap':'round',opacity:0},aim),
  line:el('line',{stroke:'#fff9c0','stroke-width':4,'stroke-dasharray':'10 7','stroke-linecap':'round',opacity:0},aim),
@@ -4639,7 +4665,7 @@ aimNodes={
  tip:el('circle',{r:5.5,fill:'#fff3a0',stroke:'#fff','stroke-width':1,opacity:0},aim),
  power:el('text',{'font-size':13,'font-weight':900,'text-anchor':'middle',fill:'#fff9d6',stroke:'#17324a','stroke-width':3.5,'paint-order':'stroke',opacity:0},aim)
 };
- const bgroup=el('g',{id:'ballgroup',style:'cursor:crosshair'});
+ const bgroup=el('g',{id:'ballgroup',style:'cursor:crosshair'});if(!modeStage&&classicCtx)bgroup.setAttribute('opacity','0');
  if(!modeStage){
   ballNode=el('circle',{r:8,fill:'#fff',stroke:'#2d6a8b','stroke-width':2.5},bgroup);
   el('circle',{r:3,fill:'#e9f0f4','pointer-events':'none'},bgroup);
@@ -4693,7 +4719,7 @@ function classicSmoothAngle(from,to,alpha){
  if(d<0)d+=Math.PI*2;
  return from+(d-Math.PI)*alpha;
 }
-function renderClassic(){
+function renderClassicSvgFallback(){
  if(!ballNode)return;
  const smoothing=state==='playing'&&classicRenderAlpha<1;
  const pendingIds=pending.length?new Set(pending.map(h=>h.id)):null;
@@ -4784,6 +4810,91 @@ function renderClassic(){
   setVisualAttr(aimNodes.power,'y',visualBallY-29);
   const powerLabel='力道 '+Math.round(clamp(length/215,0,1)*100)+'%';
   if(aimNodes.power.textContent!==powerLabel)aimNodes.power.textContent=powerLabel;
+ }
+}
+function renderClassic(){
+ if(!ballNode)return;
+ if(!classicCtx||!sizeClassicCanvas())return renderClassicSvgFallback();
+ const ctx=classicCtx;
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,classicCanvas.width,classicCanvas.height);ctx.restore();
+ const smoothing=state==='playing'&&classicRenderAlpha<1;
+ const pendingIds=pending.length?new Set(pending.map(h=>h.id)):null;
+ const renderPos=new Map();
+ // Only keep 28 SVG hit-target group transforms synchronized. Their artwork is
+ // fully transparent, and Canvas paints all moving objects in a single surface.
+ for(const p of players){
+  const n=playerNodes.get(p.id);if(!n)continue;
+  const x=smoothing?classicSmooth(p._classicFromX??p.x,p.x,classicRenderAlpha):p.x;
+  const y=smoothing?classicSmooth(p._classicFromY??p.y,p.y,classicRenderAlpha):p.y;
+  const angle=smoothing?classicSmoothAngle(p._classicFromAngle??p.angle,p.angle,classicRenderAlpha):p.angle;
+  renderPos.set(p.id,{x,y,angle});
+  setVisualAttr(n.g,'transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(1.19)`);
+  p.prevX=p.x;p.prevY=p.y;
+ }
+ ctx.lineCap='round';ctx.lineJoin='round';
+ for(const p of players){
+  const pos=renderPos.get(p.id);if(!pos)continue;
+  const {x,y,angle}=pos;
+  ctx.save();ctx.translate(x,y);ctx.scale(1.19,1.19);
+  if(selected===p.id){
+   const flash=p.controlFlashUntil>now;
+   const pulse=flash?.5+.5*Math.sin(now*19):0;
+   canvasCircle(ctx,0,0,flash?22+pulse*4:21,null,flash?'#ffe08c':'#f8c951',flash?4+pulse*2:4);
+  }
+  canvasCircle(ctx,1,4,16,'rgba(27,59,83,.16)');
+  canvasCircle(ctx,0,0,15,p.team==='blue'?'#246da1':'#d88c37','#ffffff',2.2);
+  ctx.save();ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,18,-.705,.705);ctx.strokeStyle='#34d8a2';ctx.lineWidth=4.3;ctx.stroke();ctx.restore();
+  ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.font='700 14.5px "Microsoft JhengHei",sans-serif';ctx.fillStyle='#ffffff';ctx.fillText(String(p.num),0,5.2);
+  if(p.role!=='none'){
+   ctx.fillStyle='#263c4d';ctx.beginPath();ctx.roundRect(-18,16,36,13,4.5);ctx.fill();
+   ctx.fillStyle='#ffffff';ctx.font='700 9.5px "Microsoft JhengHei",sans-serif';ctx.fillText(roleNames[p.role]||'',0,26);
+  }
+  if(pendingIds?.has(p.id))canvasCircle(ctx,0,0,18,null,'rgba(227,80,74,.9)',2.8);
+  ctx.restore();
+ }
+ if(ball.mode==='held'){
+  const holder=players.find(p=>p.id===ball.owner);
+  if(holder){ball.x=holder.x+22*Math.cos(holder.angle);ball.y=holder.y+22*Math.sin(holder.angle);ball.z=15;}
+ }
+ const visible=state!=='setup';
+ let bx=ball.x,by=ball.y,bz=ball.z;
+ if(smoothing){
+  if(ball.mode==='held'){
+   const owner=renderPos.get(ball.owner);
+   if(owner){bx=owner.x+22*Math.cos(owner.angle);by=owner.y+22*Math.sin(owner.angle);}
+  }else if(ball.mode==='air'||ball.mode==='ground'){
+   if(Math.hypot(ball.x-classicBallBefore.x,ball.y-classicBallBefore.y)<95){
+    bx=classicSmooth(classicBallBefore.x,ball.x,classicRenderAlpha);
+    by=classicSmooth(classicBallBefore.y,ball.y,classicRenderAlpha);
+    bz=classicSmooth(classicBallBefore.z,ball.z,classicRenderAlpha);
+   }
+  }
+ }
+ if(visible){
+  if(ball.mode!=='held'){
+   canvasCircle(ctx,bx,by+4,ball.mode==='ground'?8:13,`rgba(57,80,101,${Math.max(0,.18+.2*(1-bz/40))})`);
+  }
+  const thrown=ball.mode==='air'&&ball.kind==='throw';
+  if(ball.mode==='air'&&ball.history){
+   for(let k=Math.min(8,ball.history.length-1);k>=0;k--){
+    const h=ball.history[k];if(!h)continue;
+    const alpha=Math.max(.04,(thrown?.72:.53)-k*(thrown?.07:.055));
+    canvasCircle(ctx,h.x,h.y-h.z*.3,Math.max(1.8,5.3-k*.43),thrown?`rgba(255,${k<3?157:212},${k<3?54:126},${alpha})`:`rgba(255,255,255,${alpha})`);
+   }
+  }
+  canvasCircle(ctx,bx,by-bz*.3,ball.mode==='ground'?8.5:11,thrown?'#fff6dd':'#ffffff',thrown?'#d85720':'#2d6a8b',2.5);
+  canvasCircle(ctx,bx,by-bz*.3,3,'#e9f0f4');
+ }
+ const aiming=drag?.kind==='throw'||drag?.kind==='throwPad';
+ if(aiming){
+  const length=Math.hypot(drag.dx,drag.dy),k=Math.min(96,length*.49)/(length||1);
+  const ex=bx+drag.dx*k,ey=by+drag.dy*k;
+  ctx.save();ctx.setLineDash([10,7]);canvasLine(ctx,bx,by,ex,ey,8,'#152638');canvasLine(ctx,bx,by,ex,ey,4,'#fff9c0');ctx.restore();
+  canvasCircle(ctx,ex,ey,8,'#142b3b');canvasCircle(ctx,ex,ey,5.5,'#fff3a0','#fff',1);
+  ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.font='900 13px "Microsoft JhengHei",sans-serif';
+  ctx.strokeStyle='#17324a';ctx.lineWidth=3.5;ctx.fillStyle='#fff9d6';
+  const powerLabel='力道 '+Math.round(clamp(length/215,0,1)*100)+'%';
+  ctx.strokeText(powerLabel,bx,by-29);ctx.fillText(powerLabel,bx,by-29);
  }
 }
 function render(){if(!modeActive){renderClassic();return;}if(!ballNode)return;if(modeActive){updateWindFieldDisplay();updateAdventureStageFx();}const attackOrigin=ball&&ball.origin?players.find(q=>q.id===ball.origin):null;const attackBall=ball.mode==='air'&&ball.kind==='throw';for(const p of players){let n=playerNodes.get(p.id);if(!n)continue;const moveX=p.x-(p.prevX??p.x),moveY=p.y-(p.prevY??p.y);const signatureFx=hasSignaturePlayerFx(p);const moving=signatureFx?Math.hypot(moveX,moveY):0;const activeSkillFx=now<(p.skillVisualUntil||0)?NAMED_SKILL_BY_NAME[p.skillVisualName]:null;const dodgeOn=signatureFx&&(((p.fxDodgeUntil||0)>now)||(p.act==='dodge'&&p.actUntil>now));if(dodgeOn&&moving>.18){const scale=Math.min(1,Math.max(.45,moving/2.6));const dodgeTint=activeSkillFx?.name==='符文側步'?'#c99cff':activeSkillFx?.name==='殘像替身'?'#a68cff':activeSkillFx?.name==='雙生殘像'?'#ffb7ed':'#6cf1ea';setVisualAttr(n.ghost1,'fill',dodgeTint);setVisualAttr(n.ghost2,'fill',activeSkillFx?.name==='雙生殘像'?'#ffd8f6':activeSkillFx?.name==='風行迴避'?'#cbfffb':dodgeTint);setVisualAttr(n.ghost1,'cx',(-moveX*3.4).toFixed(2));setVisualAttr(n.ghost1,'cy',(-moveY*3.4).toFixed(2));setVisualAttr(n.ghost2,'cx',(-moveX*6.2).toFixed(2));setVisualAttr(n.ghost2,'cy',(-moveY*6.2).toFixed(2));setVisualAttr(n.ghost1,'opacity',(0.30*scale).toFixed(2));setVisualAttr(n.ghost2,'opacity',(0.16*scale).toFixed(2));}else{setVisualAttr(n.ghost1,'opacity',0);setVisualAttr(n.ghost2,'opacity',0);}const attackActive=signatureFx&&(((p.attackFlashUntil||0)>now)||((ball.mode==='held'&&ball.owner===p.id)||(ball.mode==='air'&&ball.origin===p.id&&ball.kind==='throw')));if(attackActive){const pulse=.55+.45*Math.sin(now*18+(p.team==='blue'?0:1.5));setVisualAttr(n.attackAura,'r',(18.2+pulse*2.5).toFixed(2));setVisualAttr(n.attackAura,'opacity',(0.28+pulse*0.22).toFixed(2));setVisualAttr(n.attackFlame1,'opacity',(0.68+pulse*0.18).toFixed(2));setVisualAttr(n.attackFlame2,'opacity',(0.55+pulse*0.20).toFixed(2));setVisualAttr(n.attackFlame1,'cx',(13.5+pulse*3.2).toFixed(2));setVisualAttr(n.attackFlame1,'cy',(-9-pulse*1.3).toFixed(2));setVisualAttr(n.attackFlame2,'cx',(17.5+pulse*3.8).toFixed(2));setVisualAttr(n.attackFlame2,'cy',(-2+pulse*1.2).toFixed(2));}else{setVisualAttr(n.attackAura,'opacity',0);setVisualAttr(n.attackFlame1,'opacity',0);setVisualAttr(n.attackFlame2,'opacity',0);}let isBoss=false;
@@ -6177,7 +6288,7 @@ function perfRaf(ts){const p=perfProbe;if(!p.recording)return;if(p.lastRaf){cons
 function perfUpdate(logicMs,drawMs){const p=perfProbe;if(!p.recording)return;p.updates++;p.logicTotal+=logicMs;p.drawTotal+=drawMs;p.maxLogic=Math.max(p.maxLogic,logicMs);p.maxDraw=Math.max(p.maxDraw,drawMs);const mode=modeActive?(modeStage?.id||'challenge'):'classic';p.modeCounts[mode]=(p.modeCounts[mode]||0)+1;}
 function perfSummary(){const p=perfProbe,duration=Math.max(.001,((p.stoppedAt||performance.now())-p.startedAt)/1000),sorted=p.intervals.slice().sort((a,b)=>a-b),p95=sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]||0;return {durationSeconds:+duration.toFixed(1),observedRafFps:+(p.rafFrames/duration).toFixed(1),lowestOneSecondFps:Number.isFinite(p.minWindowFps)?+p.minWindowFps.toFixed(1):null,updateCount:p.updates,avgLogicMs:p.updates?+(p.logicTotal/p.updates).toFixed(3):null,avgJsDrawMs:p.updates?+(p.drawTotal/p.updates).toFixed(3):null,maxLogicMs:+p.maxLogic.toFixed(3),maxJsDrawMs:+p.maxDraw.toFixed(3),frameIntervalP95Ms:+p95.toFixed(2),over33msFrames:p.longFrames,modeUpdateCounts:{...p.modeCounts},caughtErrors:p.errors};}
 function perfRefresh(){const p=perfProbe,r=perfSummary();$('perfFps').textContent=p.updates?r.observedRafFps:'—';$('perfMinFps').textContent=r.lowestOneSecondFps??'—';$('perfLogic').textContent=r.avgLogicMs??'—';$('perfRender').textContent=r.avgJsDrawMs??'—';$('perfP95').textContent=p.intervals.length?r.frameIntervalP95Ms:'—';$('perfLong').textContent=r.over33msFrames;$('perfRecordingBadge').textContent=p.recording?'● 錄製中':p.updates?'已停止':'尚未錄製';}
-function perfExport(){const p=perfProbe;if(!p.updates){perfUI.status.textContent='尚無紀錄。請先開始錄製，進入比賽後再匯出。';return;}const payload={game:'躲數球',version:GAME_VERSION,capturedAt:new Date().toISOString(),page:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,orientation:innerWidth>=innerHeight?'landscape':'portrait',userAgent:navigator.userAgent},settings:{targetFps:requestedFps==='30'?30:60},rendering:{svgElements:svg.querySelectorAll('*').length,staticCourtCache:'disabled-for-stability',playerCount:players.length,engine:modeStage?'stage-svg':'classic-light-svg'},summary:perfSummary(),fpsTimeline:p.windows,frameIntervalsMs:p.intervals,notes:'FPS 為 requestAnimationFrame 回呼頻率；JS 繪圖不包含 GPU / SVG 提交後的渲染時間。'};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='躲數球V4.99_效能報告.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);perfUI.status.textContent='已建立效能報告；如未出現下載，請使用手機的分享／檔案功能檢查。';}
+function perfExport(){const p=perfProbe;if(!p.updates){perfUI.status.textContent='尚無紀錄。請先開始錄製，進入比賽後再匯出。';return;}const payload={game:'躲數球',version:GAME_VERSION,capturedAt:new Date().toISOString(),page:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,orientation:innerWidth>=innerHeight?'landscape':'portrait',userAgent:navigator.userAgent},settings:{targetFps:requestedFps==='30'?30:60},rendering:{svgElements:svg.querySelectorAll('*').length,staticCourtCache:'disabled-for-stability',playerCount:players.length,engine:modeStage?'stage-svg':'classic-canvas2d'},summary:perfSummary(),fpsTimeline:p.windows,frameIntervalsMs:p.intervals,notes:'經典模式 Canvas2D；FPS 為 requestAnimationFrame 回呼頻率；JS 繪圖不包含 GPU / SVG 提交後的渲染時間。'};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='躲數球V5.00_效能報告.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);perfUI.status.textContent='已建立效能報告；如未出現下載，請使用手機的分享／檔案功能檢查。';}
 perfUI.toggle.addEventListener('click',()=>{perfProbe.shown=!perfProbe.shown;perfUI.panel.hidden=!perfProbe.shown;perfUI.toggle.classList.toggle('perf-on',perfProbe.shown);perfUI.toggle.setAttribute('aria-expanded',String(perfProbe.shown));if(perfProbe.shown)perfRefresh();});
 perfUI.record.addEventListener('click',()=>perfProbe.recording?perfStop():perfStart());
 $('perfClear').addEventListener('click',()=>{perfProbe.recording=false;perfReset();perfUI.record.textContent='● 開始錄製';perfUI.status.textContent='紀錄已清除。';perfRefresh();});
