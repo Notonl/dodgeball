@@ -1582,7 +1582,7 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
 (()=>{'use strict';
 const svg=document.querySelector('#court'),NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id), clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), hypot=Math.hypot;
 // 單一版本來源；標題、左上角及介紹視窗均由此設定同步。
-const GAME_VERSION='V4.97';
+const GAME_VERSION='V4.98';
 document.title='躲數球'+GAME_VERSION;
 const versionLabel=document.querySelector('.brand-version');if(versionLabel)versionLabel.textContent=GAME_VERSION;
 const introTitle=document.querySelector('#intro h2');if(introTitle)introTitle.textContent='🏐 躲數球 '+GAME_VERSION;
@@ -4435,6 +4435,32 @@ function setCourtTheme(name){courtThemeName=COURT_THEMES[name]?name:'gym';
  updateCourtThemeControl();
  if(players.length&&ball)drawStatic();
 }
+// V4.98: Rasterize immutable court geometry once per stage. The dynamic
+// field, players, ball and skills stay live SVG elements above this image.
+// The original SVG shapes remain as a fallback until the image has loaded;
+// browsers which reject an embedded SVG image keep the full original court.
+function cacheStaticCourtLayer(){
+ const nodes=Array.from(svg.childNodes);
+ if(nodes.length<2)return;
+ try{
+  const doc=document.createElementNS(NS,'svg');
+  doc.setAttribute('xmlns',NS);doc.setAttribute('width','1100');doc.setAttribute('height','690');doc.setAttribute('viewBox','0 0 1100 690');
+  for(const node of nodes)doc.appendChild(node.cloneNode(true));
+  const encoded=encodeURIComponent(new XMLSerializer().serializeToString(doc));
+  const image=document.createElementNS(NS,'image');
+  image.setAttribute('width','1100');image.setAttribute('height','690');
+  image.setAttribute('preserveAspectRatio','none');image.setAttribute('pointer-events','none');
+  image.dataset.staticCourt='pending';
+  image.addEventListener('load',()=>{
+   if(image.parentNode!==svg)return;
+   image.dataset.staticCourt='cached';
+   for(const node of nodes)if(node.parentNode===svg)node.remove();
+  },{once:true});
+  image.addEventListener('error',()=>image.remove(),{once:true});
+  svg.insertBefore(image,nodes[0]);
+  image.setAttribute('href','data:image/svg+xml;charset=utf-8,'+encoded);
+ }catch(error){console.warn('[躲數球] 靜態球場快取未啟用',error);}
+}
 function drawStatic(){const th=COURT_THEMES[courtThemeName];svg.replaceChildren();playerNodes.clear();
  el('rect',{x:0,y:0,width:1100,height:690,rx:16,fill:th.background});
  // Theme patterns are intentionally stronger in V4.09 so stage changes are easier to notice.
@@ -4505,6 +4531,7 @@ function drawStatic(){const th=COURT_THEMES[courtThemeName];svg.replaceChildren(
  // Court textures are very subtle so the number tokens remain legible.
  for(let y=285;y<=425;y+=140){el('line',{x1:269,y1:y,x2:547,y2:y,stroke:th.texture,'stroke-width':1.15,opacity:courtThemeName==='steel'?0.10:0.24});el('line',{x1:553,y1:y,x2:831,y2:y,stroke:th.texture,'stroke-width':1.15,opacity:courtThemeName==='steel'?0.10:0.24});}
 
+ cacheStaticCourtLayer();
  // Every arena state is shown by floor color, with no central activation text.
  // The center strip glows more strongly but effects are felt across both inner courts.
  terrainVisual=null;
@@ -4592,6 +4619,7 @@ function drawStatic(){const th=COURT_THEMES[courtThemeName];svg.replaceChildren(
    }
   });
  }
+ if(modeActive){
  const tetherGroup=el('g',{'pointer-events':'none'});
  adventureTethers=[0,1,2,3].map(()=>{
   const group=el('g',{opacity:0,'pointer-events':'none'},tetherGroup);
@@ -4601,10 +4629,30 @@ function drawStatic(){const th=COURT_THEMES[courtThemeName];svg.replaceChildren(
   const b=el('circle',{cx:0,cy:0,r:20,fill:'none',stroke:'#c5a8ff','stroke-opacity':'.70','stroke-width':2.5},group);
   return {group,glow,core,a,b};
  });
+ }else adventureTethers=null;
  t(407,216,'藍隊內場',17,th.text);t(691,216,'橘隊內場',17,th.text);t(210,123,'橘隊外場',16,th.outerText);t(890,123,'藍隊外場',16,th.outerText);t(210,591,'外場',15,th.outerText);t(890,591,'外場',15,th.outerText);
  const shadowLayer=el('g',{'pointer-events':'none'});shadowNode=el('ellipse',{cx:600,cy:350,rx:10,ry:5,fill:'#395065',opacity:.3},shadowLayer);
+ if(modeActive){
  const windTrack=el('g',{'pointer-events':'none'});windTrailNodes={glow:el('path',{d:'',fill:'none',stroke:'#40ffdd','stroke-width':17,'stroke-linecap':'round',opacity:0},windTrack),core:el('path',{d:'',fill:'none',stroke:'#dcfff8','stroke-width':5,'stroke-linecap':'round',opacity:0},windTrack),ring:el('circle',{r:19,fill:'none',stroke:'#83fff0','stroke-width':4,opacity:0},windTrack),ghost:el('circle',{r:16,fill:'#2ce8ce',stroke:'#d7fff5','stroke-width':3,opacity:0},windTrack)};
- const tokens=el('g',{});for(const p of players){let g=el('g',{'data-p':p.id,style:'cursor:grab'},tokens);let ghost2=el('circle',{r:14.6,fill:p.team==='blue'?'#53a9dc':'#efb16d',opacity:0},g);let ghost1=el('circle',{r:15.2,fill:p.team==='blue'?'#2f8ac1':'#e39a51',opacity:0},g);let windGhost=el('circle',{r:16,fill:'#52e5cf',stroke:'#b4fff0','stroke-width':3,opacity:0,'pointer-events':'none'},g);let windGather=el('circle',{r:30,fill:'none',stroke:'#96fff0','stroke-width':3,opacity:0,'pointer-events':'none'},g);let bossAura=el('circle',{r:24,fill:'none',stroke:'#ffd46b','stroke-width':3.2,opacity:0},g);let bossCore=el('circle',{r:19,fill:'#8fdcff',opacity:0},g);let bossCrown=el('path',{d:'M -11 -19 L -5 -11 L 0 -18 L 5 -11 L 11 -19 L 11 -10 L -11 -10 Z',fill:'#ffd65e',stroke:'#fff2ba','stroke-width':1.5,opacity:0},g);let bossStripe=el('path',{d:'M -12 -6 L -5 -13 L 0 -8 L 5 -13 L 12 -6',fill:'none',stroke:'#f6d466','stroke-width':2,opacity:0},g);let bossCrack=el('path',{d:'M -20 -20 L -9 -10 L -15 1 L -4 10 M 18 -18 L 7 -8 L 15 5 L 5 17',fill:'none',stroke:'#ffe4a2','stroke-width':2.8,'stroke-linecap':'round',opacity:0},g);let bossDizzy=el('g',{opacity:0},g);for(let j=0;j<3;j++){const a=j*Math.PI*2/3;el('path',{d:'M 0 -5 L 1.5 -1.5 L 5 0 L 1.5 1.5 L 0 5 L -1.5 1.5 L -5 0 L -1.5 -1.5 Z',fill:'#ffe57a',stroke:'#fff5c8','stroke-width':.6,transform:`translate(${Math.cos(a)*26} ${Math.sin(a)*10-27})`},bossDizzy);}let bossHpGroup=el('g',{'pointer-events':'none',opacity:0},g);let bossHpBg=el('rect',{x:-25,y:-43,width:50,height:9,rx:3,fill:'#1c2639',stroke:'#edf5ff','stroke-width':1.3},bossHpGroup);let bossHpCells=[];for(let h=0;h<4;h++)bossHpCells.push(el('rect',{x:-22+h*11.4,y:-40,width:9.8,height:3.4,rx:1,fill:'#ffcd67',opacity:0},bossHpGroup));let bossFloat=t(0,-36,'',12,'#fff5b0',g);bossFloat.setAttribute('stroke','#1a2739');bossFloat.setAttribute('stroke-width','2.5');bossFloat.setAttribute('paint-order','stroke');bossFloat.setAttribute('font-weight','900');bossFloat.setAttribute('pointer-events','none');bossFloat.setAttribute('opacity',0);let attackAura=el('circle',{r:19,fill:'none',stroke:'#ff9e36','stroke-width':3.6,opacity:0},g);let attackFlame1=el('circle',{cx:14,cy:-9,r:4.5,fill:'#ffca55',opacity:0},g);let attackFlame2=el('circle',{cx:18,cy:-2,r:3.2,fill:'#ff7c3a',opacity:0},g);let sel=el('circle',{r:21,fill:'none',stroke:'#f8c951','stroke-width':4,opacity:0},g);el('ellipse',{cx:1,cy:4,rx:17,ry:16,fill:'#1b3b53',opacity:.16},g);let shield=el('path',{d:'M 0 -18 Q 15 -13 14 1 Q 13 16 0 20 Q -13 16 -14 1 Q -15 -13 0 -18 Z',fill:'#8ed1ff',stroke:'#d9f1ff','stroke-width':2,opacity:0},g);let motionRing=el('ellipse',{cx:0,cy:4,rx:16,ry:15,fill:'none',stroke:p.team==='blue'?'#64b3de':'#f3c184','stroke-width':2.4,opacity:0},g);let elitePlate=el('path',{d:'',fill:'#4b7d7c',stroke:'#f1fff7','stroke-width':1.8,opacity:0,'pointer-events':'none'},g);
+ }else windTrailNodes=null;
+ // V4.98: Avoid constructing dozens of permanently hidden adventure-only
+ // SVG shapes per classic player. The entire classic renderer uses only these
+ // seven visual pieces; the adventure renderer below is unchanged.
+ const tokens=el('g',{});for(const p of players){
+  if(!modeActive){
+   const g=el('g',{'data-p':p.id,style:'cursor:grab'},tokens);
+   const sel=el('circle',{r:21,fill:'none',stroke:'#f8c951','stroke-width':4,opacity:0},g);
+   el('ellipse',{cx:1,cy:4,rx:17,ry:16,fill:'#1b3b53',opacity:.16},g);
+   const base=el('circle',{r:15,fill:p.team==='blue'?'#246da1':'#d88c37',stroke:'#fff','stroke-width':2.2},g);
+   const facing=el('path',{d:'M 13.5 -11.5 A 18 18 0 0 1 13.5 11.5',fill:'none',stroke:'#34d8a2','stroke-width':4.3,'stroke-linecap':'round'},g);
+   const label=t(0,5.2,p.num,14.5,'#fff',g);
+   const tag=el('rect',{x:-18,y:16,width:36,height:13,rx:4.5,fill:'#263c4d'},g);
+   const role=t(0,26,roleNames[p.role],9.5,'white',g);
+   const hit=el('circle',{r:18,fill:'none',stroke:'#e3504a','stroke-width':2.8,opacity:0},g);
+   playerNodes.set(p.id,{g,sel,base,facing,label,tag,role,hit});
+   continue;
+  }
+  let g=el('g',{'data-p':p.id,style:'cursor:grab'},tokens);let ghost2=el('circle',{r:14.6,fill:p.team==='blue'?'#53a9dc':'#efb16d',opacity:0},g);let ghost1=el('circle',{r:15.2,fill:p.team==='blue'?'#2f8ac1':'#e39a51',opacity:0},g);let windGhost=el('circle',{r:16,fill:'#52e5cf',stroke:'#b4fff0','stroke-width':3,opacity:0,'pointer-events':'none'},g);let windGather=el('circle',{r:30,fill:'none',stroke:'#96fff0','stroke-width':3,opacity:0,'pointer-events':'none'},g);let bossAura=el('circle',{r:24,fill:'none',stroke:'#ffd46b','stroke-width':3.2,opacity:0},g);let bossCore=el('circle',{r:19,fill:'#8fdcff',opacity:0},g);let bossCrown=el('path',{d:'M -11 -19 L -5 -11 L 0 -18 L 5 -11 L 11 -19 L 11 -10 L -11 -10 Z',fill:'#ffd65e',stroke:'#fff2ba','stroke-width':1.5,opacity:0},g);let bossStripe=el('path',{d:'M -12 -6 L -5 -13 L 0 -8 L 5 -13 L 12 -6',fill:'none',stroke:'#f6d466','stroke-width':2,opacity:0},g);let bossCrack=el('path',{d:'M -20 -20 L -9 -10 L -15 1 L -4 10 M 18 -18 L 7 -8 L 15 5 L 5 17',fill:'none',stroke:'#ffe4a2','stroke-width':2.8,'stroke-linecap':'round',opacity:0},g);let bossDizzy=el('g',{opacity:0},g);for(let j=0;j<3;j++){const a=j*Math.PI*2/3;el('path',{d:'M 0 -5 L 1.5 -1.5 L 5 0 L 1.5 1.5 L 0 5 L -1.5 1.5 L -5 0 L -1.5 -1.5 Z',fill:'#ffe57a',stroke:'#fff5c8','stroke-width':.6,transform:`translate(${Math.cos(a)*26} ${Math.sin(a)*10-27})`},bossDizzy);}let bossHpGroup=el('g',{'pointer-events':'none',opacity:0},g);let bossHpBg=el('rect',{x:-25,y:-43,width:50,height:9,rx:3,fill:'#1c2639',stroke:'#edf5ff','stroke-width':1.3},bossHpGroup);let bossHpCells=[];for(let h=0;h<4;h++)bossHpCells.push(el('rect',{x:-22+h*11.4,y:-40,width:9.8,height:3.4,rx:1,fill:'#ffcd67',opacity:0},bossHpGroup));let bossFloat=t(0,-36,'',12,'#fff5b0',g);bossFloat.setAttribute('stroke','#1a2739');bossFloat.setAttribute('stroke-width','2.5');bossFloat.setAttribute('paint-order','stroke');bossFloat.setAttribute('font-weight','900');bossFloat.setAttribute('pointer-events','none');bossFloat.setAttribute('opacity',0);let attackAura=el('circle',{r:19,fill:'none',stroke:'#ff9e36','stroke-width':3.6,opacity:0},g);let attackFlame1=el('circle',{cx:14,cy:-9,r:4.5,fill:'#ffca55',opacity:0},g);let attackFlame2=el('circle',{cx:18,cy:-2,r:3.2,fill:'#ff7c3a',opacity:0},g);let sel=el('circle',{r:21,fill:'none',stroke:'#f8c951','stroke-width':4,opacity:0},g);el('ellipse',{cx:1,cy:4,rx:17,ry:16,fill:'#1b3b53',opacity:.16},g);let shield=el('path',{d:'M 0 -18 Q 15 -13 14 1 Q 13 16 0 20 Q -13 16 -14 1 Q -15 -13 0 -18 Z',fill:'#8ed1ff',stroke:'#d9f1ff','stroke-width':2,opacity:0},g);let motionRing=el('ellipse',{cx:0,cy:4,rx:16,ry:15,fill:'none',stroke:p.team==='blue'?'#64b3de':'#f3c184','stroke-width':2.4,opacity:0},g);let elitePlate=el('path',{d:'',fill:'#4b7d7c',stroke:'#f1fff7','stroke-width':1.8,opacity:0,'pointer-events':'none'},g);
  let base=el('circle',{r:15,fill:p.team==='blue'?'#246da1':'#d88c37',stroke:'#fff','stroke-width':2.2},g);
  let eliteEmblem=el('path',{d:'',fill:'none',stroke:'#fff','stroke-width':2.3,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let facing=el('path',{d:'M 13.5 -11.5 A 18 18 0 0 1 13.5 11.5',fill:'none',stroke:'#34d8a2','stroke-width':4.3,'stroke-linecap':'round'},g);let label=t(0,5.2,p.num,14.5,'#fff',g);let tag=el('rect',{x:-18,y:16,width:36,height:13,rx:4.5,fill:'#263c4d'},g);let role=t(0,26,roleNames[p.role],9.5,'white',g);let fortressAura=el('circle',{r:26,fill:'#ffef91','fill-opacity':.10,stroke:'#ffe56e','stroke-width':6,opacity:0,'pointer-events':'none'},g);let eliteRing=el('circle',{r:20.2,fill:'none',stroke:'#78ffe6','stroke-width':3.1,opacity:0,'pointer-events':'none'},g);let eliteSig=el('path',{d:'',stroke:'#fff','stroke-width':1.9,fill:'none',opacity:0,'pointer-events':'none'},g);let dodgeRing=el('ellipse',{cx:0,cy:0,rx:23,ry:11,fill:'none',stroke:'#89fff2','stroke-width':2.4,opacity:0,'pointer-events':'none'},g);let dodgeMark=el('path',{d:'',fill:'none',stroke:'#d5fffb','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let dodgeSpark1=el('circle',{r:3.2,fill:'#dffffb',opacity:0,'pointer-events':'none'},g);let dodgeSpark2=el('circle',{r:3.2,fill:'#dffffb',opacity:0,'pointer-events':'none'},g);let supportHalo=el('circle',{r:31,fill:'none',stroke:'#ffe4a7','stroke-width':2.2,'stroke-dasharray':'5 6',opacity:0,'pointer-events':'none'},g);let supportHalo2=el('circle',{r:25,fill:'none',stroke:'#fff1c8','stroke-width':1.6,'stroke-dasharray':'2 7',opacity:0,'pointer-events':'none'},g);let supportMark=el('path',{d:'',fill:'none',stroke:'#fff6c2','stroke-width':2.1,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let supportLink=el('path',{d:'',fill:'none',stroke:'#fff1c8','stroke-width':1.9,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let supportOrb1=el('circle',{r:3.3,fill:'#fff4d1',opacity:0,'pointer-events':'none'},g);let supportOrb2=el('circle',{r:3.3,fill:'#fff4d1',opacity:0,'pointer-events':'none'},g);let supportOrb3=el('circle',{r:3.3,fill:'#fff4d1',opacity:0,'pointer-events':'none'},g);let eliteFloat=t(0,-34,'',10,'#c9fff2',g);eliteFloat.setAttribute('stroke','#172d3b');eliteFloat.setAttribute('stroke-width','2');eliteFloat.setAttribute('paint-order','stroke');eliteFloat.setAttribute('opacity',0);let missionTargetMark=el('circle',{r:21.5,fill:'none',stroke:'#12dbcb','stroke-width':3.7,opacity:0,'pointer-events':'none'},g);let hit=el('circle',{r:18,fill:'none',stroke:'#e3504a','stroke-width':2.8,opacity:0},g);let tacticMark=el('circle',{r:23,fill:'none',stroke:p.team==='orange'?'#ec9c2f':'#65b8fa','stroke-width':2.4,'stroke-dasharray':'5 4',opacity:0,'pointer-events':'none'},g);let blockMark=el('circle',{r:27,fill:'none',stroke:'#ed7955','stroke-width':3,'stroke-dasharray':'2 5',opacity:0,'pointer-events':'none'},g);playerNodes.set(p.id,{g,ghost1,ghost2,windGhost,windGather,bossAura,bossCore,bossCrown,bossStripe,bossCrack,bossDizzy,bossFloat,bossHpGroup,bossHpCells,attackAura,attackFlame1,attackFlame2,shield,sel,base,motionRing,facing,label,tag,role,hit,fortressAura,eliteRing,eliteSig,dodgeRing,dodgeMark,dodgeSpark1,dodgeSpark2,supportHalo,supportHalo2,supportMark,supportLink,supportOrb1,supportOrb2,supportOrb3,elitePlate,eliteEmblem,eliteFloat,missionTargetMark,tacticMark,blockMark});}
  trailLayer=el('g',{'pointer-events':'none'});
@@ -4618,17 +4666,26 @@ aimNodes={
  tip:el('circle',{r:5.5,fill:'#fff3a0',stroke:'#fff','stroke-width':1,opacity:0},aim),
  power:el('text',{'font-size':13,'font-weight':900,'text-anchor':'middle',fill:'#fff9d6',stroke:'#17324a','stroke-width':3.5,'paint-order':'stroke',opacity:0},aim)
 };
- const bgroup=el('g',{id:'ballgroup',style:'cursor:crosshair'});const ballFlame1=el('circle',{r:14,fill:'#ff8c2a',opacity:0},bgroup);const ballFlame2=el('circle',{r:10,fill:'#ffd36d',opacity:0},bgroup);ballNode=el('circle',{r:8,fill:'#fff',stroke:'#2d6a8b','stroke-width':2.5},bgroup);el('circle',{r:3,fill:'#e9f0f4','pointer-events':'none'},bgroup);const skillRing=el('circle',{r:18,fill:'none',stroke:'#fff','stroke-width':2,'stroke-dasharray':'6 5',opacity:0,'pointer-events':'none'},bgroup);
+ const bgroup=el('g',{id:'ballgroup',style:'cursor:crosshair'});
+ if(!modeActive){
+  ballNode=el('circle',{r:8,fill:'#fff',stroke:'#2d6a8b','stroke-width':2.5},bgroup);
+  el('circle',{r:3,fill:'#e9f0f4','pointer-events':'none'},bgroup);
+  ballFxNodes=null;
+ }else{
+ const ballFlame1=el('circle',{r:14,fill:'#ff8c2a',opacity:0},bgroup);const ballFlame2=el('circle',{r:10,fill:'#ffd36d',opacity:0},bgroup);ballNode=el('circle',{r:8,fill:'#fff',stroke:'#2d6a8b','stroke-width':2.5},bgroup);el('circle',{r:3,fill:'#e9f0f4','pointer-events':'none'},bgroup);const skillRing=el('circle',{r:18,fill:'none',stroke:'#fff','stroke-width':2,'stroke-dasharray':'6 5',opacity:0,'pointer-events':'none'},bgroup);
  const skillRing2=el('circle',{r:24,fill:'none',stroke:'#fff','stroke-width':1.7,'stroke-dasharray':'2 7',opacity:0,'pointer-events':'none'},bgroup);const skillSig=el('path',{d:'',fill:'none',stroke:'#fff','stroke-width':1.7,opacity:0,'pointer-events':'none'},bgroup);const skillCross=el('path',{d:'M -25 0 H -15 M 15 0 H 25 M 0 -25 V -15 M 0 15 V 25',fill:'none',stroke:'#fff','stroke-width':2.5,opacity:0,'pointer-events':'none'},bgroup);
  const skillAccent1=el('path',{d:'',fill:'none',stroke:'#fff','stroke-width':2.3,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},bgroup);const skillAccent2=el('path',{d:'',fill:'none',stroke:'#fff','stroke-width':2.0,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},bgroup);const skillSpark1=el('circle',{r:3.2,fill:'#fff',opacity:0,'pointer-events':'none'},bgroup);const skillSpark2=el('circle',{r:3.2,fill:'#fff',opacity:0,'pointer-events':'none'},bgroup);
  ballFxNodes={ballFlame1,ballFlame2,skillRing,skillRing2,skillCross,skillSig,skillAccent1,skillAccent2,skillSpark1,skillSpark2};
+ }
  // Wind indicator: top-centre HUD gutter (court starts at y=85), never over players.
+ if(modeActive){
  const windHud=el('g',{'pointer-events':'none',opacity:0});
  el('rect',{x:445,y:104,width:210,height:43,rx:12,fill:'#0c3b4e','fill-opacity':.76,stroke:'#9ef6e6','stroke-width':1.5},windHud);
  const windArrow=el('g',{},windHud);
  el('path',{d:'M 464 125 L 500 125 M 489 117 L 500 125 L 489 133',stroke:'#a5fff0','stroke-width':4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},windArrow);
  const windLabel=el('text',{x:524,y:130,'font-size':15,'font-weight':800,fill:'#e3fffa'},windHud);windLabel.textContent='風向';
  windFieldNodes={root:windHud,arrow:windArrow,label:windLabel};
+ }else windFieldNodes=null;
  
  render();}
 function drawRoles(){for(const p of players){let n=playerNodes.get(p.id);n.role.textContent=roleNames[p.role];let show=p.role!=='none';n.role.setAttribute('opacity',show?1:0);n.tag.setAttribute('opacity',show?1:0);}}
@@ -6147,7 +6204,7 @@ function perfRaf(ts){const p=perfProbe;if(!p.recording)return;if(p.lastRaf){cons
 function perfUpdate(logicMs,drawMs){const p=perfProbe;if(!p.recording)return;p.updates++;p.logicTotal+=logicMs;p.drawTotal+=drawMs;p.maxLogic=Math.max(p.maxLogic,logicMs);p.maxDraw=Math.max(p.maxDraw,drawMs);const mode=modeActive?(modeStage?.id||'challenge'):'classic';p.modeCounts[mode]=(p.modeCounts[mode]||0)+1;}
 function perfSummary(){const p=perfProbe,duration=Math.max(.001,((p.stoppedAt||performance.now())-p.startedAt)/1000),sorted=p.intervals.slice().sort((a,b)=>a-b),p95=sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]||0;return {durationSeconds:+duration.toFixed(1),observedRafFps:+(p.rafFrames/duration).toFixed(1),lowestOneSecondFps:Number.isFinite(p.minWindowFps)?+p.minWindowFps.toFixed(1):null,updateCount:p.updates,avgLogicMs:p.updates?+(p.logicTotal/p.updates).toFixed(3):null,avgJsDrawMs:p.updates?+(p.drawTotal/p.updates).toFixed(3):null,maxLogicMs:+p.maxLogic.toFixed(3),maxJsDrawMs:+p.maxDraw.toFixed(3),frameIntervalP95Ms:+p95.toFixed(2),over33msFrames:p.longFrames,modeUpdateCounts:{...p.modeCounts},caughtErrors:p.errors};}
 function perfRefresh(){const p=perfProbe,r=perfSummary();$('perfFps').textContent=p.updates?r.observedRafFps:'—';$('perfMinFps').textContent=r.lowestOneSecondFps??'—';$('perfLogic').textContent=r.avgLogicMs??'—';$('perfRender').textContent=r.avgJsDrawMs??'—';$('perfP95').textContent=p.intervals.length?r.frameIntervalP95Ms:'—';$('perfLong').textContent=r.over33msFrames;$('perfRecordingBadge').textContent=p.recording?'● 錄製中':p.updates?'已停止':'尚未錄製';}
-function perfExport(){const p=perfProbe;if(!p.updates){perfUI.status.textContent='尚無紀錄。請先開始錄製，進入比賽後再匯出。';return;}const payload={game:'躲數球',version:GAME_VERSION,capturedAt:new Date().toISOString(),page:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,orientation:innerWidth>=innerHeight?'landscape':'portrait',userAgent:navigator.userAgent},settings:{targetFps:requestedFps==='30'?30:60},summary:perfSummary(),fpsTimeline:p.windows,frameIntervalsMs:p.intervals,notes:'FPS 為 requestAnimationFrame 回呼頻率；JS 繪圖不包含 GPU / SVG 提交後的渲染時間。'};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='躲數球V4.97_效能報告.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);perfUI.status.textContent='已建立效能報告；如未出現下載，請使用手機的分享／檔案功能檢查。';}
+function perfExport(){const p=perfProbe;if(!p.updates){perfUI.status.textContent='尚無紀錄。請先開始錄製，進入比賽後再匯出。';return;}const payload={game:'躲數球',version:GAME_VERSION,capturedAt:new Date().toISOString(),page:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,orientation:innerWidth>=innerHeight?'landscape':'portrait',userAgent:navigator.userAgent},settings:{targetFps:requestedFps==='30'?30:60},rendering:{svgElements:svg.querySelectorAll('*').length,staticCourtCache:svg.querySelector('image[data-static-court]')?.dataset.staticCourt||'fallback',playerCount:players.length,engine:modeActive?'adventure-svg':'classic-light-svg'},summary:perfSummary(),fpsTimeline:p.windows,frameIntervalsMs:p.intervals,notes:'FPS 為 requestAnimationFrame 回呼頻率；JS 繪圖不包含 GPU / SVG 提交後的渲染時間。'};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='躲數球V4.98_效能報告.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);perfUI.status.textContent='已建立效能報告；如未出現下載，請使用手機的分享／檔案功能檢查。';}
 perfUI.toggle.addEventListener('click',()=>{perfProbe.shown=!perfProbe.shown;perfUI.panel.hidden=!perfProbe.shown;perfUI.toggle.classList.toggle('perf-on',perfProbe.shown);perfUI.toggle.setAttribute('aria-expanded',String(perfProbe.shown));if(perfProbe.shown)perfRefresh();});
 perfUI.record.addEventListener('click',()=>perfProbe.recording?perfStop():perfStart());
 $('perfClear').addEventListener('click',()=>{perfProbe.recording=false;perfReset();perfUI.record.textContent='● 開始錄製';perfUI.status.textContent='紀錄已清除。';perfRefresh();});
