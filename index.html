@@ -1287,6 +1287,10 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
 .adv-shop-dock-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;font-size:12px;color:#224b65}
 .adv-shop-clear{font-size:11px;font-weight:850;min-height:29px;padding:4px 8px;border:1px solid #9cb9c9;border-radius:7px;background:white;color:#396682}
 .adv-shop-clear:disabled{opacity:.5}
+.adv-shop-dock-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;min-width:0}
+.adv-shop-random{background:#dff4fa;border-color:#60a9c2;color:#145c78;font-weight:900;touch-action:manipulation}
+.adv-shop-random:active{background:#bfe6f4}
+@media(max-height:430px){#advSkillOverlay .adv-shop-dock-actions{gap:4px}#advSkillOverlay .adv-shop-random,#advSkillOverlay .adv-shop-clear{padding:3px 6px;min-height:29px}}
 .adv-shop-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .adv-shop-slot{position:relative;min-width:0;border:2px solid #8bacbd;border-radius:10px;background:#f8fcfe;overflow:visible}
 .adv-shop-slot.active{border-color:#087cab;box-shadow:0 0 0 2px #6bd3ed77;background:#e6faff}
@@ -1608,7 +1612,7 @@ function canvasLine(ctx,x1,y1,x2,y2,width,color){ctx.beginPath();ctx.moveTo(x1,y
 function canvasCircle(ctx,x,y,r,fill,stroke,width=1){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
 
 // 單一版本來源；標題、左上角及介紹視窗均由此設定同步。
-const GAME_VERSION='V5.00';
+const GAME_VERSION='V5.04';
 document.title='躲數球'+GAME_VERSION;
 const versionLabel=document.querySelector('.brand-version');if(versionLabel)versionLabel.textContent=GAME_VERSION;
 const introTitle=document.querySelector('#intro h2');if(introTitle)introTitle.textContent='🏐 躲數球 '+GAME_VERSION;
@@ -1965,30 +1969,20 @@ function validateMissionSetup(c){
  return {ok:!notes.length,notes};
 }
 let missionPassBaseline=0,skillShield={until:0,readyAt:0,used:false},bossPhaseName='normal',bossPhaseMemo='';
-// V4.88: 22 chapter-locked loadout choices, 1→4 equip slots.
+// V5.03: 12 distinct skills; old loadouts are filtered without duplicating skills.
 const ADVENTURE_SKILLS=Object.freeze({
- shield:{name:'守護屏障',icon:'🛡',cooldown:24,chapter:1,description:'抵擋一次正面攻擊，最長1.8秒'},
- power:{name:'強襲蓄力',icon:'🔥',cooldown:18,chapter:1,description:'下一球速度提升12%'},
- parry:{name:'緊急格擋',icon:'✋',cooldown:18,chapter:1,description:'0.35秒內抵擋一次正面攻擊'},
- relay:{name:'接應號令',icon:'🔗',cooldown:20,chapter:1,description:'下一次傳球更容易接住，接應者下一球加速'},
- evade:{name:'幻影閃步',icon:'💨',cooldown:16,chapter:2,description:'朝搖桿方向短距離閃步'},
- haste:{name:'疾風步伐',icon:'👟',cooldown:19,chapter:2,description:'2秒內提高移動速度，投球時結束'},
- brake:{name:'急停變向',icon:'↪️',cooldown:20,chapter:2,description:'立即朝搖桿方向變向，短暫提升閃避'},
- aim:{name:'精準鎖定',icon:'🎯',cooldown:22,chapter:2,description:'下一球飛行初段小幅修正朝向目標的角度'},
- surge:{name:'二段加速',icon:'⚡',cooldown:21,chapter:2,description:'下一球飛行中再次加速'},
- break:{name:'破盾投球',icon:'🪓',cooldown:26,chapter:3,description:'下一球命中守護類護盾時額外消耗防護'},
- counter:{name:'反擊架勢',icon:'🗡️',cooldown:25,chapter:3,description:'1秒內擋下來球後強化下一球'},
- teamguard:{name:'團隊防線',icon:'🏰',cooldown:28,chapter:3,description:'附近隊友短暫提高接球能力'},
- guardtransfer:{name:'護衛轉移',icon:'🤝',cooldown:30,chapter:3,description:'把一次短暫防護交給最近的隊友'},
- gather:{name:'戰術集結',icon:'📣',cooldown:26,chapter:3,description:'附近隊友朝受控球員靠攏3秒'},
- curve:{name:'迴旋投球',icon:'🌀',cooldown:24,chapter:4,description:'下一球飛行中平滑轉向'},
- zig:{name:'折線投球',icon:'↗️',cooldown:27,chapter:4,description:'下一球飛行中突然轉向'},
- mark:{name:'連擊標記',icon:'📍',cooldown:25,chapter:4,description:'命中後標記敵人，連續命中可縮短冷卻'},
- passfast:{name:'快速傳導',icon:'🔄',cooldown:22,chapter:4,description:'4秒內提高傳球速度'},
- decoy:{name:'殘影替身',icon:'👤',cooldown:27,chapter:5,description:'留下吸引瞄準的短暫殘影'},
- swap:{name:'瞬間轉位',icon:'🔀',cooldown:32,chapter:5,description:'與附近同場隊友交換位置'},
- outercall:{name:'外場號令',icon:'📢',cooldown:25,chapter:5,description:'外場隊友優先接應3秒'},
- combo:{name:'雙人連攜',icon:'✨',cooldown:30,chapter:5,description:'下一次傳球成功後強化雙方的下一球'}
+ shield:{name:'守護屏障',icon:'🛡',cooldown:24,chapter:1,description:'展開1.8秒護盾，擋下一次正面來球'},
+ power:{name:'強襲蓄力',icon:'🔥',cooldown:18,chapter:1,description:'4秒內的下一次投球速度提高12%'},
+ relay:{name:'接應號令',icon:'🔗',cooldown:20,chapter:1,description:'下一次傳球接應更穩，接球者下一球加速'},
+ evade:{name:'幻影閃步',icon:'💨',cooldown:16,chapter:2,description:'依搖桿方向迅速位移，躲開來球'},
+ aim:{name:'精準鎖定',icon:'🎯',cooldown:22,chapter:2,description:'下一球飛行初段可小幅修正瞄準角度'},
+ break:{name:'破盾投球',icon:'🪓',cooldown:26,chapter:3,description:'下一球可額外削減一次敵方護盾防護'},
+ counter:{name:'反擊架勢',icon:'⚔️',cooldown:25,chapter:3,description:'1秒內擋下攻擊後，下一球獲得加成'},
+ teamguard:{name:'團隊防線',icon:'🏰',cooldown:28,chapter:3,description:'附近兩名隊友2.5秒內更容易接住球'},
+ curve:{name:'迴旋投球',icon:'🌀',cooldown:24,chapter:4,description:'下一次投球在空中緩緩彎曲'},
+ passfast:{name:'快速傳導',icon:'🔄',cooldown:22,chapter:4,description:'4秒內提高傳球速度與節奏'},
+ decoy:{name:'殘影替身',icon:'👤',cooldown:27,chapter:5,description:'在原地留下短暫殘影，干擾敵方瞄準'},
+ outercall:{name:'外場號令',icon:'📢',cooldown:25,chapter:5,description:'外場隊友3秒內積極接應與進攻'}
 });
 // V4.88: keep each of the four slots, including intentionally empty slots.
 const ADV_LOADOUT_KEY='dodgeballAdvLoadoutV489_';
@@ -2240,8 +2234,24 @@ function advRenderBrief(c){
  const dock=document.createElement('div');dock.className='adv-shop-dock';
  const dockHeader=document.createElement('div');dockHeader.className='adv-shop-dock-header';
  const count=document.createElement('strong'),clear=document.createElement('button');clear.type='button';clear.className='adv-shop-clear';clear.textContent='全部卸下';
+ const random=document.createElement('button');random.type='button';random.className='adv-shop-clear adv-shop-random';random.textContent='🎲 隨機搭配';random.setAttribute('aria-label','從目前章節已解鎖技能中隨機裝備，不重複');
+ const dockActions=document.createElement('div');dockActions.className='adv-shop-dock-actions';
  clear.onclick=()=>{advBriefDraft=[null,null,null,null];advBriefActiveSlot=null;message='全部技能已卸下，可以直接開始比賽';refresh();};
- dockHeader.append(count,clear);
+ random.onclick=()=>{
+  // Randomize only chapter-eligible skills. Never fill locked slots or equip duplicates.
+  const previous=advBriefDraft.slice(0,n).join('|');let shuffled=[];
+  for(let attempt=0;attempt<5;attempt++){
+   shuffled=eligible.slice();
+   for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+   if(shuffled.slice(0,n).join('|')!==previous)break;
+  }
+  advBriefDraft=Array.from({length:4},(_,i)=>i<n?(shuffled[i]||null):null);
+  advBriefActiveSlot=null;
+  advBriefPreview=advBriefDraft[0]||eligible[0]||null;
+  advBriefCategory=advBriefPreview?advSkillCategory(advBriefPreview):'attack';
+  message='已隨機配置 '+advBriefDraft.filter(Boolean).length+' 種技能；可以再手動替換或卸下';refresh();
+ };
+ dockActions.append(random,clear);dockHeader.append(count,dockActions);
  const slots=document.createElement('div');slots.className='adv-shop-slots';
  const status=document.createElement('div');status.className='adv-shop-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  dock.append(dockHeader,slots,status);root.append(title,filters,catalog,detail,dock);
@@ -2390,7 +2400,7 @@ function showMissionBrief(id,origin='select'){
   twin:'雙生交錯、雙生護影、幻影連攜。',polar:'磁極突擊、電磁折射、雙極磁場。',mirror:'鏡像折步、影球折返、幻影連攜。'
  };entries.push(['Boss 技能',details[c.bossKind]||'專屬能力']);}
  if(c.phantomCombo)entries.push(['雙人連攜','指定隊友完成傳球後，強化下一球。']);
- if(IRON_FIELD_STAGES.has(c.id))entries.push(['鋼壁干擾','雙方內場生效；每18秒循環，啟動11秒。']);if(ECHO_FIELD_STAGES.has(c.id))entries.push(['鏡像折返',`雙方內場生效；每${c.chapter===7?10:12}秒反轉偏折方向。`]);if(PHANTOM_RELAY_STAGES.has(c.id))entries.push(['幻影接應區','敵方接應圈內接球，連攜延長至7秒。']);if(MAGNET_FIELD_STAGES.has(c.id))entries.push(['雙極磁場',`雙方內場生效；每${c.chapter===6?14:18}秒切換磁極。`]);if(RUNE_FIELD_STAGES.has(c.id))entries.push(['符文緩速區','雙方內場生效；每24秒循環，啟動16秒、休止8秒。']);
+ if(IRON_FIELD_STAGES.has(c.id))entries.push(['鋼鐵防線','全場防線每18秒循環；啟動11秒時投球會減速。']);if(ECHO_FIELD_STAGES.has(c.id))entries.push(['鏡面折射','每10秒切換方向；每球最多偏折一次。']);if(PHANTOM_FIELD_STAGES.has(c.id))entries.push(['幻影殘像區','紫色區域每16秒啟動11秒；雙方在區內接球稍難，並顯示殘影。']);if(PHANTOM_RELAY_STAGES.has(c.id))entries.push(['幻影接應圈','敵方接應圈內接球，連攜延長至7秒。']);if(MAGNET_FIELD_STAGES.has(c.id))entries.push(['雙極磁場','每14秒切換磁極，投球向不同方向偏移。']);if(RUNE_FIELD_STAGES.has(c.id))entries.push(['數字符文','每24秒循環；啟動16秒使投球偏移並減速。']);
  if(c.phantomPartner)entries.push(['雙生護影','連結隊友同在內場時生效。']);
  if(c.eliteAbilities?.length){const skillNames=[...new Set(c.eliteAbilities.map(a=>a.name))];entries.push(['特殊技能',skillNames.join('、')]);}
  if(c.adventure&&FIELD_WIND_STAGES[c.id])entries.push(['風場',`雙方投球受風影響；每${FIELD_WIND_STAGES[c.id].cycle}秒改變風向與風力。`]);
@@ -3045,10 +3055,12 @@ const FIELD_WIND_STAGES={
 let windFieldNodes=null,windFieldFloor=null,windNeonBorder=null,windFieldVisual=null,adventureTethers=null,phantomPadNodes=[],terrainVisual=null;
 // V4.38: Two visible relay zones in the late Phantom League, only in adventure.
 const PHANTOM_RELAY_STAGES=new Set(['5-7','5-8']);
-const IRON_FIELD_STAGES=new Set(['1-4','1-8']);
-const ECHO_FIELD_STAGES=new Set(['5-4','5-7','5-8','7-1','7-2','7-3','7-4','7-5','7-6','7-7','7-8']);
-const MAGNET_FIELD_STAGES=new Set(['3-3','3-5','3-6','3-8','6-1','6-2','6-3','6-4','6-5','6-6','6-7','6-8']);
-const RUNE_FIELD_STAGES=new Set(['4-3','4-6','4-7','4-8']);
+const IRON_FIELD_STAGES=new Set(Array.from({length:8},(_,i)=>'3-'+(i+1)));
+const RUNE_FIELD_STAGES=new Set(Array.from({length:8},(_,i)=>'4-'+(i+1)));
+const PHANTOM_FIELD_STAGES=new Set(Array.from({length:8},(_,i)=>'5-'+(i+1)));
+const MAGNET_FIELD_STAGES=new Set(Array.from({length:8},(_,i)=>'6-'+(i+1)));
+const ECHO_FIELD_STAGES=new Set(Array.from({length:8},(_,i)=>'7-'+(i+1)));
+// The two final phantom levels keep their existing tactical relay pads.
 // V4.66: each active arena is a court-wide condition, not a 150px middle trigger.
 // Strongest interactions happen near the central lane, but both halves remain active.
 function terrainZoneStrength(x,y){
@@ -3057,7 +3069,7 @@ function terrainZoneStrength(x,y){
  return .60+.40*center;
 }
 // Visuals must be constructed while the stage is selected, BEFORE missionStart() sets modeActive.
-function adventureFieldType(){if(!modeStage?.adventure)return null;if(IRON_FIELD_STAGES.has(modeStage.id))return 'iron';if(ECHO_FIELD_STAGES.has(modeStage.id))return 'echo';if(MAGNET_FIELD_STAGES.has(modeStage.id))return 'magnet';if(RUNE_FIELD_STAGES.has(modeStage.id))return 'rune';return null;}
+function adventureFieldType(){if(!modeStage?.adventure)return null;if(IRON_FIELD_STAGES.has(modeStage.id))return 'iron';if(ECHO_FIELD_STAGES.has(modeStage.id))return 'echo';if(MAGNET_FIELD_STAGES.has(modeStage.id))return 'magnet';if(RUNE_FIELD_STAGES.has(modeStage.id))return 'rune';if(PHANTOM_FIELD_STAGES.has(modeStage.id))return 'phantom';return null;}
 // Magnet reverses polarity every 24s; rune sealing rests for 8s after every 20s.
 // Both are entirely deterministic and apply to either team's thrown balls.
 let terrainSampleKey='',terrainSample=null;
@@ -3066,11 +3078,13 @@ function adventureTerrainPhase(){
  const key=modeStage.id+'|'+now+'|'+remaining;
  if(key===terrainSampleKey)return terrainSample;
  const elapsed=Math.max(0,(missionStartRemaining||0)-remaining);
- terrainSample=kind==='magnet'?{kind,polarity:Math.floor(elapsed/(modeStage?.chapter===6?14:18))%2===0?1:-1,active:true}:kind==='rune'?{kind,polarity:0,active:elapsed%24<16}:kind==='iron'?{kind,polarity:0,active:elapsed%18<11}:{kind,polarity:Math.floor(elapsed/(modeStage?.chapter===7?10:12))%2===0?1:-1,active:true};
+ terrainSample=kind==='magnet'?{kind,polarity:Math.floor(elapsed/14)%2===0?1:-1,active:true}:kind==='rune'?{kind,polarity:0,active:elapsed%24<16}:kind==='iron'?{kind,polarity:0,active:elapsed%18<11}:kind==='phantom'?{kind,polarity:0,active:elapsed%16<11}:{kind,polarity:Math.floor(elapsed/10)%2===0?1:-1,active:true};
  terrainSampleKey=key;return terrainSample;
 }
 
 
+const PHANTOM_FIELD_CENTERS=[{x:406,y:270},{x:406,y:430},{x:694,y:270},{x:694,y:430}];
+function phantomFieldInside(x,y){return PHANTOM_FIELD_CENTERS.some(z=>(x-z.x)*(x-z.x)+(y-z.y)*(y-z.y)<78*78);}
 const PHANTOM_RELAY_PADS=[{x:690,y:258,r:94},{x:690,y:446,r:94}];
 function phantomRelayPad(p){
  if(!p||!modeActive||!modeStage?.adventure||!PHANTOM_RELAY_STAGES.has(modeStage.id)||p.team!=='orange'||p.zone!=='inner')return -1;
@@ -3146,6 +3160,7 @@ function updateAdventureStageFx(){
    const active=phase.active!==false;
    const palette=phase.kind==='iron'?{on:'#efad53',off:'#56768a'}:
      phase.kind==='rune'?{on:'#a36be9',off:'#506779'}:
+     phase.kind==='phantom'?{on:'#9f7cde',off:'#506779'}:
      phase.kind==='magnet'?{on:phase.polarity===1?'#ffbd73':'#72c9eb',off:'#647a88'}:
      {on:phase.polarity===1?'#cc82fa':'#7dd2d8',off:'#66798d'};
    // Instead of a sudden snap, blend light and color during an actual state change.
@@ -3219,6 +3234,10 @@ function updateAdventureStageFx(){
      const scale=.82+.18*light+.08*changePulse;
      setVisualAttr(g.node,'opacity',fieldMix(.08,.48+.26*pulse,light).toFixed(2));
      setVisualAttr(g.node,'transform',`translate(${g.x} ${g.y}) rotate(${g.rotation.toFixed(1)}) scale(${scale.toFixed(3)})`);
+    }else if(g.style==='phantom'){
+     setVisualAttr(g.node,'stroke-opacity',fieldMix(.09,.43+.16*pulse,light).toFixed(2));
+     setVisualAttr(g.node,'fill-opacity',fieldMix(.003,.07,light).toFixed(3));
+     setVisualAttr(g.node,'stroke-dashoffset',(-now*16*(g.i%2?-1:1)).toFixed(1));
     }else if(g.style==='echo'){
      // The ghost contour crosses smoothly as the field flips every 12 seconds.
      const ghostColor=fieldHexMix('#79ecf0','#e5a8ff',v.pole);
@@ -4461,7 +4480,7 @@ function setCourtTheme(name){courtThemeName=COURT_THEMES[name]?name:'gym';
  updateCourtThemeControl();
  if(players.length&&ball)drawStatic();
 }
-function drawStatic(){const th=COURT_THEMES[courtThemeName];classicCanvas.style.display=modeStage||!classicCtx?'none':'block';svg.replaceChildren();playerNodes.clear();
+function drawStatic(){const th=COURT_THEMES[courtThemeName];classicCanvas.style.display=!classicCtx?'none':'block';svg.replaceChildren();playerNodes.clear();
  el('rect',{x:0,y:0,width:1100,height:690,rx:16,fill:th.background});
  // Theme patterns are intentionally stronger in V4.09 so stage changes are easier to notice.
  if(courtThemeName==='gym'){for(let y=105;y<608;y+=27)el('line',{x1:120,y1:y,x2:980,y2:y,stroke:th.texture,'stroke-width':1.2,opacity:.34});}
@@ -4537,7 +4556,7 @@ function drawStatic(){const th=COURT_THEMES[courtThemeName];classicCanvas.style.
  const fieldType=modeStage?.adventure?adventureFieldType():null;
  if(fieldType){
   const arena=el('g',{'pointer-events':'none'});
-  const color=fieldType==='iron'?'#efad53':fieldType==='magnet'?'#ffbd73':fieldType==='echo'?'#cc82fa':'#a36be9';
+  const color=fieldType==='iron'?'#efad53':fieldType==='magnet'?'#ffbd73':fieldType==='echo'?'#7fe7f0':fieldType==='phantom'?'#c49fff':'#a36be9';
   // Court-wide color layer exists from initial court construction.
   // It is beneath the player token layer, and visibly changes on field-state transitions.
   const floorTint=el('rect',{x:268,y:167,width:564,height:366,rx:5,fill:color,'fill-opacity':'.33','pointer-events':'none'},arena);
@@ -4571,6 +4590,11 @@ function drawStatic(){const th=COURT_THEMES[courtThemeName];classicCanvas.style.
     el('circle',{r:46,fill:'none',stroke:'#dfabff','stroke-width':3.3,'stroke-dasharray':'9 10'},glyph);
     el('path',{d:'M 0 -35 L 30 19 L -30 19 Z',fill:'none',stroke:'#efcfff','stroke-width':2.6},glyph);
     fieldGlyphs.push({node:glyph,style:'rune',i,x,y});
+   }
+  }else if(fieldType==='phantom'){
+   for(const [i,z] of PHANTOM_FIELD_CENTERS.entries()){
+    const halo=el('circle',{cx:z.x,cy:z.y,r:78,fill:'#b78be7','fill-opacity':'.025',stroke:'#e4bfff','stroke-width':3,'stroke-dasharray':'13 10','stroke-opacity':'.48','pointer-events':'none'},arena);
+    fieldGlyphs.push({node:halo,style:'phantom',i});
    }
   }else if(fieldType==='echo'){
    // Mirror the contour about x=550. Opposite curvature makes the two halves
@@ -4651,9 +4675,12 @@ function drawStatic(){const th=COURT_THEMES[courtThemeName];classicCanvas.style.
    playerNodes.set(p.id,{g,sel,base,facing,label,tag,role,hit});
    continue;
   }
-  let g=el('g',{'data-p':p.id,style:'cursor:grab'},tokens);let ghost2=el('circle',{r:14.6,fill:p.team==='blue'?'#53a9dc':'#efb16d',opacity:0},g);let ghost1=el('circle',{r:15.2,fill:p.team==='blue'?'#2f8ac1':'#e39a51',opacity:0},g);let windGhost=el('circle',{r:16,fill:'#52e5cf',stroke:'#b4fff0','stroke-width':3,opacity:0,'pointer-events':'none'},g);let windGather=el('circle',{r:30,fill:'none',stroke:'#96fff0','stroke-width':3,opacity:0,'pointer-events':'none'},g);let bossAura=el('circle',{r:24,fill:'none',stroke:'#ffd46b','stroke-width':3.2,opacity:0},g);let bossCore=el('circle',{r:19,fill:'#8fdcff',opacity:0},g);let bossCrown=el('path',{d:'M -11 -19 L -5 -11 L 0 -18 L 5 -11 L 11 -19 L 11 -10 L -11 -10 Z',fill:'#ffd65e',stroke:'#fff2ba','stroke-width':1.5,opacity:0},g);let bossStripe=el('path',{d:'M -12 -6 L -5 -13 L 0 -8 L 5 -13 L 12 -6',fill:'none',stroke:'#f6d466','stroke-width':2,opacity:0},g);let bossCrack=el('path',{d:'M -20 -20 L -9 -10 L -15 1 L -4 10 M 18 -18 L 7 -8 L 15 5 L 5 17',fill:'none',stroke:'#ffe4a2','stroke-width':2.8,'stroke-linecap':'round',opacity:0},g);let bossDizzy=el('g',{opacity:0},g);for(let j=0;j<3;j++){const a=j*Math.PI*2/3;el('path',{d:'M 0 -5 L 1.5 -1.5 L 5 0 L 1.5 1.5 L 0 5 L -1.5 1.5 L -5 0 L -1.5 -1.5 Z',fill:'#ffe57a',stroke:'#fff5c8','stroke-width':.6,transform:`translate(${Math.cos(a)*26} ${Math.sin(a)*10-27})`},bossDizzy);}let bossHpGroup=el('g',{'pointer-events':'none',opacity:0},g);let bossHpBg=el('rect',{x:-25,y:-43,width:50,height:9,rx:3,fill:'#1c2639',stroke:'#edf5ff','stroke-width':1.3},bossHpGroup);let bossHpCells=[];for(let h=0;h<4;h++)bossHpCells.push(el('rect',{x:-22+h*11.4,y:-40,width:9.8,height:3.4,rx:1,fill:'#ffcd67',opacity:0},bossHpGroup));let bossFloat=t(0,-36,'',12,'#fff5b0',g);bossFloat.setAttribute('stroke','#1a2739');bossFloat.setAttribute('stroke-width','2.5');bossFloat.setAttribute('paint-order','stroke');bossFloat.setAttribute('font-weight','900');bossFloat.setAttribute('pointer-events','none');bossFloat.setAttribute('opacity',0);let attackAura=el('circle',{r:19,fill:'none',stroke:'#ff9e36','stroke-width':3.6,opacity:0},g);let attackFlame1=el('circle',{cx:14,cy:-9,r:4.5,fill:'#ffca55',opacity:0},g);let attackFlame2=el('circle',{cx:18,cy:-2,r:3.2,fill:'#ff7c3a',opacity:0},g);let sel=el('circle',{r:21,fill:'none',stroke:'#f8c951','stroke-width':4,opacity:0},g);el('ellipse',{cx:1,cy:4,rx:17,ry:16,fill:'#1b3b53',opacity:.16},g);let shield=el('path',{d:'M 0 -18 Q 15 -13 14 1 Q 13 16 0 20 Q -13 16 -14 1 Q -15 -13 0 -18 Z',fill:'#8ed1ff',stroke:'#d9f1ff','stroke-width':2,opacity:0},g);let motionRing=el('ellipse',{cx:0,cy:4,rx:16,ry:15,fill:'none',stroke:p.team==='blue'?'#64b3de':'#f3c184','stroke-width':2.4,opacity:0},g);let elitePlate=el('path',{d:'',fill:'#4b7d7c',stroke:'#f1fff7','stroke-width':1.8,opacity:0,'pointer-events':'none'},g);
+  let g=el('g',{'data-p':p.id,style:'cursor:grab'},tokens);let ghost2=el('circle',{r:14.6,fill:p.team==='blue'?'#53a9dc':'#efb16d',opacity:0},g);let ghost1=el('circle',{r:15.2,fill:p.team==='blue'?'#2f8ac1':'#e39a51',opacity:0},g);let windGhost=el('circle',{r:16,fill:'#52e5cf',stroke:'#b4fff0','stroke-width':3,opacity:0,'pointer-events':'none'},g);let windGather=el('circle',{r:30,fill:'none',stroke:'#96fff0','stroke-width':3,opacity:0,'pointer-events':'none'},g);let bossAura=el('circle',{r:24,fill:'none',stroke:'#ffd46b','stroke-width':3.2,opacity:0},g);let bossCore=el('circle',{r:19,fill:'#8fdcff',opacity:0},g);let bossCrown=el('path',{d:'M -11 -19 L -5 -11 L 0 -18 L 5 -11 L 11 -19 L 11 -10 L -11 -10 Z',fill:'#ffd65e',stroke:'#fff2ba','stroke-width':1.5,opacity:0},g);let bossStripe=el('path',{d:'M -12 -6 L -5 -13 L 0 -8 L 5 -13 L 12 -6',fill:'none',stroke:'#f6d466','stroke-width':2,opacity:0},g);let bossCrack=el('path',{d:'M -20 -20 L -9 -10 L -15 1 L -4 10 M 18 -18 L 7 -8 L 15 5 L 5 17',fill:'none',stroke:'#ffe4a2','stroke-width':2.8,'stroke-linecap':'round',opacity:0},g);let bossDizzy=el('g',{opacity:0},g);for(let j=0;j<3;j++){const a=j*Math.PI*2/3;el('path',{d:'M 0 -5 L 1.5 -1.5 L 5 0 L 1.5 1.5 L 0 5 L -1.5 1.5 L -5 0 L -1.5 -1.5 Z',fill:'#ffe57a',stroke:'#fff5c8','stroke-width':.6,transform:`translate(${Math.cos(a)*26} ${Math.sin(a)*10-27})`},bossDizzy);}let bossHpGroup=el('g',{'pointer-events':'none',opacity:0},g);let bossHpBg=el('rect',{x:-25,y:-43,width:50,height:9,rx:3,fill:'#1c2639',stroke:'#edf5ff','stroke-width':1.3},bossHpGroup);let bossHpCells=[];for(let h=0;h<4;h++)bossHpCells.push(el('rect',{x:-22+h*11.4,y:-40,width:9.8,height:3.4,rx:1,fill:'#ffcd67',opacity:0},bossHpGroup));let bossFloat=t(0,-36,'',12,'#fff5b0',g);bossFloat.setAttribute('stroke','#1a2739');bossFloat.setAttribute('stroke-width','2.5');bossFloat.setAttribute('paint-order','stroke');bossFloat.setAttribute('font-weight','900');bossFloat.setAttribute('pointer-events','none');bossFloat.setAttribute('opacity',0);let attackAura=el('circle',{r:19,fill:'none',stroke:'#ff9e36','stroke-width':3.6,opacity:0},g);let attackFlame1=el('circle',{cx:14,cy:-9,r:4.5,fill:'#ffca55',opacity:0},g);let attackFlame2=el('circle',{cx:18,cy:-2,r:3.2,fill:'#ff7c3a',opacity:0},g);let sel=el('circle',{r:21,fill:'none',stroke:'#f8c951','stroke-width':4,opacity:0},g);const coreShadow=el('ellipse',{cx:1,cy:4,rx:17,ry:16,fill:'#1b3b53',opacity:.16},g);if(classicCtx)coreShadow.style.opacity='0';let shield=el('path',{d:'M 0 -18 Q 15 -13 14 1 Q 13 16 0 20 Q -13 16 -14 1 Q -15 -13 0 -18 Z',fill:'#8ed1ff',stroke:'#d9f1ff','stroke-width':2,opacity:0},g);let motionRing=el('ellipse',{cx:0,cy:4,rx:16,ry:15,fill:'none',stroke:p.team==='blue'?'#64b3de':'#f3c184','stroke-width':2.4,opacity:0},g);let elitePlate=el('path',{d:'',fill:'#4b7d7c',stroke:'#f1fff7','stroke-width':1.8,opacity:0,'pointer-events':'none'},g);
  let base=el('circle',{r:15,fill:p.team==='blue'?'#246da1':'#d88c37',stroke:'#fff','stroke-width':2.2},g);
- let eliteEmblem=el('path',{d:'',fill:'none',stroke:'#fff','stroke-width':2.3,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let facing=el('path',{d:'M 13.5 -11.5 A 18 18 0 0 1 13.5 11.5',fill:'none',stroke:'#34d8a2','stroke-width':4.3,'stroke-linecap':'round'},g);let label=t(0,5.2,p.num,14.5,'#fff',g);let tag=el('rect',{x:-18,y:16,width:36,height:13,rx:4.5,fill:'#263c4d'},g);let role=t(0,26,roleNames[p.role],9.5,'white',g);let fortressAura=el('circle',{r:26,fill:'#ffef91','fill-opacity':.10,stroke:'#ffe56e','stroke-width':6,opacity:0,'pointer-events':'none'},g);let eliteRing=el('circle',{r:20.2,fill:'none',stroke:'#78ffe6','stroke-width':3.1,opacity:0,'pointer-events':'none'},g);let eliteSig=el('path',{d:'',stroke:'#fff','stroke-width':1.9,fill:'none',opacity:0,'pointer-events':'none'},g);let dodgeRing=el('ellipse',{cx:0,cy:0,rx:23,ry:11,fill:'none',stroke:'#89fff2','stroke-width':2.4,opacity:0,'pointer-events':'none'},g);let dodgeMark=el('path',{d:'',fill:'none',stroke:'#d5fffb','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let dodgeSpark1=el('circle',{r:3.2,fill:'#dffffb',opacity:0,'pointer-events':'none'},g);let dodgeSpark2=el('circle',{r:3.2,fill:'#dffffb',opacity:0,'pointer-events':'none'},g);let supportHalo=el('circle',{r:31,fill:'none',stroke:'#ffe4a7','stroke-width':2.2,'stroke-dasharray':'5 6',opacity:0,'pointer-events':'none'},g);let supportHalo2=el('circle',{r:25,fill:'none',stroke:'#fff1c8','stroke-width':1.6,'stroke-dasharray':'2 7',opacity:0,'pointer-events':'none'},g);let supportMark=el('path',{d:'',fill:'none',stroke:'#fff6c2','stroke-width':2.1,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let supportLink=el('path',{d:'',fill:'none',stroke:'#fff1c8','stroke-width':1.9,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let supportOrb1=el('circle',{r:3.3,fill:'#fff4d1',opacity:0,'pointer-events':'none'},g);let supportOrb2=el('circle',{r:3.3,fill:'#fff4d1',opacity:0,'pointer-events':'none'},g);let supportOrb3=el('circle',{r:3.3,fill:'#fff4d1',opacity:0,'pointer-events':'none'},g);let eliteFloat=t(0,-34,'',10,'#c9fff2',g);eliteFloat.setAttribute('stroke','#172d3b');eliteFloat.setAttribute('stroke-width','2');eliteFloat.setAttribute('paint-order','stroke');eliteFloat.setAttribute('opacity',0);let missionTargetMark=el('circle',{r:21.5,fill:'none',stroke:'#12dbcb','stroke-width':3.7,opacity:0,'pointer-events':'none'},g);let hit=el('circle',{r:18,fill:'none',stroke:'#e3504a','stroke-width':2.8,opacity:0},g);let tacticMark=el('circle',{r:23,fill:'none',stroke:p.team==='orange'?'#ec9c2f':'#65b8fa','stroke-width':2.4,'stroke-dasharray':'5 4',opacity:0,'pointer-events':'none'},g);let blockMark=el('circle',{r:27,fill:'none',stroke:'#ed7955','stroke-width':3,'stroke-dasharray':'2 5',opacity:0,'pointer-events':'none'},g);playerNodes.set(p.id,{g,ghost1,ghost2,windGhost,windGather,bossAura,bossCore,bossCrown,bossStripe,bossCrack,bossDizzy,bossFloat,bossHpGroup,bossHpCells,attackAura,attackFlame1,attackFlame2,shield,sel,base,motionRing,facing,label,tag,role,hit,fortressAura,eliteRing,eliteSig,dodgeRing,dodgeMark,dodgeSpark1,dodgeSpark2,supportHalo,supportHalo2,supportMark,supportLink,supportOrb1,supportOrb2,supportOrb3,elitePlate,eliteEmblem,eliteFloat,missionTargetMark,tacticMark,blockMark});}
+ let eliteEmblem=el('path',{d:'',fill:'none',stroke:'#fff','stroke-width':2.3,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let facing=el('path',{d:'M 13.5 -11.5 A 18 18 0 0 1 13.5 11.5',fill:'none',stroke:'#34d8a2','stroke-width':4.3,'stroke-linecap':'round'},g);let label=t(0,5.2,p.num,14.5,'#fff',g);let tag=el('rect',{x:-18,y:16,width:36,height:13,rx:4.5,fill:'#263c4d'},g);let role=t(0,26,roleNames[p.role],9.5,'white',g);let fortressAura=el('circle',{r:26,fill:'#ffef91','fill-opacity':.10,stroke:'#ffe56e','stroke-width':6,opacity:0,'pointer-events':'none'},g);let eliteRing=el('circle',{r:20.2,fill:'none',stroke:'#78ffe6','stroke-width':3.1,opacity:0,'pointer-events':'none'},g);let eliteSig=el('path',{d:'',stroke:'#fff','stroke-width':1.9,fill:'none',opacity:0,'pointer-events':'none'},g);let dodgeRing=el('ellipse',{cx:0,cy:0,rx:23,ry:11,fill:'none',stroke:'#89fff2','stroke-width':2.4,opacity:0,'pointer-events':'none'},g);let dodgeMark=el('path',{d:'',fill:'none',stroke:'#d5fffb','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let dodgeSpark1=el('circle',{r:3.2,fill:'#dffffb',opacity:0,'pointer-events':'none'},g);let dodgeSpark2=el('circle',{r:3.2,fill:'#dffffb',opacity:0,'pointer-events':'none'},g);let supportHalo=el('circle',{r:31,fill:'none',stroke:'#ffe4a7','stroke-width':2.2,'stroke-dasharray':'5 6',opacity:0,'pointer-events':'none'},g);let supportHalo2=el('circle',{r:25,fill:'none',stroke:'#fff1c8','stroke-width':1.6,'stroke-dasharray':'2 7',opacity:0,'pointer-events':'none'},g);let supportMark=el('path',{d:'',fill:'none',stroke:'#fff6c2','stroke-width':2.1,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let supportLink=el('path',{d:'',fill:'none',stroke:'#fff1c8','stroke-width':1.9,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0,'pointer-events':'none'},g);let supportOrb1=el('circle',{r:3.3,fill:'#fff4d1',opacity:0,'pointer-events':'none'},g);let supportOrb2=el('circle',{r:3.3,fill:'#fff4d1',opacity:0,'pointer-events':'none'},g);let supportOrb3=el('circle',{r:3.3,fill:'#fff4d1',opacity:0,'pointer-events':'none'},g);let eliteFloat=t(0,-34,'',10,'#c9fff2',g);eliteFloat.setAttribute('stroke','#172d3b');eliteFloat.setAttribute('stroke-width','2');eliteFloat.setAttribute('paint-order','stroke');eliteFloat.setAttribute('opacity',0);let missionTargetMark=el('circle',{r:21.5,fill:'none',stroke:'#12dbcb','stroke-width':3.7,opacity:0,'pointer-events':'none'},g);let hit=el('circle',{r:18,fill:'none',stroke:'#e3504a','stroke-width':2.8,opacity:0},g);let tacticMark=el('circle',{r:23,fill:'none',stroke:p.team==='orange'?'#ec9c2f':'#65b8fa','stroke-width':2.4,'stroke-dasharray':'5 4',opacity:0,'pointer-events':'none'},g);let blockMark=el('circle',{r:27,fill:'none',stroke:'#ed7955','stroke-width':3,'stroke-dasharray':'2 5',opacity:0,'pointer-events':'none'},g);
+  // V5.02: Adventure core sprites use Canvas. Keep SVG hit targets, boss/skill FX, and all scripted state.
+  if(classicCtx){for(const node of [base,facing,label,tag,role])node.style.opacity='0';}
+  playerNodes.set(p.id,{g,ghost1,ghost2,windGhost,windGather,bossAura,bossCore,bossCrown,bossStripe,bossCrack,bossDizzy,bossFloat,bossHpGroup,bossHpCells,attackAura,attackFlame1,attackFlame2,shield,sel,base,motionRing,facing,label,tag,role,hit,fortressAura,eliteRing,eliteSig,dodgeRing,dodgeMark,dodgeSpark1,dodgeSpark2,supportHalo,supportHalo2,supportMark,supportLink,supportOrb1,supportOrb2,supportOrb3,elitePlate,eliteEmblem,eliteFloat,missionTargetMark,tacticMark,blockMark});}
  trailLayer=el('g',{'pointer-events':'none'});if(!modeStage&&classicCtx)trailLayer.style.display='none';
  trailDots=[];for(let k=0;k<9;k++){let dot=el('circle',{r:5,fill:'#ffffff',opacity:0},trailLayer);trailDots.push(dot);}
  fxLayer=el('g',{'pointer-events':'none'});effects=[];
@@ -4812,6 +4839,27 @@ function renderClassicSvgFallback(){
   if(aimNodes.power.textContent!==powerLabel)aimNodes.power.textContent=powerLabel;
  }
 }
+// V5.01: Keep the static numeral, role tag, body and player shadow in a
+// reusable bitmap. A phone otherwise redraws ~28 texts and many shapes on
+// every refresh. The facing ring, selection, and ball remain live at 60 FPS.
+const classicSpriteCache=new Map();
+function getClassicPlayerSprite(p){
+ const key=[p.team,p.num,p.role].join('|');
+ const cached=classicSpriteCache.get(key);if(cached)return cached;
+ const spr=document.createElement('canvas'),pixelRatio=2;
+ spr.width=112;spr.height=124;
+ const c=spr.getContext('2d');if(!c)return null;
+ c.scale(pixelRatio,pixelRatio);c.translate(28,24);
+ canvasCircle(c,1,4,16,'rgba(27,59,83,.16)');
+ canvasCircle(c,0,0,15,p.team==='blue'?'#246da1':'#d88c37','#ffffff',2.2);
+ c.textAlign='center';c.textBaseline='alphabetic';c.font='700 14.5px "Microsoft JhengHei",sans-serif';c.fillStyle='#ffffff';c.fillText(String(p.num),0,5.2);
+ if(p.role!=='none'){
+  c.fillStyle='#263c4d';c.beginPath();c.roundRect(-18,16,36,13,4.5);c.fill();
+  c.fillStyle='#ffffff';c.font='700 9.5px "Microsoft JhengHei",sans-serif';c.fillText(roleNames[p.role]||'',0,26);
+ }
+ classicSpriteCache.set(key,spr);
+ return spr;
+}
 function renderClassic(){
  if(!ballNode)return;
  if(!classicCtx||!sizeClassicCanvas())return renderClassicSvgFallback();
@@ -4841,14 +4889,10 @@ function renderClassic(){
    const pulse=flash?.5+.5*Math.sin(now*19):0;
    canvasCircle(ctx,0,0,flash?22+pulse*4:21,null,flash?'#ffe08c':'#f8c951',flash?4+pulse*2:4);
   }
-  canvasCircle(ctx,1,4,16,'rgba(27,59,83,.16)');
-  canvasCircle(ctx,0,0,15,p.team==='blue'?'#246da1':'#d88c37','#ffffff',2.2);
+  const sprite=getClassicPlayerSprite(p);
+  if(sprite)ctx.drawImage(sprite,-28,-24,56,62);
+  else{canvasCircle(ctx,1,4,16,'rgba(27,59,83,.16)');canvasCircle(ctx,0,0,15,p.team==='blue'?'#246da1':'#d88c37','#ffffff',2.2);}
   ctx.save();ctx.rotate(angle);ctx.beginPath();ctx.arc(0,0,18,-.705,.705);ctx.strokeStyle='#34d8a2';ctx.lineWidth=4.3;ctx.stroke();ctx.restore();
-  ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.font='700 14.5px "Microsoft JhengHei",sans-serif';ctx.fillStyle='#ffffff';ctx.fillText(String(p.num),0,5.2);
-  if(p.role!=='none'){
-   ctx.fillStyle='#263c4d';ctx.beginPath();ctx.roundRect(-18,16,36,13,4.5);ctx.fill();
-   ctx.fillStyle='#ffffff';ctx.font='700 9.5px "Microsoft JhengHei",sans-serif';ctx.fillText(roleNames[p.role]||'',0,26);
-  }
   if(pendingIds?.has(p.id))canvasCircle(ctx,0,0,18,null,'rgba(227,80,74,.9)',2.8);
   ctx.restore();
  }
@@ -4897,7 +4941,79 @@ function renderClassic(){
   ctx.strokeText(powerLabel,bx,by-29);ctx.fillText(powerLabel,bx,by-29);
  }
 }
-function render(){if(!modeActive){renderClassic();return;}if(!ballNode)return;if(modeActive){updateWindFieldDisplay();updateAdventureStageFx();}const attackOrigin=ball&&ball.origin?players.find(q=>q.id===ball.origin):null;const attackBall=ball.mode==='air'&&ball.kind==='throw';for(const p of players){let n=playerNodes.get(p.id);if(!n)continue;const moveX=p.x-(p.prevX??p.x),moveY=p.y-(p.prevY??p.y);const signatureFx=hasSignaturePlayerFx(p);const moving=signatureFx?Math.hypot(moveX,moveY):0;const activeSkillFx=now<(p.skillVisualUntil||0)?NAMED_SKILL_BY_NAME[p.skillVisualName]:null;const dodgeOn=signatureFx&&(((p.fxDodgeUntil||0)>now)||(p.act==='dodge'&&p.actUntil>now));if(dodgeOn&&moving>.18){const scale=Math.min(1,Math.max(.45,moving/2.6));const dodgeTint=activeSkillFx?.name==='符文側步'?'#c99cff':activeSkillFx?.name==='殘像替身'?'#a68cff':activeSkillFx?.name==='雙生殘像'?'#ffb7ed':'#6cf1ea';setVisualAttr(n.ghost1,'fill',dodgeTint);setVisualAttr(n.ghost2,'fill',activeSkillFx?.name==='雙生殘像'?'#ffd8f6':activeSkillFx?.name==='風行迴避'?'#cbfffb':dodgeTint);setVisualAttr(n.ghost1,'cx',(-moveX*3.4).toFixed(2));setVisualAttr(n.ghost1,'cy',(-moveY*3.4).toFixed(2));setVisualAttr(n.ghost2,'cx',(-moveX*6.2).toFixed(2));setVisualAttr(n.ghost2,'cy',(-moveY*6.2).toFixed(2));setVisualAttr(n.ghost1,'opacity',(0.30*scale).toFixed(2));setVisualAttr(n.ghost2,'opacity',(0.16*scale).toFixed(2));}else{setVisualAttr(n.ghost1,'opacity',0);setVisualAttr(n.ghost2,'opacity',0);}const attackActive=signatureFx&&(((p.attackFlashUntil||0)>now)||((ball.mode==='held'&&ball.owner===p.id)||(ball.mode==='air'&&ball.origin===p.id&&ball.kind==='throw')));if(attackActive){const pulse=.55+.45*Math.sin(now*18+(p.team==='blue'?0:1.5));setVisualAttr(n.attackAura,'r',(18.2+pulse*2.5).toFixed(2));setVisualAttr(n.attackAura,'opacity',(0.28+pulse*0.22).toFixed(2));setVisualAttr(n.attackFlame1,'opacity',(0.68+pulse*0.18).toFixed(2));setVisualAttr(n.attackFlame2,'opacity',(0.55+pulse*0.20).toFixed(2));setVisualAttr(n.attackFlame1,'cx',(13.5+pulse*3.2).toFixed(2));setVisualAttr(n.attackFlame1,'cy',(-9-pulse*1.3).toFixed(2));setVisualAttr(n.attackFlame2,'cx',(17.5+pulse*3.8).toFixed(2));setVisualAttr(n.attackFlame2,'cy',(-2+pulse*1.2).toFixed(2));}else{setVisualAttr(n.attackAura,'opacity',0);setVisualAttr(n.attackFlame1,'opacity',0);setVisualAttr(n.attackFlame2,'opacity',0);}let isBoss=false;
+
+// V5.02 adventure rendering: cache the frequently redrawn body, number and
+// class tag in Canvas, while keeping every special boss, field, skill and hit
+// effect in its original SVG implementation. This is deliberately reversible:
+// the existing SVG nodes still exist and all collision/selection logic stays.
+const adventureSpriteCache=new Map();
+function getAdventureSprite(p,n){
+ const fill=n.base.getAttribute('fill')||(p.team==='blue'?'#246da1':'#d88c37');
+ const stroke=n.base.getAttribute('stroke')||'#fff';
+ const role=roleNames[p.role]||'';
+ const unique=modeStage?.adventure&&p.team==='orange'?modeStage.eliteAbilities?.find(a=>a.num===p.num)?.kind||'':null;
+ const bossType=modeStage?.adventure&&p.team==='orange'&&p.num===modeStage.bossNum?(modeStage.bossKind||'commander'):'';
+ const key=[p.team,p.num,p.role,fill,stroke,unique,bossType,modeStage?.chapter||0].join('|');
+ let spr=adventureSpriteCache.get(key);if(spr)return spr;
+ spr=document.createElement('canvas');spr.width=112;spr.height=124;
+ const c=spr.getContext('2d');if(!c)return null;
+ c.scale(2,2);c.translate(28,24);
+ canvasCircle(c,1,4,16,'rgba(27,59,83,.16)');
+ canvasCircle(c,0,0,15,fill,stroke,2.2);
+ // V5.03: chapter-themed compact ornaments baked into the existing cached sprites.
+ // Fixed silhouettes improve recognition without introducing new animated SVG nodes.
+ if(unique){
+  const accents={mirage:'#e2afff',sidestep:'#9cf8f6',strike:'#ffe09a',guardcatch:'#f6ec97',relay:'#a0ffde'};
+  const a=accents[unique]||'#eafaff';c.strokeStyle=a;c.lineWidth=2.1;c.lineCap='round';
+  c.beginPath();
+  if(unique==='sidestep'){c.moveTo(-18,-8);c.lineTo(-11,-16);c.moveTo(18,8);c.lineTo(11,16);c.moveTo(-8,-19);c.lineTo(0,-24);c.lineTo(8,-19);}
+  else if(unique==='mirage'){c.moveTo(-17,-11);c.quadraticCurveTo(-24,0,-17,11);c.moveTo(17,-11);c.quadraticCurveTo(24,0,17,11);}
+  else if(unique==='strike'){c.moveTo(-13,-14);c.lineTo(-8,-21);c.lineTo(-3,-15);c.moveTo(13,-14);c.lineTo(8,-21);c.lineTo(3,-15);}
+  else if(unique==='guardcatch'){c.moveTo(-11,-14);c.lineTo(0,-22);c.lineTo(11,-14);c.moveTo(-13,12);c.lineTo(0,19);c.lineTo(13,12);}
+  else {c.moveTo(-19,-6);c.quadraticCurveTo(0,-22,19,-6);c.moveTo(-18,8);c.quadraticCurveTo(0,22,18,8);}
+  c.stroke();
+ }
+ if(bossType){
+  const bossColors={commander:'#ffe4a1',iron:'#ffdc7f',giant:'#ffda7b',mage:'#eec7ff',phantom:'#d1b6ff',twin:'#ffb9ee',polar:'#80f5f4',mirror:'#b8f5ff'};
+  c.strokeStyle=bossColors[bossType]||'#fff0a0';c.lineWidth=2;c.fillStyle='rgba(23,35,60,.58)';
+  c.beginPath();c.moveTo(-12,-15);c.lineTo(-13,-23);c.lineTo(-4,-19);c.lineTo(0,-27);c.lineTo(4,-19);c.lineTo(13,-23);c.lineTo(12,-15);c.closePath();c.fill();c.stroke();
+  if(bossType==='polar'){c.fillStyle='#ff9e77';c.fillRect(-8,-20,6,4);c.fillStyle='#79e9ff';c.fillRect(2,-20,6,4);}
+  else if(bossType==='mirror'){c.beginPath();c.moveTo(0,-25);c.lineTo(6,-18);c.lineTo(0,-12);c.lineTo(-6,-18);c.closePath();c.stroke();}
+  else if(bossType==='giant'||bossType==='iron'){c.beginPath();c.moveTo(-18,1);c.lineTo(-23,8);c.lineTo(-17,14);c.moveTo(18,1);c.lineTo(23,8);c.lineTo(17,14);c.stroke();}
+  else if(bossType==='mage'){c.beginPath();c.arc(0,-19,6,0,Math.PI*2);c.stroke();}
+  else if(bossType==='phantom'||bossType==='twin'){c.beginPath();c.arc(-6,-16,5,-1.3,1.5);c.stroke();c.beginPath();c.arc(6,-16,5,1.6,4.4);c.stroke();}
+ }
+
+ c.textAlign='center';c.textBaseline='alphabetic';c.font='700 14.5px "Microsoft JhengHei",sans-serif';
+ c.fillStyle='#ffffff';c.fillText(String(p.num),0,5.2);
+ if(p.role!=='none'){
+  c.fillStyle='#263c4d';c.beginPath();c.roundRect(-18,16,36,13,4.5);c.fill();
+  c.font='700 9.5px "Microsoft JhengHei",sans-serif';c.fillStyle='#ffffff';c.fillText(role,0,26);
+ }
+ // Limit persistent cache growth when special boss phases change colors.
+ if(adventureSpriteCache.size>140)adventureSpriteCache.clear();
+ adventureSpriteCache.set(key,spr);
+ return spr;
+}
+function renderAdventureCanvas(){
+ if(!classicCtx||!sizeClassicCanvas()||!modeActive)return;
+ const ctx=classicCtx;
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);
+ ctx.clearRect(0,0,classicCanvas.width,classicCanvas.height);ctx.restore();
+ ctx.lineCap='round';ctx.lineJoin='round';
+ for(const p of players){
+  const n=playerNodes.get(p.id);if(!n)continue;
+  ctx.save();ctx.translate(p.x,p.y);
+  const bossScale=(modeStage&&p.team==='orange'&&(p.num===modeStage.bossNum||p.id===bossHealth?.playerId))?1.3:1.19;
+  ctx.scale(bossScale,bossScale);
+  const sprite=getAdventureSprite(p,n);
+  if(sprite)ctx.drawImage(sprite,-28,-24,56,62);
+  ctx.save();ctx.rotate(p.angle||0);
+  ctx.beginPath();ctx.arc(0,0,18,-.705,.705);ctx.strokeStyle='#34d8a2';ctx.lineWidth=4.3;ctx.stroke();
+  ctx.restore();ctx.restore();
+ }
+}
+function render(){if(!modeActive){renderClassic();return;}if(!ballNode)return;if(modeActive){updateWindFieldDisplay();updateAdventureStageFx();}const attackOrigin=ball&&ball.origin?players.find(q=>q.id===ball.origin):null;const attackBall=ball.mode==='air'&&ball.kind==='throw';for(const p of players){let n=playerNodes.get(p.id);if(!n)continue;const moveX=p.x-(p.prevX??p.x),moveY=p.y-(p.prevY??p.y);const signatureFx=hasSignaturePlayerFx(p);const moving=signatureFx?Math.hypot(moveX,moveY):0;const activeSkillFx=now<(p.skillVisualUntil||0)?NAMED_SKILL_BY_NAME[p.skillVisualName]:null;const phantomActive=adventureFieldType()==='phantom'&&adventureTerrainPhase()?.active&&p.zone==='inner'&&phantomFieldInside(p.x,p.y);const dodgeOn=(signatureFx&&(((p.fxDodgeUntil||0)>now)||(p.act==='dodge'&&p.actUntil>now)))||phantomActive;if(dodgeOn&&(moving>.18||phantomActive)){const scale=Math.min(1,Math.max(.45,moving/2.6));const dodgeTint=phantomActive?'#cba9ff':activeSkillFx?.name==='符文側步'?'#c99cff':activeSkillFx?.name==='殘像替身'?'#a68cff':activeSkillFx?.name==='雙生殘像'?'#ffb7ed':'#6cf1ea';setVisualAttr(n.ghost1,'fill',dodgeTint);setVisualAttr(n.ghost2,'fill',activeSkillFx?.name==='雙生殘像'?'#ffd8f6':activeSkillFx?.name==='風行迴避'?'#cbfffb':dodgeTint);setVisualAttr(n.ghost1,'cx',(phantomActive?-9:-moveX*3.4).toFixed(2));setVisualAttr(n.ghost1,'cy',(phantomActive?4:-moveY*3.4).toFixed(2));setVisualAttr(n.ghost2,'cx',(phantomActive?-15:-moveX*6.2).toFixed(2));setVisualAttr(n.ghost2,'cy',(phantomActive?7:-moveY*6.2).toFixed(2));setVisualAttr(n.ghost1,'opacity',(0.30*scale).toFixed(2));setVisualAttr(n.ghost2,'opacity',(0.16*scale).toFixed(2));}else{setVisualAttr(n.ghost1,'opacity',0);setVisualAttr(n.ghost2,'opacity',0);}const attackActive=signatureFx&&(((p.attackFlashUntil||0)>now)||((ball.mode==='held'&&ball.owner===p.id)||(ball.mode==='air'&&ball.origin===p.id&&ball.kind==='throw')));if(attackActive){const pulse=.55+.45*Math.sin(now*18+(p.team==='blue'?0:1.5));setVisualAttr(n.attackAura,'r',(18.2+pulse*2.5).toFixed(2));setVisualAttr(n.attackAura,'opacity',(0.28+pulse*0.22).toFixed(2));setVisualAttr(n.attackFlame1,'opacity',(0.68+pulse*0.18).toFixed(2));setVisualAttr(n.attackFlame2,'opacity',(0.55+pulse*0.20).toFixed(2));setVisualAttr(n.attackFlame1,'cx',(13.5+pulse*3.2).toFixed(2));setVisualAttr(n.attackFlame1,'cy',(-9-pulse*1.3).toFixed(2));setVisualAttr(n.attackFlame2,'cx',(17.5+pulse*3.8).toFixed(2));setVisualAttr(n.attackFlame2,'cy',(-2+pulse*1.2).toFixed(2));}else{setVisualAttr(n.attackAura,'opacity',0);setVisualAttr(n.attackFlame1,'opacity',0);setVisualAttr(n.attackFlame2,'opacity',0);}let isBoss=false;
  // Skip adventure-only player decoration during classic matches. Physics stays at 60 FPS.
  if(modeActive){
  const isWind=!!(modeActive&&modeStage?.wind&&p.team==='orange'&&p.num===modeStage.windNum);
@@ -5143,6 +5259,7 @@ function render(){if(!modeActive){renderClassic();return;}if(!ballNode)return;if
  }
 
  let aiming=drag?.kind==='throw'||drag?.kind==='throwPad';setVisualAttr(aimNodes.line,'opacity',aiming?1:0);setVisualAttr(aimNodes.outline,'opacity',aiming?.92:0);setVisualAttr(aimNodes.tipOutline,'opacity',aiming?1:0);setVisualAttr(aimNodes.tip,'opacity',aiming?1:0);setVisualAttr(aimNodes.power,'opacity',aiming?1:0);if(aiming){let length=Math.hypot(drag.dx,drag.dy),k=Math.min(96,length*.49)/(length||1),ex=ball.x+drag.dx*k,ey=ball.y+drag.dy*k;for(const beam of [aimNodes.line,aimNodes.outline]){setVisualAttr(beam,'x1',ball.x);setVisualAttr(beam,'y1',ball.y);setVisualAttr(beam,'x2',ex);setVisualAttr(beam,'y2',ey);}for(const dot of [aimNodes.tip,aimNodes.tipOutline]){setVisualAttr(dot,'cx',ex);setVisualAttr(dot,'cy',ey);}setVisualAttr(aimNodes.power,'x',ball.x);setVisualAttr(aimNodes.power,'y',ball.y-29);const powerLabel='力道 '+Math.round(clamp(length/215,0,1)*100)+'%';if(aimNodes.power.textContent!==powerLabel)aimNodes.power.textContent=powerLabel;}
+ if(modeActive&&classicCtx)renderAdventureCanvas();
 }
 function updateSquad(){
  const root=$('joySquad');if(!root)return;
@@ -5795,7 +5912,7 @@ function collidePlayer(p,dt){if(ball.mode!=='air'||p.id===ball.origin&&ball.t<.1
  if(!friendly&&ball.kind==='throw'&&mathProtected(p)){triggerShieldFx(p);burst(p.x,p.y,'#d79cff',15);displayNotice('運算封印！'+p.num+'號暫時受到保護',1.1);setHeld(p,'運算結界擋下了攻擊！');return true;}
  if(!friendly&&ball.kind==='throw'&&fortressProtected(p)){fortressShieldExhaust(p);if(ball.playerShotSkill==='break'){fortressShieldExhaust(p);displayNotice('破盾投球：追加削弱防護',.9);}if(modeStage?.bossKind==='giant'&&bossHealth.hp>0&&now>=fortressCounterReadyAt){fortressCounterUntil=now+9;fortressCounterReadyAt=now+(modeStage.extreme?16:19);const chief=players.find(q=>q.team==='orange'&&q.num===modeStage.bossNum);if(chief){chief.bossFloatText='重盾反擊蓄能！';chief.bossFloatStart=now;}}triggerShieldFx(p);burst(p.x,p.y,'#ffe079',14);const coreLock=modeStage?.goal==='orderedTargets'&&modeStage?.fortressCoreNum&&p.num===modeStage.targets?.[1]&&missionStats.orderedIndex===0;displayNotice(coreLock?'供能尚在，先擊中'+modeStage.fortressCoreNum+'號！':'鋼鐵援護耗盡！'+p.num+'號本輪可再攻擊',1.4);setHeld(p,coreLock?'金色防護仍由供能者維持':'金色援護擋下一球，已耗盡！');return true;}
  if(!friendly)gameStats.catchAttempts[p.team]++;
- let chance=isBlocker(p)&&ball.kind==='throw'&&ball.team!==p.team?0:catchChance(p,speed);if(!friendly&&modeActive&&modeStage?.adventure&&p.team==='orange'&&p.zone==='inner'&&bossHealth.hp>0){const chief=players.find(q=>q.team==='orange'&&q.num===modeStage.bossNum&&q.zone==='inner');if(chief&&chief.id!==p.id&&Math.hypot(chief.x-p.x,chief.y-p.y)<145){if(modeStage.bossKind==='commander')chance=Math.min(.90,chance+.16);else if(modeStage.bossKind==='iron')chance=Math.min(.86,chance+.08);}}if(!friendly&&ball.sealPower)chance*=ball.skillVariant?.catch??.75;if(friendly){chance=clamp(chance+(p.zone==='outer'?.50:.27),0,p.zone==='outer'?.93:.90);if(ball.kind==='pass'&&p.id===ball.targetId)chance=Math.min(.96,chance+.34);}
+ let chance=isBlocker(p)&&ball.kind==='throw'&&ball.team!==p.team?0:catchChance(p,speed);if(!friendly&&modeActive&&modeStage?.adventure&&p.team==='orange'&&p.zone==='inner'&&bossHealth.hp>0){const chief=players.find(q=>q.team==='orange'&&q.num===modeStage.bossNum&&q.zone==='inner');if(chief&&chief.id!==p.id&&Math.hypot(chief.x-p.x,chief.y-p.y)<145){if(modeStage.bossKind==='commander')chance=Math.min(.90,chance+.16);else if(modeStage.bossKind==='iron')chance=Math.min(.86,chance+.08);}}if(!friendly&&ball.kind==='throw'&&p.zone==='inner'&&adventureFieldType()==='phantom'&&adventureTerrainPhase()?.active&&phantomFieldInside(p.x,p.y))chance*=.86;if(!friendly&&ball.sealPower)chance*=ball.skillVariant?.catch??.75;if(friendly){chance=clamp(chance+(p.zone==='outer'?.50:.27),0,p.zone==='outer'?.93:.90);if(ball.kind==='pass'&&p.id===ball.targetId)chance=Math.min(.96,chance+.34);}
  const bossProtected=!!(!friendly&&modeActive&&modeStage?.boss&&p.team==='orange'&&p.num===modeStage.bossNum&&bossUsesShield()&&bossPhase()==='guard');
  if(Math.random()<chance||bossProtected){if(!friendly)gameStats.catch[p.team]++;else gameStats.recoveries[p.team]++;if(!friendly&&modeActive&&modeStage?.adventure&&p.team==='blue'&&ball.team==='orange'&&ball.kind==='throw'){
     missionStats.lastBlueCatchAt=now;
@@ -6288,7 +6405,7 @@ function perfRaf(ts){const p=perfProbe;if(!p.recording)return;if(p.lastRaf){cons
 function perfUpdate(logicMs,drawMs){const p=perfProbe;if(!p.recording)return;p.updates++;p.logicTotal+=logicMs;p.drawTotal+=drawMs;p.maxLogic=Math.max(p.maxLogic,logicMs);p.maxDraw=Math.max(p.maxDraw,drawMs);const mode=modeActive?(modeStage?.id||'challenge'):'classic';p.modeCounts[mode]=(p.modeCounts[mode]||0)+1;}
 function perfSummary(){const p=perfProbe,duration=Math.max(.001,((p.stoppedAt||performance.now())-p.startedAt)/1000),sorted=p.intervals.slice().sort((a,b)=>a-b),p95=sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]||0;return {durationSeconds:+duration.toFixed(1),observedRafFps:+(p.rafFrames/duration).toFixed(1),lowestOneSecondFps:Number.isFinite(p.minWindowFps)?+p.minWindowFps.toFixed(1):null,updateCount:p.updates,avgLogicMs:p.updates?+(p.logicTotal/p.updates).toFixed(3):null,avgJsDrawMs:p.updates?+(p.drawTotal/p.updates).toFixed(3):null,maxLogicMs:+p.maxLogic.toFixed(3),maxJsDrawMs:+p.maxDraw.toFixed(3),frameIntervalP95Ms:+p95.toFixed(2),over33msFrames:p.longFrames,modeUpdateCounts:{...p.modeCounts},caughtErrors:p.errors};}
 function perfRefresh(){const p=perfProbe,r=perfSummary();$('perfFps').textContent=p.updates?r.observedRafFps:'—';$('perfMinFps').textContent=r.lowestOneSecondFps??'—';$('perfLogic').textContent=r.avgLogicMs??'—';$('perfRender').textContent=r.avgJsDrawMs??'—';$('perfP95').textContent=p.intervals.length?r.frameIntervalP95Ms:'—';$('perfLong').textContent=r.over33msFrames;$('perfRecordingBadge').textContent=p.recording?'● 錄製中':p.updates?'已停止':'尚未錄製';}
-function perfExport(){const p=perfProbe;if(!p.updates){perfUI.status.textContent='尚無紀錄。請先開始錄製，進入比賽後再匯出。';return;}const payload={game:'躲數球',version:GAME_VERSION,capturedAt:new Date().toISOString(),page:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,orientation:innerWidth>=innerHeight?'landscape':'portrait',userAgent:navigator.userAgent},settings:{targetFps:requestedFps==='30'?30:60},rendering:{svgElements:svg.querySelectorAll('*').length,staticCourtCache:'disabled-for-stability',playerCount:players.length,engine:modeStage?'stage-svg':'classic-canvas2d'},summary:perfSummary(),fpsTimeline:p.windows,frameIntervalsMs:p.intervals,notes:'經典模式 Canvas2D；FPS 為 requestAnimationFrame 回呼頻率；JS 繪圖不包含 GPU / SVG 提交後的渲染時間。'};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='躲數球V5.00_效能報告.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);perfUI.status.textContent='已建立效能報告；如未出現下載，請使用手機的分享／檔案功能檢查。';}
+function perfExport(){const p=perfProbe;if(!p.updates){perfUI.status.textContent='尚無紀錄。請先開始錄製，進入比賽後再匯出。';return;}const payload={game:'躲數球',version:GAME_VERSION,capturedAt:new Date().toISOString(),page:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,orientation:innerWidth>=innerHeight?'landscape':'portrait',userAgent:navigator.userAgent},settings:{targetFps:requestedFps==='30'?30:60},rendering:{svgElements:svg.querySelectorAll('*').length,staticCourtCache:'disabled-for-stability',playerCount:players.length,cachedClassicSprites:classicSpriteCache.size,cachedAdventureSprites:adventureSpriteCache.size,engine:modeStage?'adventure-hybrid-canvas-svg':'classic-canvas2d'},summary:perfSummary(),fpsTimeline:p.windows,frameIntervalsMs:p.intervals,notes:'經典與冒險模式採 Canvas2D 核心球員繪圖，冒險 SVG 特效保留；FPS 為 requestAnimationFrame 回呼頻率；JS 繪圖不包含 GPU / SVG 提交後的渲染時間。'};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='躲數球V5.03_效能報告.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);perfUI.status.textContent='已建立效能報告；如未出現下載，請使用手機的分享／檔案功能檢查。';}
 perfUI.toggle.addEventListener('click',()=>{perfProbe.shown=!perfProbe.shown;perfUI.panel.hidden=!perfProbe.shown;perfUI.toggle.classList.toggle('perf-on',perfProbe.shown);perfUI.toggle.setAttribute('aria-expanded',String(perfProbe.shown));if(perfProbe.shown)perfRefresh();});
 perfUI.record.addEventListener('click',()=>perfProbe.recording?perfStop():perfStart());
 $('perfClear').addEventListener('click',()=>{perfProbe.recording=false;perfReset();perfUI.record.textContent='● 開始錄製';perfUI.status.textContent='紀錄已清除。';perfRefresh();});
