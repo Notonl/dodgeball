@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>躲數球V5.21</title><style>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>躲數球V5.23</title><style>
 :root{font-family:'Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif;color:#243a4d;background:#eaf0f3}*{box-sizing:border-box}body{margin:0;overflow:hidden}button,select{font:inherit}button{border:1px solid #48667d;border-radius:9px;background:#25485f;color:white;padding:9px 6px;cursor:pointer;min-height:36px}button:disabled{opacity:.38;cursor:default}button.active{background:#f5d16e;color:#243b4c;border-color:#e8bb4c}button.primary{background:#2c926e;border-color:#8cceaf}button.red{background:#9b5155;border-color:#ce8887}button.secondary{background:#f2f5f7;color:#284459;border:1px solid #b8cad5}.shell{display:grid;grid-template-columns:158px minmax(0,1fr);height:100dvh;min-height:330px}.tools{background:#172e42;color:white;padding:9px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;scrollbar-width:thin}.brand{font-size:14px;font-weight:900;line-height:1.4;text-align:center;margin:3px 0}.tiny{font-size:11px;color:#bcd0db;line-height:1.35;text-align:center}.heading{font-size:11px;font-weight:800;color:#b5d4e7;padding-top:7px;border-top:1px solid #466174}.toolrow{display:grid;grid-template-columns:1fr 1fr;gap:5px}.tools button{font-size:12px;font-weight:750}.tools .role{display:grid;grid-template-columns:1fr 1fr;gap:5px}.role button{font-size:11px;padding:8px 3px}.main{min-width:0;display:flex;flex-direction:column;padding:8px;gap:7px}.scoreboard{display:flex;align-items:center;justify-content:center;gap:clamp(9px,3vw,45px);background:white;border:1px solid #d5e1e8;border-radius:13px;padding:4px 14px;flex:0 0 auto}.scorecol{min-width:70px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px}.scorecol b{font-size:clamp(21px,3vw,35px);font-variant-numeric:tabular-nums}.blue{color:#286f9f}.orange{color:#cf843b}.clock{font-size:clamp(22px,3.1vw,34px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.centered{text-align:center}.meta{font-size:11px;color:#667d8a;font-weight:750}.boardbox{background:#fff;border:1px solid #dbe5eb;border-radius:12px;padding:5px;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}svg text{pointer-events:none;font-weight:700}.hint{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #d5e1e8;border-radius:10px;min-height:35px;padding:5px 12px;gap:12px;font-size:13px;font-weight:700;flex:0 0 auto}.hint small{color:#68818e;font-size:11px;font-weight:500}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{font-size:10px;border:1px solid #d0dee6;border-radius:15px;padding:3px 6px;white-space:nowrap;color:#536b7a}.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.swatch{padding:0;min-height:25px;border-radius:6px;background:var(--c);border:2px solid white}.swatch.active{outline:2px solid #ffd26d}.slots{display:none;flex-direction:column;gap:5px}.slots.open{display:flex}.slot{background:#27485b;padding:6px 4px;border-radius:8px}.slotlabel{font-size:11px;text-align:center;margin-bottom:4px}.slotbuttons{display:grid;grid-template-columns:1fr 1fr;gap:4px}.slotbuttons button{font-size:11px;min-height:30px;padding:3px}.field{display:flex;flex-direction:column;gap:4px}.field select{min-width:0;width:100%;border-radius:8px;border:1px solid #a2b8c6;background:#f5f8fa;padding:7px;font-size:12px}.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0)}#toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#173e58ec;color:white;border-radius:10px;padding:8px 15px;font-size:13px;font-weight:750;pointer-events:none;z-index:10;max-width:85%;text-align:center;opacity:0;transition:opacity .15s}#toast.show{opacity:1}#aimHelp{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#47687b;background:#ffffffde;border-radius:15px;padding:5px 12px;pointer-events:none;white-space:nowrap}.hide{display:none!important}#intro{position:absolute;inset:0;background:#102d44b8;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}#intro.hide{display:none}.introcard{background:#fff;border-radius:16px;max-width:375px;padding:21px;box-shadow:0 8px 30px #0003;text-align:center}.introcard h2{margin:0 0 8px;font-size:22px}.introcard p{line-height:1.65;color:#506775;font-size:14px}.introcard button{min-width:170px;background:#257b61}#popup{position:absolute;top:14px;right:12px;max-width:280px;background:#fff;border:1px solid #a7becb;border-radius:10px;padding:10px;display:none;z-index:6;font-size:13px;box-shadow:0 4px 16px #0002}#popup.show{display:block}@media(max-width:740px){.shell{grid-template-columns:108px minmax(0,1fr)}.tools{padding:6px 4px;gap:5px}.tools button{font-size:10px;min-height:30px;padding:6px 2px}.role button{font-size:10px}.brand{font-size:11px}.main{padding:4px;gap:3px}.scoreboard{padding:3px;gap:8px}.meta{font-size:9px}.scorecol{min-width:45px}.hint{font-size:10px;padding:4px;min-height:29px}.hint small,.chips{display:none}.boardbox{padding:0}.tiny{font-size:9px}#aimHelp{font-size:9px}}
 
 /* 遊戲版：簡化左側操作，球場在任何桌面／平板橫向視窗均完整縮放 */
@@ -1451,6 +1451,27 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
 #aimPad #breathGaugeCursor{position:absolute;left:0%;top:50%;width:5px;height:13px;transform:translate(-50%,-50%);background:#fff;border:1px solid #1a3d4e;border-radius:3px;box-shadow:0 0 4px #fff;will-change:left}
 #aimPad .throw-stability-track{height:2px}
 @media(max-height:420px){#aimPad #breathGaugeLabel{font-size:9px}#aimPad .breath-gauge-track{height:6px}#aimPad #breathGaugeCursor{height:11px}}
+
+/* V5.23 教師開放設定：可勾選各個模式／章節並產生可分享的網址或QR。 */
+#teacherSetupBtn{background:#edf6fb;color:#225978;border:1px solid #bad5e4;border-radius:8px;padding:7px 12px;font-weight:700}
+.teacher-overlay{position:fixed;inset:0;z-index:3500;background:rgba(10,25,39,.75);display:flex;align-items:center;justify-content:center;padding:12px}
+.teacher-overlay[hidden]{display:none!important}
+.teacher-panel{width:min(650px,96vw);max-height:94dvh;overflow:auto;border-radius:14px;background:#fff;color:#173b51;padding:18px;box-shadow:0 18px 55px #0005}
+.teacher-panel h2{font-size:20px;margin:0 0 8px}.teacher-help{font-size:13px;line-height:1.55;color:#476579;margin:4px 0 14px}
+.teacher-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.teacher-group{border:1px solid #d5e5ee;border-radius:10px;padding:9px;background:#f8fbfd}
+.teacher-group strong{display:block;margin:0 0 6px;font-size:14px}
+.teacher-group label{display:flex;align-items:center;gap:8px;padding:6px 3px;font-size:13px;cursor:pointer}
+.teacher-group input{width:18px;height:18px;accent-color:#257f9b;flex-shrink:0}
+.teacher-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.teacher-actions button{padding:10px 13px;border-radius:8px;font-weight:700;border:1px solid #bed5df;background:#ecf5fa;color:#20536a}
+.teacher-actions .primary{background:#287c99;color:white;border-color:#287c99}
+#teacherUrl{display:block;width:100%;border:1px solid #d0dfe6;border-radius:7px;padding:9px;margin:8px 0;font-size:12px;color:#254f64}
+.teacher-qr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px auto 0;padding:10px;border:1px solid #d6e7ee;border-radius:10px;width:fit-content;max-width:100%}
+.teacher-qr img{width:190px;height:190px;object-fit:contain;background:#fff}
+.teacher-note{font-size:12px;color:#5f7583;line-height:1.5;margin-top:9px}
+.mode-tabs button[hidden]{display:none!important}
+@media(max-width:560px){.teacher-groups{grid-template-columns:1fr}.teacher-panel{padding:12px}}
 </style></head><body class="is-setup">
 <div class="landscape-warning">請將裝置轉為橫向</div>
 <div class="quick-tactic-drawer" id="quickTacticDrawer" hidden><div class="tactic-drawer-head"><strong>戰術指定</strong><button id="closeQuickTactics" type="button">✕ 關閉</button></div><div class="quick-tactic-tabs" role="tablist" aria-label="戰術分類"><button type="button" id="tacticTabAttack" data-tactic-tab="atkGroup" class="active" aria-selected="true">🎯 進攻</button><button type="button" id="tacticTabDefense" data-tactic-tab="defGroup" aria-selected="false">🛡 保護</button><button type="button" id="tacticTabBlock" data-tactic-tab="blockGroup" aria-selected="false">🧱 擋球</button></div><div id="quickTacticContent"></div></div>
@@ -1466,7 +1487,7 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
     <div id="leftControls" class="left-controls secondary-dock"></div>
   </div>
 </div><aside class="tools" aria-label="遊戲操作">
-  <div class="brand">躲數球 <span class="brand-version">V5.14</span></div><button id="closeSettings" type="button" class="close-settings">✕ 關閉設定</button>
+  <div class="brand">躲數球 <span class="brand-version">V5.23</span></div><button id="closeSettings" type="button" class="close-settings">✕ 關閉設定</button>
   <section class="sidebar-section main-actions" aria-label="比賽控制">
     <button id="start" class="primary">▶ 開始比賽</button>
     <div class="toolrow"><button id="pause" disabled>Ⅱ 暫停</button><button id="reset">↻ 重來</button></div>
@@ -1504,14 +1525,14 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
 </aside>
 <main class="main"><div class="scoreboard"><div class="match-status"><div class="meta" id="period">賽前排陣</div><div id="attackClock" class="attack-clock" aria-live="off">進攻限時 15 秒</div></div><div class="scorecol blue"><span>藍隊</span><b id="blueScore">0</b></div><div class="centered"><div id="timer" class="clock">05:00</div></div><div class="scorecol orange"><b id="orangeScore">0</b><span>橘隊</span></div></div>
 <div class="play-area"><div class="boardbox"><div id="bossHud" hidden>👑 鐵壁隊長 · <span id="bossPhaseText">觀察防守</span></div><svg id="court" viewBox="125 90 850 520" preserveAspectRatio="xMidYMid meet" aria-label="加減乘除躲數球互動球場"></svg><div id="toast"></div><div id="eventBanner" aria-live="polite"></div><div id="victory"><div class="victory-card"><div style="font-size:38px">🏆</div><h2 id="victoryTitle">比賽結束</h2><div class="vscore" id="victoryScore">0 : 0</div><p id="victoryReason"></p><div id="missionResult" class="mission-result" hidden></div><section id="matchRecap" class="match-recap" aria-label="賽後回顧"><details id="recapDetails"><summary>查看命中與得分過程</summary><div id="recapEvents" class="recap-events"></div></details></section><button id="victoryAgain">再玩一局</button><button id="victoryNext" class="mission-next" hidden>下一關 ▶</button><button id="victoryModes" class="mission-modes">選擇模式</button></div></div><div id="aimHelp" hidden></div><div id="popup"></div>
-<div id="intro" class="hide"><div class="introcard"><h2>🏐 躲數球 V5.14</h2><p>拖曳球員移動，使用瞄準盤投球。<br>可從「模式選擇」切換冒險與其他挑戰。</p><button id="introClose">進入經典模式</button></div></div>
+<div id="intro" class="hide"><div class="introcard"><h2>🏐 躲數球 V5.23</h2><p>拖曳球員移動，使用瞄準盤投球。<br>可從「模式選擇」切換冒險與其他挑戰。</p><button id="introClose">進入經典模式</button></div></div>
 </div>
 </div><div class="hint"><span id="status">藍：左內右外｜橘：右內左外</span><small id="ballStatus">球權：藍隊</small><div class="chips"><span class="chip" id="countBlue">藍 內11／外3</span><span class="chip" id="countOrange">橘 內11／外3</span></div></div></main><div class="joybar" aria-label="快速選擇球員與虛擬搖桿"><div id="rightSelectDock" class="right-select-dock"></div><div id="rightActionsDock" class="right-actions-dock"></div><button class="joytoggle" id="showSquad" type="button" aria-expanded="true">球員名單 ▴</button><div class="joysquad" id="joySquad" aria-label="快速選擇藍隊球員"></div><div class="joywho" id="joyWho">操控：1 號</div><div id="controlSwitchHint" role="status" aria-live="polite"></div><div class="joypossession"><span id="joyHolder">持球：—</span><button id="jumpHolder" type="button" title="切換控制到藍隊持球者">切到持球</button></div><button id="quickPass" class="joypass" type="button" title="把球傳給目前選取的藍隊球員">傳球</button><button id="advSkill" type="button" hidden>🛡 守護屏障</button><div class="dashbar"><button id="dashButton" class="dashbutton" type="button" disabled aria-label="目前操控球員衝刺">⚡ 衝刺</button><div class="dash-meter" aria-hidden="true"><span id="dashMeter"></span></div><div class="dash-caption" id="dashCaption">冷卻 4 秒</div></div><div id="joystick" role="application" aria-label="拖曳控制所選球員方向"><div class="cross"></div><div id="joyKnob"></div></div></div></div>
 <div id="diagnostics" hidden></div>
 
 <div id="modeOverlay" class="mode-overlay" hidden role="dialog" aria-modal="true" aria-label="選擇遊戲模式">
   <div class="mode-window">
-    <header class="mode-header"><div><h2>🏐 躲數球挑戰</h2><p>選模式、選難度，再開始。</p></div><button id="modeClose" class="mode-close" type="button">✕</button></header>
+    <header class="mode-header"><div><h2>🏐 躲數球挑戰</h2><p>選模式、選難度，再開始。</p></div><div style="display:flex;align-items:center;gap:7px"><button id="teacherSetupBtn" type="button" hidden>教師開放設定</button><button id="modeClose" class="mode-close" type="button">✕</button></div></header>
     <nav class="mode-tabs" aria-label="遊戲種類"><button data-tab="classic" type="button">經典對戰</button><button data-tab="adventure" type="button">⚔️ 冒險模式</button><button data-tab="levels" type="button">一般闖關</button><button data-tab="special" type="button">特殊挑戰</button><button data-tab="survival" type="button">生存挑戰</button></nav>
     <div class="mode-difficulty" id="modeDifficultyRow"><strong>難度</strong><div class="mode-difficulty-options" id="modeDifficultyOptions" role="group" aria-label="選擇本場難度"><button type="button" data-diff="easy">練習</button><button type="button" data-diff="normal">一般</button><button type="button" data-diff="hard">挑戰</button></div></div>
     
@@ -1519,6 +1540,17 @@ body.left-handed #quickTacticDrawer{right:clamp(185px,19vw,240px)!important;left
     <div id="v4Chapter" class="v4-chapter" hidden><div class="v4-chapter-track" id="v4ChapterTrack"></div></div><div class="v4-legacy-info" id="v4LegacyInfo" hidden></div><div id="modeList" class="mode-list" aria-live="polite"></div>
     <footer class="mode-footer"><div id="modeDescription">選一個模式開始</div><div class="mode-play-actions"><button id="modeRandom" class="mode-random" type="button">🎲 隨機</button><button id="modePlay" class="mode-play" type="button">開始 ▶</button></div></footer>
   </div>
+</div>
+
+<div id="teacherOverlay" class="teacher-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="teacherTitle">
+ <div class="teacher-panel">
+  <h2 id="teacherTitle">教師開放設定</h2>
+  <p class="teacher-help">勾選較後面的章節／關卡組，會自動勾選同類前面的項目；之後可以再單獨取消。已開放的冒險及一般闖關，每組一開始只開第1關，通關才解鎖下一關。</p>
+  <div id="teacherChecks" class="teacher-groups"></div>
+  <div class="teacher-actions"><button id="teacherSelectNone" type="button">全部取消</button><button id="teacherSelectAll" type="button">全部開放</button><button id="teacherGenerate" type="button" class="primary">產生學生網址／QR</button><button id="teacherClose" type="button">關閉</button></div>
+  <div id="teacherShare" hidden><label for="teacherUrl" style="display:block;margin-top:15px;font-weight:700">學生專用網址</label><input id="teacherUrl" readonly><div class="teacher-actions"><button id="teacherCopy" type="button">複製學生網址</button><button id="teacherQrOpen" type="button">開啟QR Code圖片</button></div><div id="teacherQr" class="teacher-qr"><img id="teacherQrImage" alt="學生版QR Code"><span id="teacherQrLabel" class="teacher-note">可長按圖片儲存或截圖分享</span></div></div>
+  <p class="teacher-note">教師請從原遊戲網址加上 <code>?teacher=1</code> 進入設定。學生掃描產生的網址後，只能看到勾選內容；這是教學用的介面限制，不是防破解的帳號權限。學生重新整理會重設通關進度。</p>
+ </div>
 </div>
 <div id="pauseMissionOverlay" class="mission-brief pause-mission-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pauseMissionTitle">
   <div class="mission-brief-card pause-mission-card">
@@ -2135,35 +2167,118 @@ for(const stage of LEVELS){if(!stage.adventure)continue;
  // Legacy shot caps and extreme mission requirements are no longer early-failure rules.
 }
 const ADVENTURE_CHAPTER=LEVELS.filter(c=>c.adventure); // 所有已實作章節關卡
-const V4_TEST_ALL_LEVELS=true; // V4.09 測試版：冒險與一般闖關全數開放；未修改成就及獎勵判定。
-function levelUnlocked(index){if(index<0||index>=LEVELS.length)return false;if(V4_TEST_ALL_LEVELS)return true;if(index===0||index>=ADVENTURE_CHAPTER.length)return true;return (progress.stars[stageDifficultyKey(LEVELS[index-1].id,LEVELS[index-1].difficulty)]||0)>0;}
+// V5.23 教學版權限：與GitHub Pages網址上的 open 參數綁定，進度不寫入裝置。
+const TEACH_GROUPS=[
+ {title:'經典',items:[['classic','經典對戰']]},
+ {title:'冒險模式',items:Array.from({length:7},(_,i)=>['adv'+(i+1),'冒險（'+['一','二','三','四','五','六','七'][i]+'）'])},
+ {title:'一般闖關',items:Array.from({length:3},(_,i)=>['normal'+(i+1),'一般（'+['一','二','三'][i]+'）'])},
+ {title:'特殊挑戰',items:Array.from({length:6},(_,i)=>['special'+(i+1),'特殊（'+(i+1)+'）'])},
+ {title:'生存挑戰',items:Array.from({length:3},(_,i)=>['survival'+(i+1),'生存（'+(i+1)+'）'])},
+ {title:'冒險額外難度',items:[['extreme','允許極限模式']]}
+];
+const TEACH_KEYS=TEACH_GROUPS.flatMap(g=>g.items.map(i=>i[0]));
+const urlSettings=new URLSearchParams(location.search);
+const teacherAccess=urlSettings.get('teacher')==='1';
+function parseTeachPermissions(){
+ const raw=urlSettings.get('open');
+ if(teacherAccess)return new Set(TEACH_KEYS);
+ if(raw===null)return new Set(['classic','adv1']); // 網址沒有指定時採安全的入門內容
+ if(!/^[0-9a-z]{1,8}$/i.test(raw))return new Set();
+ const mask=parseInt(raw,36);
+ if(!Number.isSafeInteger(mask)||mask<0)return new Set();
+ return new Set(TEACH_KEYS.filter((k,i)=>Math.floor(mask/Math.pow(2,i))%2>=1));
+}
+const teachAllowed=parseTeachPermissions();
+const completedStages=new Set(); // 只存在此頁；重整即重設
+function teachGroupForStage(c){
+ if(!c)return null;
+ if(c.adventure)return 'adv'+c.chapter;
+ if(/^N[1-3]-/.test(c.id))return 'normal'+c.id[1];
+ if(/^s[1-6]$/.test(c.id))return 'special'+c.id.slice(1);
+ if(/^v[1-3]$/.test(c.id))return 'survival'+c.id.slice(1);
+ return null;
+}
+function teachCanPlay(c){
+ if(!c)return teachAllowed.has('classic');
+ const group=teachGroupForStage(c);
+ if(!group||!teachAllowed.has(group))return false;
+ if(c.adventure||/^N[1-3]-/.test(c.id)){
+  const order=Number(c.id.split('-')[1]);
+  if(order===1)return true;
+  return completedStages.has(c.id.split('-')[0]+'-'+(order-1));
+ }
+ return true;
+}
+function levelUnlocked(index){return index>=0&&index<LEVELS.length&&teachCanPlay(LEVELS[index]);}
+function teachTabEnabled(tab){return tab==='classic'?teachAllowed.has('classic'):tab==='adventure'?TEACH_KEYS.some(k=>k.startsWith('adv')&&teachAllowed.has(k)):tab==='levels'?TEACH_KEYS.some(k=>k.startsWith('normal')&&teachAllowed.has(k)):tab==='special'?TEACH_KEYS.some(k=>k.startsWith('special')&&teachAllowed.has(k)):TEACH_KEYS.some(k=>k.startsWith('survival')&&teachAllowed.has(k));}
+function availableModeTabs(){return ['classic','adventure','levels','special','survival'].filter(teachTabEnabled);}
+function syncTeachTab(){
+ for(const b of document.querySelectorAll('.mode-tabs button'))b.hidden=!teachTabEnabled(b.dataset.tab);
+ if(!teachTabEnabled(modeTab))modeTab=availableModeTabs()[0]||'classic';
+}
+function makeTeachUrl(checked){
+ const mask=TEACH_KEYS.reduce((v,k,i)=>v+(checked.has(k)?Math.pow(2,i):0),0);
+ const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('open',mask.toString(36));return url.toString();
+}
+function renderTeacherChecks(){
+ const root=$('teacherChecks');root.replaceChildren();
+ for(const g of TEACH_GROUPS){
+  const box=document.createElement('section');box.className='teacher-group';const h=document.createElement('strong');h.textContent=g.title;box.append(h);
+  for(let i=0;i<g.items.length;i++){
+   const [key,label]=g.items[i],wrap=document.createElement('label'),cb=document.createElement('input'),text=document.createElement('span');cb.type='checkbox';cb.dataset.teach=key;cb.checked=teachAllowed.has(key);text.textContent=label;
+   cb.addEventListener('change',()=>{if(cb.checked){ // 僅這次向前連動；老師之後可以自行取消前面的勾選
+    for(let j=0;j<i;j++){const prev=root.querySelector('input[data-teach="'+g.items[j][0]+'"]');if(prev)prev.checked=true;}
+   }$('teacherShare').hidden=true;});wrap.append(cb,text);box.append(wrap);
+  }root.append(box);
+ }
+}
+function teacherChecked(){return new Set([...document.querySelectorAll('#teacherChecks input[data-teach]:checked')].map(x=>x.dataset.teach))}
+function updateTeacherShare(){
+ const url=makeTeachUrl(teacherChecked());$('teacherUrl').value=url;$('teacherShare').hidden=false;
+ $('teacherQrImage').src='https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=12&data='+encodeURIComponent(url);
+ $('teacherQrLabel').textContent=location.protocol==='file:'?'請先將網頁部署到 GitHub Pages，才能產生可供學生掃描的網址。':'長按或另開圖片儲存QR。QR圖片由第三方服務產生，學生網址會傳送至該服務。';
+}
+function initializeTeacherPanel(){
+ $('teacherSetupBtn').hidden=!teacherAccess;
+ if(teacherAccess){$('teacherSetupBtn').onclick=()=>{$('teacherOverlay').hidden=false;renderTeacherChecks()};}
+ $('teacherClose').onclick=()=>$('teacherOverlay').hidden=true;
+ $('teacherSelectNone').onclick=()=>{document.querySelectorAll('#teacherChecks input').forEach(x=>x.checked=false);$('teacherShare').hidden=true};
+ $('teacherSelectAll').onclick=()=>{document.querySelectorAll('#teacherChecks input').forEach(x=>x.checked=true);$('teacherShare').hidden=true};
+ $('teacherGenerate').onclick=()=>{updateTeacherShare();$('teacherShare').scrollIntoView({block:'nearest'})};
+ $('teacherCopy').onclick=async()=>{const input=$('teacherUrl');try{await navigator.clipboard.writeText(input.value);$('teacherCopy').textContent='已複製'}catch(e){input.select();$('teacherCopy').textContent='請長按網址複製'}};
+ $('teacherQrOpen').onclick=()=>window.open($('teacherQrImage').src,'_blank','noopener');
+ syncTeachTab();
+ if(teacherAccess){$('teacherOverlay').hidden=false;renderTeacherChecks()}
+}
 function selectedStars(id){return progress.stars[stageDifficultyKey(id,selectedModeDifficulty)]||0}
 function setModeDifficulty(d){if(!DIFF_LABEL[d])return;selectedModeDifficulty=d;modeRender()}
 function syncDifficultyUi(){
+ if(!teachAllowed.has('extreme'))adventureTier='normal';
+ $('tierExtreme').hidden=!teachAllowed.has('extreme');
  $('modeDifficultyRow').hidden=modeTab==='classic'||modeTab==='adventure';$('adventureTierRow').hidden=modeTab!=='adventure';$('tierNormal').classList.toggle('active',adventureTier==='normal');$('tierExtreme').classList.toggle('active',adventureTier==='extreme');
  document.querySelectorAll('#modeDifficultyOptions button').forEach(b=>{const chosen=b.dataset.diff===selectedModeDifficulty;b.classList.toggle('active',chosen);b.setAttribute('aria-pressed',String(chosen))});
 }
 
 function modeChoices(tab){return tab==='classic'?[{id:'classic',name:'經典對戰',desc:'原本 5 分鐘、30 分獲勝的完整玩法'}]:tab==='adventure'?LEVELS.filter(c=>c.adventure):tab==='levels'?LEVELS.filter(c=>!c.adventure):tab==='special'?SPECIALS:SURVIVALS;}
 function modeRender(){
- syncDifficultyUi();
+ syncTeachTab();syncDifficultyUi();
  document.querySelectorAll('.mode-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===modeTab));
- const ch=$('v4Chapter');const legacy=$('v4LegacyInfo');const isAdventure=modeTab==='adventure';ch.hidden=!isAdventure;legacy.hidden=true;$('modeOverlay').classList.toggle('adventure-selection',isAdventure);if(isAdventure){const t=$('v4ChapterTrack');t.replaceChildren();const chapterNames={1:'第一章｜新秀試煉（8 關）',2:'第二章｜疾風競技場（8 關）',3:'第三章｜鋼鐵要塞（8 關）',4:'第四章｜運算迷城（8 關）',5:'第五章｜幻影聯盟（8 關）',6:'第六章｜極性實驗室（8 關）',7:'第七章｜鏡界戰線（8 關）'};const chapterMap=new Map();ADVENTURE_CHAPTER.forEach((lev,i)=>{if(!chapterMap.has(lev.chapter))chapterMap.set(lev.chapter,[]);chapterMap.get(lev.chapter).push({lev,index:i});});for(const [chapter,items] of chapterMap){const section=document.createElement('section');section.className='v4-chapter-block';const heading=document.createElement('div');heading.className='v4-chapter-heading';const left=document.createElement('span');left.textContent=chapterNames[chapter]||('第'+chapter+'章');const chapterEarned=items.reduce((sum,item)=>sum+(progress.stars[stageDifficultyKey(item.lev.id,adventureTier==='extreme'?'extreme':item.lev.difficulty)]||0),0);const chapterStars=document.createElement('span');chapterStars.className='chapter-stars';chapterStars.textContent=chapterEarned+' / '+(items.length*3)+' ★';heading.append(left,chapterStars);const grid=document.createElement('div');grid.className='v4-stage-grid';items.forEach(({lev,index})=>{const earned=progress.stars[stageDifficultyKey(lev.id,adventureTier==='extreme'?'extreme':lev.difficulty)]||0;const locked=!levelUnlocked(index);const b=document.createElement('button');b.type='button';b.className='v4-track-item'+(modeSelection===lev.id?' active':'');b.disabled=locked;const id=document.createElement('span');id.className='stage-id';id.textContent=(lev.boss||lev.windBoss?'👑 ':'')+lev.id;const name=document.createElement('span');name.className='stage-name';name.textContent=lev.name;const stars=document.createElement('span');stars.className='stage-stars';stars.textContent=locked?'🔒 未開放':('★'.repeat(earned)+'☆'.repeat(3-earned));b.append(id,name,stars);b.title=lev.name;b.onclick=()=>{modeSelection=lev.id;modeRender()};grid.append(b)});section.append(heading,grid);t.append(section);}}
+ const ch=$('v4Chapter');const legacy=$('v4LegacyInfo');const isAdventure=modeTab==='adventure';ch.hidden=!isAdventure;legacy.hidden=true;$('modeOverlay').classList.toggle('adventure-selection',isAdventure);if(isAdventure){const t=$('v4ChapterTrack');t.replaceChildren();const chapterNames={1:'第一章｜新秀試煉（8 關）',2:'第二章｜疾風競技場（8 關）',3:'第三章｜鋼鐵要塞（8 關）',4:'第四章｜運算迷城（8 關）',5:'第五章｜幻影聯盟（8 關）',6:'第六章｜極性實驗室（8 關）',7:'第七章｜鏡界戰線（8 關）'};const chapterMap=new Map();ADVENTURE_CHAPTER.forEach((lev,i)=>{if(!chapterMap.has(lev.chapter))chapterMap.set(lev.chapter,[]);chapterMap.get(lev.chapter).push({lev,index:i});});for(const [chapter,items] of chapterMap){const section=document.createElement('section');section.className='v4-chapter-block';const heading=document.createElement('div');heading.className='v4-chapter-heading';const left=document.createElement('span');left.textContent=chapterNames[chapter]||('第'+chapter+'章');const chapterEarned=items.reduce((sum,item)=>sum+(progress.stars[stageDifficultyKey(item.lev.id,adventureTier==='extreme'?'extreme':item.lev.difficulty)]||0),0);const chapterStars=document.createElement('span');chapterStars.className='chapter-stars';chapterStars.textContent=chapterEarned+' / '+(items.length*3)+' ★';heading.append(left,chapterStars);const grid=document.createElement('div');grid.className='v4-stage-grid';items.forEach(({lev,index})=>{const earned=progress.stars[stageDifficultyKey(lev.id,adventureTier==='extreme'?'extreme':lev.difficulty)]||0;const locked=!levelUnlocked(index)||(adventureTier==='extreme'&&!completedStages.has(lev.id));const b=document.createElement('button');b.type='button';b.className='v4-track-item'+(modeSelection===lev.id?' active':'');b.disabled=locked;const id=document.createElement('span');id.className='stage-id';id.textContent=(lev.boss||lev.windBoss?'👑 ':'')+lev.id;const name=document.createElement('span');name.className='stage-name';name.textContent=lev.name;const stars=document.createElement('span');stars.className='stage-stars';stars.textContent=locked?'🔒 未開放':('★'.repeat(earned)+'☆'.repeat(3-earned));b.append(id,name,stars);b.title=lev.name;b.onclick=()=>{modeSelection=lev.id;modeRender()};grid.append(b)});section.append(heading,grid);t.append(section);}}
  const list=$('modeList');list.hidden=isAdventure;list.replaceChildren();const choices=modeChoices(modeTab);
- if(!isAdventure){choices.forEach((c,i)=>{const locked=modeTab==='levels'&&!levelUnlocked(LEVELS.indexOf(c));const b=document.createElement('button');b.type='button';b.className='mode-card'+(modeSelection===c.id?' chosen':'');b.disabled=locked;
+ if(!isAdventure){choices.forEach((c,i)=>{const locked=!teachCanPlay(c.id==='classic'?null:c);const b=document.createElement('button');b.type='button';b.className='mode-card'+(modeSelection===c.id?' chosen':'');b.disabled=locked;
  const title=document.createElement('strong');title.textContent=locked?'🔒 '+c.id+' '+c.name:((modeTab==='levels')?c.id+' · ':'')+c.name;
  const stars=document.createElement('span');stars.className='stars';const rating=progress.stars[stageDifficultyKey(c.id,c.adventure?(adventureTier==='extreme'?'extreme':c.difficulty):selectedModeDifficulty)]||0;stars.textContent=modeTab==='classic'?'':('★'.repeat(rating)+'☆'.repeat(3-rating));
  b.append(title,stars);b.onclick=()=>{modeSelection=c.id;modeRender()};list.append(b)}); }
- const item=choices.find(c=>c.id===modeSelection);if(!item){modeSelection=choices.find(c=>levelUnlocked(LEVELS.indexOf(c))||!LEVELS.includes(c))?.id||'classic';return modeRender()}
+ const item=choices.find(c=>c.id===modeSelection);if(!item||!teachCanPlay(item.id==='classic'?null:item)){const first=choices.find(c=>teachCanPlay(c.id==='classic'?null:c));if(first&&first.id!==modeSelection){modeSelection=first.id;return modeRender()}modeSelection=first?.id||'';}
  // Mission details and star requirements appear in the pre-match briefing, not in selection.
- $('modeDescription').textContent=''; $('modePlay').disabled=LEVELS.includes(item)&&!levelUnlocked(LEVELS.indexOf(item));$('modeRandom').disabled=['classic','levels','adventure'].includes(modeTab);
+ $('modeDescription').textContent=''; $('modePlay').disabled=!modeSelection||!teachCanPlay(modeSelection==='classic'?null:modeById(modeSelection))||(modeTab==='adventure'&&adventureTier==='extreme'&&!completedStages.has(modeSelection));$('modeRandom').disabled=['classic','levels','adventure'].includes(modeTab);
 }
 let pauseModePicker=false;
 function modeOpen(tab){
  if(state==='playing'){displayNotice('先按暫停，再切換模式或關卡',1.6);return;}
  if(state==='paused'){pauseModePicker=true;$('pauseMissionOverlay').hidden=true;document.body.classList.remove('settings-open');}
- if(tab)modeTab=tab;
- const choices=modeChoices(modeTab);if(!choices.some(c=>c.id===modeSelection))modeSelection=choices[0].id;
+ if(tab&&teachTabEnabled(tab))modeTab=tab;
+ syncTeachTab();const choices=modeChoices(modeTab);if(!choices.some(c=>c.id===modeSelection&&teachCanPlay(c.id==='classic'?null:c)))modeSelection=choices.find(c=>teachCanPlay(c.id==='classic'?null:c))?.id||'';
  $('modeOverlay').hidden=false;modeRender();
 }
 function modeClose(){
@@ -2359,7 +2474,8 @@ function showMissionBrief(id,origin='select'){
  const c=id==='classic'?{id:'classic',name:'經典對戰',desc:'先手動安排藍隊角色與內外場位置，再按「開始比賽」；正式比賽五分鐘，率先達到 30 分獲勝。',duration:300}:selectedAdventureStage(id);
  if(!c)return;
  const ix=LEVELS.findIndex(x=>x.id===id);
- if(ix>=0&&!levelUnlocked(ix)&&!debugMode)return;
+ if((ix>=0&&!levelUnlocked(ix))||(ix<0&&!teachCanPlay(id==='classic'?null:c)))return;
+ if(c.adventure&&adventureTier==='extreme'&&(!teachAllowed.has('extreme')||!completedStages.has(c.id)))return;
  pendingBriefId=id;pendingBriefOrigin=origin;
  const diff=id==='classic'?$('difficulty').value:(c.adventure?c.difficulty:selectedModeDifficulty);
  const sec=c.duration||300;const mins=Math.floor(sec/60),seconds=sec%60;
@@ -2427,7 +2543,8 @@ function modeRandomized(){const options=[
 function modeSelectAndStart(id){
  if(id!=='classic'&&!modeById(id))return;
  const levelIndex=LEVELS.findIndex(c=>c.id===id);
- if(levelIndex>=0&&!levelUnlocked(levelIndex)&&!debugMode)return;
+ if(!teachCanPlay(id==='classic'?null:modeById(id)))return;
+ if(modeById(id)?.adventure&&adventureTier==='extreme'&&(!teachAllowed.has('extreme')||!completedStages.has(id)))return;
  const validity=validateMissionSetup(id==='classic'?null:modeById(id));if(!validity.ok){displayNotice('關卡配置異常：'+validity.notes.join('、'),3);return;}
  pauseModePicker=false;$('pauseMissionOverlay').hidden=true;document.body.classList.remove('settings-open');
  clearTacticalSelections(); // A new confirmed mode never inherits previous strategy picks.
@@ -3634,7 +3751,7 @@ function missionFinish(result,reason=''){
  if(!modeActive||!c){el.hidden=true;next.hidden=true;return}
  const outcome=missionOutcome(result,reason),{success,stars,criteria,achieved,metrics}=outcome;
  updateMissionProgress();
- if(success){const key=stageDifficultyKey(c.id,c.adventure?(c.extreme?'extreme':c.difficulty):(c.difficulty||selectedModeDifficulty));progress.stars[key]=Math.max(progress.stars[key]||0,stars);if(c.id==='1-4')progress.firstChapterCleared=true;if(c.id==='1-8')progress.chapterOneCompleted=true;if(c.id==='2-8'){progress.windSkillUnlocked=true;updateDashButton();}const best=progress.best[key]||0;progress.best[key]=Math.max(best,Math.round(remaining));saveModeProgress()}
+ if(success){completedStages.add(c.id);const key=stageDifficultyKey(c.id,c.adventure?(c.extreme?'extreme':c.difficulty):(c.difficulty||selectedModeDifficulty));progress.stars[key]=Math.max(progress.stars[key]||0,stars);if(c.id==='1-4')progress.firstChapterCleared=true;if(c.id==='1-8')progress.chapterOneCompleted=true;if(c.id==='2-8'){progress.windSkillUnlocked=true;updateDashButton();}const best=progress.best[key]||0;progress.best[key]=Math.max(best,Math.round(remaining));saveModeProgress()}
  lastMissionResult={id:c.id,difficulty:c.difficulty,success,stars,achieved:[...achieved]};
  $('victoryTitle').textContent=(success?'挑戰成功！':'挑戰未達成')+' '+c.name+'（'+(c.adventure?(c.extreme?'極限模式':'一般模式'):DIFF_LABEL[c.difficulty||'normal'])+'）';
  $('victoryReason').textContent=success?(((c.adventure&&c.boss&&bossHealth.hp>0)?'已達成比賽勝利條件；Boss 仍有剩餘血量。':(c.outro||'本場任務已結算'))+(c.id==='2-8'?'｜解鎖冒險模式普通衝刺！其他對戰模式不受限制。':c.id==='3-8'?'｜獲得要塞破防徽章；鋼鐵巨衛連鎖防護不會解鎖給玩家。':c.id==='4-8'?'｜獲得迷城解謎徽章；運算封印不解鎖給玩家。':'')):'未完成：'+c.desc;
@@ -3659,7 +3776,7 @@ function missionFinish(result,reason=''){
  el.append(tip);
  const ix=LEVELS.findIndex(x=>x.id===c.id),advIx=ADVENTURE_CHAPTER.findIndex(x=>x.id===c.id);
  const nextStage=c.adventure?(advIx>=0?ADVENTURE_CHAPTER[advIx+1]:null):(ix>=0?LEVELS.slice(ix+1).find(x=>!x.adventure):null);
- next.hidden=!(success&&nextStage);
+ next.hidden=!(success&&nextStage&&teachGroupForStage(nextStage)===teachGroupForStage(c)&&teachCanPlay(nextStage));
  if(nextStage)next.dataset.next=nextStage.id;else delete next.dataset.next;
  if(success&&(c.id==='1-4'||c.id==='1-8'||c.id==='2-8')){const reward=document.createElement('div');reward.className='v4-reward';reward.textContent=c.id==='1-4'?'🛡 通過中途 Boss 關！解鎖技能「守護屏障」':c.id==='1-8'?'🏆 第一章完成！獲得新秀冠軍徽章，可繼續挑戰第二章':'💨 第二章完成！解鎖冒險模式的普通衝刺功能';el.prepend(reward);}
 }
@@ -6583,7 +6700,7 @@ function chooseBlueInnerForPossession(){
 function chooseTeamInnerPossession(team){
  return team==='blue'?chooseBlueInnerForPossession():(players.find(p=>p.team===team&&p.zone==='inner')||players.find(p=>p.team===team));
 }
-function startGame(){if(state==='ended'){reset();return}if(state==='setup'){if(players.filter(p=>p.team==='blue'&&p.zone==='outer').length!==3){displayNotice('外場必須剛好 3 人才能開賽');return;}rememberLineup();state='playing';$('difficulty').disabled=true;setHeld(chooseBlueInnerForPossession());updateAttackClockDisplay();syncStage();$('period').textContent='一般賽';missionStart();$('start').textContent='● 比賽中';$('start').disabled=true;$('pause').disabled=false;displayNotice('比賽開始！橘隊採 '+cpuPlans[cpuPlan].label+' 布陣',2.1);sync();return}}
+function startGame(){if(!modeStage&&!teachAllowed.has('classic')){displayNotice('此課程未開放經典模式，請先選擇已開放關卡',2);modeOpen();return;}if(state==='ended'){reset();return}if(state==='setup'){if(players.filter(p=>p.team==='blue'&&p.zone==='outer').length!==3){displayNotice('外場必須剛好 3 人才能開賽');return;}rememberLineup();state='playing';$('difficulty').disabled=true;setHeld(chooseBlueInnerForPossession());updateAttackClockDisplay();syncStage();$('period').textContent='一般賽';missionStart();$('start').textContent='● 比賽中';$('start').disabled=true;$('pause').disabled=false;displayNotice('比賽開始！橘隊採 '+cpuPlans[cpuPlan].label+' 布陣',2.1);sync();return}}
 let gestureInverseMatrix=null;
 function pos(e){let pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=gestureInverseMatrix||(svg.getScreenCTM()?.inverse());return m?pt.matrixTransform(m):{x:0,y:0}}
 function hitPlayer(x,y){let nearest=null,dist=29;for(let p of [...players].reverse()){let d=Math.hypot(p.x-x,p.y-y);if(d<dist){dist=d;nearest=p}}return nearest}
@@ -6647,7 +6764,7 @@ $('reset').onclick=()=>{
  if(modeStage?.adventure){startGame();displayNotice('重新開始 '+modeStage.id+' · '+modeStage.name,1.4);}
  else displayNotice('已保留我方配置，重新開局',1.4);
 };
-$('toInner').onclick=()=>changePreGameZone('inner');$('toOuter').onclick=()=>changePreGameZone('outer');$('introClose').onclick=()=>$('intro').classList.add('hide');$('victoryAgain').onclick=()=>{if(modeStage){showMissionBrief(modeStage.id,'victory');}else{reset();startGame();}};
+$('toInner').onclick=()=>changePreGameZone('inner');$('toOuter').onclick=()=>changePreGameZone('outer');$('introClose').onclick=()=>$('intro').classList.add('hide');$('victoryAgain').onclick=()=>{if(modeStage){showMissionBrief(modeStage.id,'victory');}else if(teachAllowed.has('classic')){reset();startGame();}else modeOpen();};
 document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
 setupTacticsUI();
 const squad=$('joySquad');for(const num of nums){const btn=document.createElement('button');btn.type='button';btn.textContent=num;btn.dataset.num=num;btn.title='控制藍隊 '+num+' 號';btn.onclick=()=>{const p=players.find(q=>q.team==='blue'&&q.num===num);if(p){stopJoystick();selectPlayer(p);}};squad.append(btn);}
@@ -6660,11 +6777,12 @@ updateSquad();
 
 $('openModes').onclick=()=>modeOpen();
 $('modeClose').onclick=()=>modeClose();
-document.querySelectorAll('.mode-tabs button').forEach(b=>b.onclick=()=>{modeTab=b.dataset.tab;modeSelection=modeChoices(modeTab)[0].id;modeRender()});document.querySelectorAll('#adventureTierRow button').forEach(b=>b.onclick=()=>{adventureTier=b.dataset.tier;modeRender()});
-$('modePlay').onclick=()=>showMissionBrief(modeSelection,'select');
+document.querySelectorAll('.mode-tabs button').forEach(b=>b.onclick=()=>{if(!teachTabEnabled(b.dataset.tab))return;modeTab=b.dataset.tab;modeSelection=modeChoices(modeTab).find(c=>teachCanPlay(c.id==='classic'?null:c))?.id||'';modeRender()});document.querySelectorAll('#adventureTierRow button').forEach(b=>b.onclick=()=>{adventureTier=b.dataset.tier;modeRender()});
+initializeTeacherPanel();
+$('modePlay').onclick=()=>{if(modeSelection)showMissionBrief(modeSelection,'select')};
 $('modeRandom').onclick=()=>{
  if(state==='playing'||state==='paused'||['classic','levels','adventure'].includes(modeTab))return;
- const choices=modeChoices(modeTab).filter(c=>!LEVELS.includes(c)||levelUnlocked(LEVELS.indexOf(c)));if(!choices.length)return;
+ const choices=modeChoices(modeTab).filter(c=>teachCanPlay(c));if(!choices.length)return;
  const pick=choices[Math.floor(Math.random()*choices.length)];
  modeSelection=pick.id;modeRender();showMissionBrief(pick.id,'select');
 };
